@@ -13,20 +13,12 @@ const compliments = [
   'Please show yourself love today.',
 ];
 
-function pickCompliment() {
-  const index = Math.floor(Math.random() * compliments.length);
-  return compliments[index];
-}
-
 export default function App() {
-  console.log('App is running');
-
   const [compliment, setCompliment] = useState('Press the button when you need a kind word.');
-  const [secondCompliment, setSecondCompliment] = useState('Press the button when you need an extra kind word.');
 
   function showCompliment() {
-    setCompliment(pickCompliment());
-    setSecondCompliment(pickCompliment());
+    const index = Math.floor(Math.random() * compliments.length);
+    setCompliment(compliments[index]);
   }
 
   return (
@@ -34,7 +26,6 @@ export default function App() {
       <Text style={styles.hello}>Hello, M!</Text>
       <Text style={styles.niceWords}>Good to see you.</Text>
       <Text style={styles.compliment}>{compliment}</Text>
-      <Text style={styles.compliment}>{secondCompliment}</Text>
       <Button title="Give me a compliment" onPress={showCompliment} />
     </View>
   );
