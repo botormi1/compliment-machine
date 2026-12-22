@@ -19,15 +19,20 @@ const STORAGE_KEY = 'ownCompliments';
 const FAVORITES_KEY = 'favorites';
 
 export default function App() {
+  // what the app remembers while it is open
   const [ownCompliments, setOwnCompliments] = useState<string[]>([]);
   const [favorites, setFavorites] = useState<string[]>([]);
   const [compliment, setCompliment] = useState('Press the button when you need a kind word.');
   const [typed, setTyped] = useState(0);
   const [draft, setDraft] = useState('');
   const [screen, setScreen] = useState('home');
+
+  // worked out from the values above
   const compliments = [...starterCompliments, ...ownCompliments];
   const isFavorite = favorites.includes(compliment);
+  const canAdd = draft.trim().length > 0;
 
+  // load what was saved on this device, once, when the app opens
   useEffect(() => {
     async function loadCompliments() {
       const saved = await AsyncStorage.getItem(STORAGE_KEY);
@@ -44,6 +49,7 @@ export default function App() {
     loadFavorites();
   }, []);
 
+  // show one more letter at a time, until all are visible
   useEffect(() => {
     if (typed >= compliment.length + FADE_LENGTH) return;
     const timer = setTimeout(() => setTyped(typed + 1), 25);
@@ -51,11 +57,11 @@ export default function App() {
   }, [typed, compliment]);
 
   function showCompliment() {
-    const otherCompliments = compliments.filter((item) => item !== compliment)
+    const otherCompliments = compliments.filter((item) => item !== compliment);
 
     // when only one compliment exists, keep showing it
     if (otherCompliments.length === 0) return;
-    
+
     const index = Math.floor(Math.random() * otherCompliments.length);
     setCompliment(otherCompliments[index]);
     setTyped(0);
@@ -65,8 +71,8 @@ export default function App() {
     const text = draft.trim();
 
     // when text is empty, do not add it as compliment
-    if (text.length === 0) return;  
-  
+    if (text.length === 0) return;
+
     const newList = [...ownCompliments, text];
     setOwnCompliments(newList);
     AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(newList));
@@ -82,7 +88,6 @@ export default function App() {
 
     setFavorites(newFavorites);
     AsyncStorage.setItem(FAVORITES_KEY, JSON.stringify(newFavorites));
-
   }
 
   function letterColor(position: number) {
@@ -90,8 +95,7 @@ export default function App() {
     return `rgba(90, 42, 58, ${opacity})`;
   }
 
-  const canAdd = draft.trim().length > 0;
-
+  // the favorites screen
   if (screen === 'favorites') {
     return (
       <View style={styles.container}>
@@ -117,6 +121,7 @@ export default function App() {
     );
   }
 
+  // the home screen
   return (
     <View style={styles.container}>
       <Text style={styles.hello}>Hello, M!</Text>
