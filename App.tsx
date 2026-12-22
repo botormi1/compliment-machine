@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 const compliments = [
   'You can be proud of yourself today.',
@@ -13,9 +13,17 @@ const compliments = [
   'Please show yourself love today.',
 ];
 
+const FADE_LENGTH = 8;
+
 export default function App() {
   const [compliment, setCompliment] = useState('Press the button when you need a kind word.');
-  const [scale] = useState(() => new Animated.Value(1));
+  const [typed, setTyped] = useState(0);
+
+  useEffect(() => {
+    if (typed >= compliment.length + FADE_LENGTH) return;
+    const timer = setTimeout(() => setTyped(typed + 1), 30);
+    return () => clearTimeout(timer);
+  }, [typed, compliment]);
 
   function showCompliment() {
     const otherCompliments = compliments.filter((item) => item !== compliment)
@@ -25,18 +33,32 @@ export default function App() {
     
     const index = Math.floor(Math.random() * otherCompliments.length);
     setCompliment(otherCompliments[index]);
-    scale.setValue(0.9);
-    Animated.spring(scale, { toValue: 1, friction: 4, useNativeDriver: false }).start();
+    setTyped(0);
+  }
+
+  function letterColor(position: number) {
+    const opacity = Math.min(Math.max((typed - position) / FADE_LENGTH, 0), 1);
+    return `rgba(90, 42, 58, ${opacity})`;
   }
 
   return (
     <View style={styles.container}>
       <Text style={styles.hello}>Hello, M!</Text>
       <Text style={styles.niceWords}>Good to see you.</Text>
-      <Animated.View style={[styles.card, { transform: [{ scale }] }]}>
-        <Text style={styles.compliment}>{compliment}</Text>
-      </Animated.View>
-      <Pressable style={styles.button} onPress={showCompliment} accessibilityRole="button">
+      <View style={styles.card}>
+        <Text style={styles.compliment} accessibilityLabel={compliment}>
+          {Array.from(compliment).map((letter, position) => (
+            <Text key={position} style={{ color: letterColor(position) }}>
+              {letter}
+            </Text>
+          ))}
+        </Text>
+      </View>
+      <Pressable
+        style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
+        onPress={showCompliment}
+        accessibilityRole="button"
+      >
         <Text style={styles.buttonText}>Give me a compliment</Text>
       </Pressable>
     </View>
@@ -80,6 +102,10 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     paddingHorizontal: 32,
     borderRadius: 999,
+  },
+  buttonPressed: {
+    backgroundColor: '#E89DB1',
+    transform: [{ scale: 0.96 }],
   },
   buttonText: {
     fontSize: 18,
