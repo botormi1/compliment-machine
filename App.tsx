@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
 const starterCompliments = [
   'You can be proud of yourself today.',
@@ -24,6 +24,7 @@ export default function App() {
   const [compliment, setCompliment] = useState('Press the button when you need a kind word.');
   const [typed, setTyped] = useState(0);
   const [draft, setDraft] = useState('');
+  const [screen, setScreen] = useState('home');
   const compliments = [...starterCompliments, ...ownCompliments];
   const isFavorite = favorites.includes(compliment);
 
@@ -91,6 +92,31 @@ export default function App() {
 
   const canAdd = draft.trim().length > 0;
 
+  if (screen === 'favorites') {
+    return (
+      <View style={styles.container}>
+        <Text style={styles.hello}>Favorites</Text>
+        {favorites.length === 0 && (
+          <Text style={styles.favorite}>Tap a heart to keep a compliment here.</Text>
+        )}
+        <ScrollView style={styles.favoriteList}>
+          {favorites.map((item) => (
+            <Text key={item} style={styles.favorite}>
+              {item}
+            </Text>
+          ))}
+        </ScrollView>
+        <Pressable
+          style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
+          onPress={() => setScreen('home')}
+          accessibilityRole="button"
+        >
+          <Text style={styles.buttonText}>Back</Text>
+        </Pressable>
+      </View>
+    );
+  }
+
   return (
     <View style={styles.container}>
       <Text style={styles.hello}>Hello, M!</Text>
@@ -137,11 +163,9 @@ export default function App() {
       >
         <Text style={styles.buttonText}>Add it</Text>
       </Pressable>
-      {favorites.map((item) => (
-        <Text key={item} style={styles.favorite}>
-          {item}
-        </Text>
-      ))}
+      <Pressable style={styles.linkButton} onPress={() => setScreen('favorites')} accessibilityRole="button">
+        <Text style={styles.buttonText}>My favorites</Text>
+      </Pressable>
     </View>
   );
 }
@@ -152,7 +176,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: '#FCE8ED',
-    padding: 24,
+    paddingHorizontal: 24,
+    paddingVertical: 64,
   },
   hello: {
     fontSize: 40,
@@ -222,5 +247,15 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     color: '#5A2A3A',
     marginTop: 12,
+  },
+  favoriteList: {
+    flexGrow: 0,
+    width: '100%',
+    maxWidth: 480,
+    marginVertical: 24,
+  },
+  linkButton: {
+    marginTop: 24,
+    padding: 12,
   },
 });
