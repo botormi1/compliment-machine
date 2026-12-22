@@ -16,6 +16,7 @@ const starterCompliments = [
 
 const FADE_LENGTH = 10;
 const STORAGE_KEY = 'ownCompliments';
+const FAVORITES_KEY = 'favorites';
 
 export default function App() {
   const [ownCompliments, setOwnCompliments] = useState<string[]>([]);
@@ -32,6 +33,14 @@ export default function App() {
       if (saved !== null) setOwnCompliments(JSON.parse(saved));
     }
     loadCompliments();
+  }, []);
+
+  useEffect(() => {
+    async function loadFavorites() {
+      const saved = await AsyncStorage.getItem(FAVORITES_KEY);
+      if (saved !== null) setFavorites(JSON.parse(saved));
+    }
+    loadFavorites();
   }, []);
 
   useEffect(() => {
@@ -66,11 +75,13 @@ export default function App() {
   }
 
   function toggleFavorite() {
-    if (isFavorite) {
-      setFavorites(favorites.filter((item) => item !== compliment));
-    } else {
-      setFavorites([...favorites, compliment]);
-    }
+    const newFavorites = isFavorite
+      ? favorites.filter((item) => item !== compliment)
+      : [...favorites, compliment];
+
+    setFavorites(newFavorites);
+    AsyncStorage.setItem(FAVORITES_KEY, JSON.stringify(newFavorites));
+
   }
 
   function letterColor(position: number) {
