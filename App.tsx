@@ -137,6 +137,11 @@ export default function App() {
       >
         <Text style={styles.buttonText}>Add it</Text>
       </Pressable>
+      {favorites.map((item) => (
+        <Text key={item} style={styles.favorite}>
+          {item}
+        </Text>
+      ))}
     </View>
   );
 }
@@ -211,5 +216,11 @@ const styles = StyleSheet.create({
   heart: {
     fontSize: 32,
     color: '#E0708F',
+  },
+  favorite: {
+    fontSize: 18,
+    textAlign: 'center',
+    color: '#5A2A3A',
+    marginTop: 12,
   },
 });
