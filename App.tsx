@@ -1,3 +1,4 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
@@ -14,12 +15,22 @@ const starterCompliments = [
 ];
 
 const FADE_LENGTH = 10;
+const STORAGE_KEY = 'ownCompliments';
 
 export default function App() {
-  const [compliments, setCompliments] = useState(starterCompliments);
+  const [ownCompliments, setOwnCompliments] = useState<string[]>([]);
   const [compliment, setCompliment] = useState('Press the button when you need a kind word.');
   const [typed, setTyped] = useState(0);
   const [draft, setDraft] = useState('');
+  const compliments = [...starterCompliments, ...ownCompliments];
+
+  useEffect(() => {
+    async function loadCompliments() {
+      const saved = await AsyncStorage.getItem(STORAGE_KEY);
+      if (saved !== null) setOwnCompliments(JSON.parse(saved));
+    }
+    loadCompliments();
+  }, []);
 
   useEffect(() => {
     if (typed >= compliment.length + FADE_LENGTH) return;
@@ -44,7 +55,9 @@ export default function App() {
     // when text is empty, do not add it as compliment
     if (text.length === 0) return;  
   
-    setCompliments([...compliments, text]);
+    const newList = [...ownCompliments, text];
+    setOwnCompliments(newList);
+    AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(newList));
     setCompliment(text);
     setTyped(0);
     setDraft('');
