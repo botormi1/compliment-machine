@@ -1,23 +1,25 @@
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
-const compliments = [
+const starterCompliments = [
   'You can be proud of yourself today.',
-  "You don't have to earn rest, kindness or love.",
-  'Look at you, learning something new. That takes heart.',
-  'Going slowly still counts as going.',
-  'You ask good questions. Never stop.',
-  "You don't have to do everything at once.",
-  'The world is warmer with you in it.',
-  'Be as gentle with yourself today as you would be with a good friend.',
-  'Please show yourself love today.',
+  // "You don't have to earn rest, kindness or love.",
+  // 'Look at you, learning something new. That takes heart.',
+  // 'Going slowly still counts as going.',
+  // 'You ask good questions. Never stop.',
+  // "You don't have to do everything at once.",
+  // 'The world is warmer with you in it.',
+  // 'Be as gentle with yourself today as you would be with a good friend.',
+  // 'Please show yourself love today.',
 ];
 
 const FADE_LENGTH = 10;
 
 export default function App() {
+  const [compliments, setCompliments] = useState(starterCompliments);
   const [compliment, setCompliment] = useState('Press the button when you need a kind word.');
   const [typed, setTyped] = useState(0);
+  const [draft, setDraft] = useState('');
 
   useEffect(() => {
     if (typed >= compliment.length + FADE_LENGTH) return;
@@ -34,6 +36,18 @@ export default function App() {
     const index = Math.floor(Math.random() * otherCompliments.length);
     setCompliment(otherCompliments[index]);
     setTyped(0);
+  }
+
+  function addCompliment() {
+    const text = draft.trim();
+
+    // when text is empty, do not add it as compliment
+    if (text.length === 0) return;  
+  
+    setCompliments([...compliments, text]);
+    setCompliment(text);
+    setTyped(0);
+    setDraft('');
   }
 
   function letterColor(position: number) {
@@ -60,6 +74,22 @@ export default function App() {
         accessibilityRole="button"
       >
         <Text style={styles.buttonText}>Give me a compliment</Text>
+      </Pressable>
+      <TextInput
+        style={styles.input}
+        value={draft}
+        onChangeText={setDraft}
+        onSubmitEditing={addCompliment}
+        placeholder="Write your own kind words"
+        placeholderTextColor="#9A6B7B"
+        accessibilityLabel="Your own compliment"
+      />
+      <Pressable
+        style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
+        onPress={addCompliment}
+        accessibilityRole="button"
+      >
+        <Text style={styles.buttonText}>Add it</Text>
       </Pressable>
     </View>
   );
@@ -110,6 +140,18 @@ const styles = StyleSheet.create({
   buttonText: {
     fontSize: 18,
     fontWeight: 'bold',
+    color: '#5A2A3A',
+  },
+  input: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 24,
+    paddingVertical: 16,
+    paddingHorizontal: 24,
+    marginTop: 48,
+    marginBottom: 16,
+    width: '100%',
+    maxWidth: 480,
+    fontSize: 18,
     color: '#5A2A3A',
   },
 });
