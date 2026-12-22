@@ -19,10 +19,12 @@ const STORAGE_KEY = 'ownCompliments';
 
 export default function App() {
   const [ownCompliments, setOwnCompliments] = useState<string[]>([]);
+  const [favorites, setFavorites] = useState<string[]>([]);
   const [compliment, setCompliment] = useState('Press the button when you need a kind word.');
   const [typed, setTyped] = useState(0);
   const [draft, setDraft] = useState('');
   const compliments = [...starterCompliments, ...ownCompliments];
+  const isFavorite = favorites.includes(compliment);
 
   useEffect(() => {
     async function loadCompliments() {
@@ -63,6 +65,14 @@ export default function App() {
     setDraft('');
   }
 
+  function toggleFavorite() {
+    if (isFavorite) {
+      setFavorites(favorites.filter((item) => item !== compliment));
+    } else {
+      setFavorites([...favorites, compliment]);
+    }
+  }
+
   function letterColor(position: number) {
     const opacity = Math.min(Math.max((typed - position) / FADE_LENGTH, 0), 1);
     return `rgba(90, 42, 58, ${opacity})`;
@@ -82,6 +92,14 @@ export default function App() {
             </Text>
           ))}
         </Text>
+        <Pressable
+          style={styles.heartButton}
+          onPress={toggleFavorite}
+          accessibilityRole="button"
+          accessibilityLabel={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+        >
+          <Text style={styles.heart}>{isFavorite ? '♥\uFE0E' : '♡'}</Text>
+        </Pressable>
       </View>
       <Pressable
         style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
@@ -135,7 +153,7 @@ const styles = StyleSheet.create({
     marginVertical: 32,
     width: '100%',
     maxWidth: 480,
-    minHeight: 160,
+    minHeight: 232,
     justifyContent: 'center',
   },
   compliment: {
@@ -172,5 +190,14 @@ const styles = StyleSheet.create({
     maxWidth: 480,
     fontSize: 18,
     color: '#5A2A3A',
+  },
+  heartButton: {
+    alignSelf: 'center',
+    marginTop: 16,
+    padding: 8,
+  },
+  heart: {
+    fontSize: 32,
+    color: '#E0708F',
   },
 });
