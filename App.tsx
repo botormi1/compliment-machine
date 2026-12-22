@@ -112,6 +112,7 @@ export default function App() {
         style={styles.input}
         value={draft}
         onChangeText={setDraft}
+        maxLength={120}
         onSubmitEditing={addCompliment}
         placeholder="Write your own kind words"
         placeholderTextColor="#9A6B7B"
@@ -153,7 +154,7 @@ const styles = StyleSheet.create({
     marginVertical: 32,
     width: '100%',
     maxWidth: 480,
-    minHeight: 232,
+    minHeight: 188,
     justifyContent: 'center',
   },
   compliment: {
@@ -193,8 +194,8 @@ const styles = StyleSheet.create({
   },
   heartButton: {
     alignSelf: 'center',
-    marginTop: 16,
-    padding: 8,
+    marginTop: 8,
+    padding: 4,
   },
   heart: {
     fontSize: 32,
