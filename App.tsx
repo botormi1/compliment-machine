@@ -17,8 +17,13 @@ export default function App() {
   const [compliment, setCompliment] = useState('Press the button when you need a kind word.');
 
   function showCompliment() {
-    const index = Math.floor(Math.random() * compliments.length);
-    setCompliment(compliments[index]);
+    const otherCompliments = compliments.filter((item) => item !== compliment)
+
+    // when only one compliment exists, keep showing it
+    if (otherCompliments.length === 0) return;
+    
+    const index = Math.floor(Math.random() * otherCompliments.length);
+    setCompliment(otherCompliments[index]);
   }
 
   return (
