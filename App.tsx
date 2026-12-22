@@ -81,10 +81,10 @@ export default function App() {
     setDraft('');
   }
 
-  function toggleFavorite() {
-    const newFavorites = isFavorite
-      ? favorites.filter((item) => item !== compliment)
-      : [...favorites, compliment];
+  function toggleFavorite(text: string) {
+    const newFavorites = favorites.includes(text)
+      ? favorites.filter((item) => item !== text)
+      : [...favorites, text];
 
     setFavorites(newFavorites);
     AsyncStorage.setItem(FAVORITES_KEY, JSON.stringify(newFavorites));
@@ -105,9 +105,17 @@ export default function App() {
         )}
         <ScrollView style={styles.favoriteList}>
           {favorites.map((item) => (
-            <Text key={item} style={styles.favorite}>
-              {item}
-            </Text>
+            <View key={item} style={styles.favoriteRow}>
+              <Text style={styles.favoriteText}>{item}</Text>
+              <Pressable
+                style={styles.removeButton}
+                onPress={() => toggleFavorite(item)}
+                accessibilityRole="button"
+                accessibilityLabel={`Remove from favorites: ${item}`}
+              >
+                <Text style={styles.heart}>{'♥\uFE0E'}</Text>
+              </Pressable>
+            </View>
           ))}
         </ScrollView>
         <Pressable
@@ -136,7 +144,7 @@ export default function App() {
         </Text>
         <Pressable
           style={styles.heartButton}
-          onPress={toggleFavorite}
+          onPress={() => toggleFavorite(compliment)}
           accessibilityRole="button"
           accessibilityLabel={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
         >
@@ -262,5 +270,26 @@ const styles = StyleSheet.create({
   linkButton: {
     marginTop: 24,
     padding: 12,
+  },
+  favoriteRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 12,
+    paddingVertical: 4,
+    paddingLeft: 16,
+    paddingRight: 8,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+  },
+  favoriteText: {
+    flex: 1,
+    paddingVertical: 8,
+    fontSize: 18,
+    color: '#5A2A3A',
+  },
+  removeButton: {
+    padding: 8,
+    minWidth: 48,
+    alignItems: 'center',
   },
 });
