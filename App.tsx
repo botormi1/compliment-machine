@@ -3,14 +3,14 @@ import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 const starterCompliments = [
   'You can be proud of yourself today.',
-  // "You don't have to earn rest, kindness or love.",
-  // 'Look at you, learning something new. That takes heart.',
-  // 'Going slowly still counts as going.',
-  // 'You ask good questions. Never stop.',
-  // "You don't have to do everything at once.",
-  // 'The world is warmer with you in it.',
-  // 'Be as gentle with yourself today as you would be with a good friend.',
-  // 'Please show yourself love today.',
+  "You don't have to earn rest, kindness or love.",
+  'Look at you, learning something new. That takes heart.',
+  'Going slowly still counts as going.',
+  'You ask good questions. Never stop.',
+  "You don't have to do everything at once.",
+  'The world is warmer with you in it.',
+  'Be as gentle with yourself today as you would be with a good friend.',
+  'Please show yourself love today.',
 ];
 
 const FADE_LENGTH = 10;
@@ -55,6 +55,8 @@ export default function App() {
     return `rgba(90, 42, 58, ${opacity})`;
   }
 
+  const canAdd = draft.trim().length > 0;
+
   return (
     <View style={styles.container}>
       <Text style={styles.hello}>Hello, M!</Text>
@@ -85,8 +87,9 @@ export default function App() {
         accessibilityLabel="Your own compliment"
       />
       <Pressable
-        style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
+        style={({ pressed }) => [styles.button, pressed && styles.buttonPressed, !canAdd && styles.buttonDisabled]}
         onPress={addCompliment}
+        disabled={!canAdd}
         accessibilityRole="button"
       >
         <Text style={styles.buttonText}>Add it</Text>
@@ -136,6 +139,9 @@ const styles = StyleSheet.create({
   buttonPressed: {
     backgroundColor: '#E89DB1',
     transform: [{ scale: 0.96 }],
+  },
+  buttonDisabled: {
+    opacity: 0.4,
   },
   buttonText: {
     fontSize: 18,
