@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 const compliments = [
   'You can be proud of yourself today.',
@@ -30,8 +30,12 @@ export default function App() {
     <View style={styles.container}>
       <Text style={styles.hello}>Hello, M!</Text>
       <Text style={styles.niceWords}>Good to see you.</Text>
-      <Text style={styles.compliment}>{compliment}</Text>
-      <Button title="Give me a compliment" onPress={showCompliment} />
+      <View style={styles.card}>
+        <Text style={styles.compliment}>{compliment}</Text>
+      </View>
+      <Pressable style={styles.button} onPress={showCompliment} accessibilityRole="button">
+        <Text style={styles.buttonText}>Give me a compliment</Text>
+      </Pressable>
     </View>
   );
 }
@@ -41,16 +45,42 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
+    backgroundColor: '#FCE8ED',
+    padding: 24,
   },
   hello: {
     fontSize: 40,
+    fontWeight: 'bold',
+    color: '#5A2A3A',
   },
   niceWords: {
     fontSize: 20,
+    color: '#5A2A3A',
+  },
+  card: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 24,
+    padding: 24,
+    marginVertical: 32,
+    width: '100%',
+    maxWidth: 480,
+    minHeight: 160,
+    justifyContent: 'center',
   },
   compliment: {
     fontSize: 24,
     textAlign: 'center',
-    margin: 24,
+    color: '#5A2A3A',
+  },
+  button: {
+    backgroundColor: '#F4B6C6',
+    paddingVertical: 16,
+    paddingHorizontal: 32,
+    borderRadius: 999,
+  },
+  buttonText: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#5A2A3A',
   },
 });
