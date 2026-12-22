@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 
 const compliments = [
   'You can be proud of yourself today.',
@@ -15,6 +15,7 @@ const compliments = [
 
 export default function App() {
   const [compliment, setCompliment] = useState('Press the button when you need a kind word.');
+  const [scale] = useState(() => new Animated.Value(1));
 
   function showCompliment() {
     const otherCompliments = compliments.filter((item) => item !== compliment)
@@ -24,15 +25,17 @@ export default function App() {
     
     const index = Math.floor(Math.random() * otherCompliments.length);
     setCompliment(otherCompliments[index]);
+    scale.setValue(0.9);
+    Animated.spring(scale, { toValue: 1, friction: 4, useNativeDriver: false }).start();
   }
 
   return (
     <View style={styles.container}>
       <Text style={styles.hello}>Hello, M!</Text>
       <Text style={styles.niceWords}>Good to see you.</Text>
-      <View style={styles.card}>
+      <Animated.View style={[styles.card, { transform: [{ scale }] }]}>
         <Text style={styles.compliment}>{compliment}</Text>
-      </View>
+      </Animated.View>
       <Pressable style={styles.button} onPress={showCompliment} accessibilityRole="button">
         <Text style={styles.buttonText}>Give me a compliment</Text>
       </Pressable>
