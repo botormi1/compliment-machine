@@ -13,7 +13,7 @@ const compliments = [
   'Please show yourself love today.',
 ];
 
-const FADE_LENGTH = 8;
+const FADE_LENGTH = 10;
 
 export default function App() {
   const [compliment, setCompliment] = useState('Press the button when you need a kind word.');
@@ -21,7 +21,7 @@ export default function App() {
 
   useEffect(() => {
     if (typed >= compliment.length + FADE_LENGTH) return;
-    const timer = setTimeout(() => setTyped(typed + 1), 30);
+    const timer = setTimeout(() => setTyped(typed + 1), 25);
     return () => clearTimeout(timer);
   }, [typed, compliment]);
 
