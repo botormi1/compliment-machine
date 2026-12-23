@@ -1,9 +1,16 @@
 // Lori, the small friend who lives in the app. HomeScreen shows her above the compliment card.
 // Pat her, and she is happy for a moment and gives you a compliment.
 
-import { Pressable, StyleSheet, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
 import { colors } from './colors';
 import { LoriHeart } from './LoriHeart';
+
+// Lori's little hop: how high she goes, and how long the way up and the landing take, in milliseconds.
+// Much higher than 10, and her ears bump into the words above her.
+const HOP_HEIGHT = 10;
+const HOP_UP_TIME = 150;
+const HOP_DOWN_TIME = 400;
 
 type LoriProps = {
   isHappy: boolean;
@@ -16,41 +23,71 @@ type LoriProps = {
  * HomeScreen tells her whether she is happy, and she tells HomeScreen when she is patted.
  */
 export function Lori({ isHappy, pats, onPat }: LoriProps) {
+  // how far she is from her place: 0 is at rest, and a minus number is higher up
+  const [hop] = useState(() => new Animated.Value(0));
+
+  // Hop each time pats changes. When the screen opens, pats is 0 and she stays still.
+  useEffect(() => {
+    if (pats === 0) return;
+    const animation = Animated.sequence([
+      // Easing.out makes her slow down on the way up, like a real jump
+      Animated.timing(hop, {
+        toValue: -HOP_HEIGHT,
+        duration: HOP_UP_TIME,
+        easing: Easing.out(Easing.quad),
+        useNativeDriver: false,
+      }),
+      // Easing.bounce makes her land with a few tiny bounces
+      Animated.timing(hop, {
+        toValue: 0,
+        duration: HOP_DOWN_TIME,
+        easing: Easing.bounce,
+        useNativeDriver: false,
+      }),
+    ]);
+    animation.start();
+    // stop leaves her where she is, so a quick new hop starts from there and she never jumps back first
+    return () => animation.stop();
+  }, [pats]);
+
   return (
     // for apps that read the screen aloud, she is one button called "Pat Lori", not many small boxes
     <Pressable style={styles.lori} onPress={onPat} accessibilityRole="button" accessibilityLabel="Pat Lori">
-      {/* The order matters: each part is drawn on top of the parts before it. */}
-      {/* These parts are always the same. */}
-      <View style={[styles.ear, styles.leftEar]} />
-      <View style={[styles.ear, styles.rightEar]} />
-      <View style={styles.body} />
-      <View style={[styles.cheek, styles.leftCheek]} />
-      <View style={[styles.cheek, styles.rightCheek]} />
-      <View style={[styles.foot, styles.leftFoot]} />
-      <View style={[styles.foot, styles.rightFoot]} />
-      <View style={styles.smile} />
+      {/* Only this inner box hops, with all of Lori in it. The button around it stays still. */}
+      <Animated.View style={[styles.lori, { transform: [{ translateY: hop }] }]}>
+        {/* The order matters: each part is drawn on top of the parts before it. */}
+        {/* These parts are always the same. */}
+        <View style={[styles.ear, styles.leftEar]} />
+        <View style={[styles.ear, styles.rightEar]} />
+        <View style={styles.body} />
+        <View style={[styles.cheek, styles.leftCheek]} />
+        <View style={[styles.cheek, styles.rightCheek]} />
+        <View style={[styles.foot, styles.leftFoot]} />
+        <View style={[styles.foot, styles.rightFoot]} />
+        <View style={styles.smile} />
 
-      {/* These parts change. <> and </> only hold several parts together, they draw nothing. */}
-      {isHappy ? (
-        <>
-          <View style={[styles.closedEye, styles.leftClosedEye]} />
-          <View style={[styles.closedEye, styles.rightClosedEye]} />
-          {/* a new key makes a new heart, so its show starts again each time she is made happy */}
-          <LoriHeart key={pats} />
-          {/* the arms come last, so she hugs the heart */}
-          <View style={[styles.arm, styles.leftHuggingArm]} />
-          <View style={[styles.arm, styles.rightHuggingArm]} />
-        </>
-      ) : (
-        <>
-          <View style={[styles.eye, styles.leftEye]} />
-          <View style={[styles.eye, styles.rightEye]} />
-          <View style={[styles.sparkle, styles.leftSparkle]} />
-          <View style={[styles.sparkle, styles.rightSparkle]} />
-          <View style={[styles.arm, styles.leftArm]} />
-          <View style={[styles.arm, styles.rightArm]} />
-        </>
-      )}
+        {/* These parts change. <> and </> only hold several parts together, they draw nothing. */}
+        {isHappy ? (
+          <>
+            <View style={[styles.closedEye, styles.leftClosedEye]} />
+            <View style={[styles.closedEye, styles.rightClosedEye]} />
+            {/* a new key makes a new heart, so its show starts again each time she is made happy */}
+            <LoriHeart key={pats} />
+            {/* the arms come last, so she hugs the heart */}
+            <View style={[styles.arm, styles.leftHuggingArm]} />
+            <View style={[styles.arm, styles.rightHuggingArm]} />
+          </>
+        ) : (
+          <>
+            <View style={[styles.eye, styles.leftEye]} />
+            <View style={[styles.eye, styles.rightEye]} />
+            <View style={[styles.sparkle, styles.leftSparkle]} />
+            <View style={[styles.sparkle, styles.rightSparkle]} />
+            <View style={[styles.arm, styles.leftArm]} />
+            <View style={[styles.arm, styles.rightArm]} />
+          </>
+        )}
+      </Animated.View>
     </Pressable>
   );
 }
