@@ -45,7 +45,7 @@ export function HomeScreen({
       <Text style={styles.hello}>Hello, M!</Text>
       <Text style={styles.niceWords}>Good to see you.</Text>
       <View style={styles.loriPlace}>
-        <Lori />
+        <Lori onPat={onNewCompliment} />
       </View>
       {/* a new key makes a new card, so each new compliment is typed from its first letter */}
       <ComplimentCard

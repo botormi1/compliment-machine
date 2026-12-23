@@ -1,4 +1,4 @@
-// Chooses which compliment comes next. App.tsx uses it when you press "Give me a compliment".
+// Chooses which compliment comes next. App.tsx uses it when you press "Give me a compliment" or pat Lori.
 
 /**
  * Picks a random compliment from the list, but never the one that is showing now.
