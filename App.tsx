@@ -1,18 +1,8 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-
-const starterCompliments = [
-  'You can be proud of yourself today.',
-  "You don't have to earn rest, kindness or love.",
-  'Look at you, learning something new. That takes heart.',
-  'Going slowly still counts as going.',
-  'You ask good questions. Never stop.',
-  "You don't have to do everything at once.",
-  'The world is warmer with you in it.',
-  'Be as gentle with yourself today as you would be with a good friend.',
-  'Please show yourself love today.',
-];
+import { colors } from './src/colors';
+import { starterCompliments } from './src/starterCompliments';
+import { loadList, saveList } from './src/storage';
 
 const FADE_LENGTH = 10;
 const STORAGE_KEY = 'ownCompliments';
@@ -35,16 +25,14 @@ export default function App() {
   // load what was saved on this device, once, when the app opens
   useEffect(() => {
     async function loadCompliments() {
-      const saved = await AsyncStorage.getItem(STORAGE_KEY);
-      if (saved !== null) setOwnCompliments(JSON.parse(saved));
+      setOwnCompliments(await loadList(STORAGE_KEY));
     }
     loadCompliments();
   }, []);
 
   useEffect(() => {
     async function loadFavorites() {
-      const saved = await AsyncStorage.getItem(FAVORITES_KEY);
-      if (saved !== null) setFavorites(JSON.parse(saved));
+      setFavorites(await loadList(FAVORITES_KEY));
     }
     loadFavorites();
   }, []);
@@ -75,7 +63,7 @@ export default function App() {
 
     const newList = [...ownCompliments, text];
     setOwnCompliments(newList);
-    AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(newList));
+    saveList(STORAGE_KEY, newList);
     setCompliment(text);
     setTyped(0);
     setDraft('');
@@ -87,7 +75,7 @@ export default function App() {
       : [...favorites, text];
 
     setFavorites(newFavorites);
-    AsyncStorage.setItem(FAVORITES_KEY, JSON.stringify(newFavorites));
+    saveList(FAVORITES_KEY, newFavorites);
   }
 
   function letterColor(position: number) {
@@ -165,7 +153,7 @@ export default function App() {
         maxLength={120}
         onSubmitEditing={addCompliment}
         placeholder="Write your own kind words"
-        placeholderTextColor="#9A6B7B"
+        placeholderTextColor={colors.placeholder}
         accessibilityLabel="Your own compliment"
       />
       <Pressable
@@ -188,21 +176,21 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#FCE8ED',
+    backgroundColor: colors.background,
     paddingHorizontal: 24,
     paddingVertical: 64,
   },
   hello: {
     fontSize: 40,
     fontWeight: 'bold',
-    color: '#5A2A3A',
+    color: colors.text,
   },
   niceWords: {
     fontSize: 20,
-    color: '#5A2A3A',
+    color: colors.text,
   },
   card: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
     borderRadius: 24,
     padding: 24,
     marginVertical: 32,
@@ -214,16 +202,16 @@ const styles = StyleSheet.create({
   compliment: {
     fontSize: 24,
     textAlign: 'center',
-    color: '#5A2A3A',
+    color: colors.text,
   },
   button: {
-    backgroundColor: '#F4B6C6',
+    backgroundColor: colors.button,
     paddingVertical: 16,
     paddingHorizontal: 32,
     borderRadius: 999,
   },
   buttonPressed: {
-    backgroundColor: '#E89DB1',
+    backgroundColor: colors.buttonPressed,
     transform: [{ scale: 0.96 }],
   },
   buttonDisabled: {
@@ -232,10 +220,10 @@ const styles = StyleSheet.create({
   buttonText: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#5A2A3A',
+    color: colors.text,
   },
   input: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
     borderRadius: 24,
     paddingVertical: 16,
     paddingHorizontal: 24,
@@ -244,7 +232,7 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 480,
     fontSize: 18,
-    color: '#5A2A3A',
+    color: colors.text,
   },
   heartButton: {
     alignSelf: 'center',
@@ -253,12 +241,12 @@ const styles = StyleSheet.create({
   },
   heart: {
     fontSize: 32,
-    color: '#E0708F',
+    color: colors.heart,
   },
   favorite: {
     fontSize: 18,
     textAlign: 'center',
-    color: '#5A2A3A',
+    color: colors.text,
     marginTop: 12,
   },
   favoriteList: {
@@ -278,14 +266,14 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
     paddingLeft: 16,
     paddingRight: 8,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
     borderRadius: 16,
   },
   favoriteText: {
     flex: 1,
     paddingVertical: 8,
     fontSize: 18,
-    color: '#5A2A3A',
+    color: colors.text,
   },
   removeButton: {
     padding: 8,
