@@ -61,13 +61,8 @@ export function ComplimentCard({ compliment, isFavorite, onHeartPress }: Complim
           ))}
         </Text>
       </View>
-      {compliment === null ? (
-        // no compliment, nothing to love yet: an invisible heart only keeps the space,
-        // and aria-hidden hides it from apps that read the screen aloud
-        <View style={[styles.heartButton, styles.invisible]} aria-hidden>
-          <Text style={styles.heart}>♡</Text>
-        </View>
-      ) : (
+      {/* no compliment yet, nothing to love yet: no heart */}
+      {compliment !== null && (
         <Pressable
           style={styles.heartButton}
           onPress={() => onHeartPress(compliment)}
@@ -83,7 +78,11 @@ export function ComplimentCard({ compliment, isFavorite, onHeartPress }: Complim
 }
 
 const styles = StyleSheet.create({
+  // 222 is the height with a heart: padding 48, text area 120, heart 54 (margin 8, padding 8, line 38).
+  // So the card is just as high for the hint, which has no heart and sits in the middle.
   card: {
+    minHeight: 222,
+    justifyContent: 'center',
     backgroundColor: colors.card,
     borderRadius: 24,
     padding: 24,
@@ -115,9 +114,7 @@ const styles = StyleSheet.create({
   },
   heart: {
     fontSize: 32,
+    lineHeight: 38, // set by us, because phones draw this heart in different heights
     color: colors.heart,
-  },
-  invisible: {
-    opacity: 0,
   },
 });
