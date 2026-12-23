@@ -1,3 +1,5 @@
+// The compliments that come with the app. The ones you add in the app are saved on the device, not here.
+
 export const starterCompliments = [
   'You can be proud of yourself today.',
   "You don't have to earn rest, kindness or love.",

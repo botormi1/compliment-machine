@@ -1,3 +1,5 @@
+// All the colors of the app, each with a name. Change one here and it changes everywhere it is used.
+
 export const colors = {
   background: '#FCE8ED',
   card: '#FFFFFF',

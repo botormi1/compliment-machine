@@ -1,3 +1,5 @@
+// The whole app starts here. It remembers what is happening and draws the two screens: home and favorites.
+
 import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { colors } from './src/colors';
@@ -5,7 +7,10 @@ import { PinkButton } from './src/PinkButton';
 import { starterCompliments } from './src/starterCompliments';
 import { loadList, saveList } from './src/storage';
 
+// how many letters are fading in at the same time
 const FADE_LENGTH = 10;
+
+// the names our lists are saved under. With a new name, the app would not find the old list.
 const STORAGE_KEY = 'ownCompliments';
 const FAVORITES_KEY = 'favorites';
 
@@ -24,6 +29,7 @@ export default function App() {
   const canAdd = draft.trim().length > 0;
 
   // load what was saved on this device, once, when the app opens
+  // the empty list [] at the end is what means "only once"
   useEffect(() => {
     async function loadCompliments() {
       setOwnCompliments(await loadList(STORAGE_KEY));
@@ -39,29 +45,38 @@ export default function App() {
   }, []);
 
   // show one more letter at a time, until all are visible
+  // [typed, compliment] means: run this again when one of them changes.
+  // Each run adds 1 to typed, and that starts the next run.
   useEffect(() => {
     if (typed >= compliment.length + FADE_LENGTH) return;
     const timer = setTimeout(() => setTyped(typed + 1), 25);
+    // stop the old timer before the next run, so two timers never count at once
     return () => clearTimeout(timer);
   }, [typed, compliment]);
 
+  /** Shows a random compliment, but never the same one twice in a row. */
   function showCompliment() {
     const otherCompliments = compliments.filter((item) => item !== compliment);
 
     // when only one compliment exists, keep showing it
     if (otherCompliments.length === 0) return;
 
+    // Math.random() gives a number from 0 up to, but not including, 1.
+    // Times the length, rounded down, it becomes a position in the list.
     const index = Math.floor(Math.random() * otherCompliments.length);
     setCompliment(otherCompliments[index]);
-    setTyped(0);
+    setTyped(0); // start typing from the first letter
   }
 
+  /** Adds the text from the text box to your own compliments, saves it and shows it. */
   function addCompliment() {
     const text = draft.trim();
 
     // when text is empty, do not add it as compliment
     if (text.length === 0) return;
 
+    // make a new list instead of changing the old one:
+    // React only notices a change when it gets a new list
     const newList = [...ownCompliments, text];
     setOwnCompliments(newList);
     saveList(STORAGE_KEY, newList);
@@ -70,7 +85,9 @@ export default function App() {
     setDraft('');
   }
 
+  /** Adds a compliment to the favorites, or removes it when it is already there. */
   function toggleFavorite(text: string) {
+    // a new list again: without this text, or with it added at the end
     const newFavorites = favorites.includes(text)
       ? favorites.filter((item) => item !== text)
       : [...favorites, text];
@@ -79,8 +96,11 @@ export default function App() {
     saveList(FAVORITES_KEY, newFavorites);
   }
 
+  /** Gives one letter its color. Letters typed longer ago are easier to see, and that makes the fade. */
   function letterColor(position: number) {
+    // 0 is invisible, 1 is fully visible. min and max keep the number between 0 and 1.
     const opacity = Math.min(Math.max((typed - position) / FADE_LENGTH, 0), 1);
+    // 90, 42, 58 is the same color as colors.text, written as red, green and blue
     return `rgba(90, 42, 58, ${opacity})`;
   }
 
@@ -102,6 +122,7 @@ export default function App() {
                 accessibilityRole="button"
                 accessibilityLabel={`Remove from favorites: ${item}`}
               >
+                {/* \uFE0E is an invisible sign that asks for a plain heart, not the emoji */}
                 <Text style={styles.heart}>{'♥\uFE0E'}</Text>
               </Pressable>
             </View>
@@ -119,6 +140,7 @@ export default function App() {
       <Text style={styles.niceWords}>Good to see you.</Text>
       <View style={styles.card}>
         <Text style={styles.compliment} accessibilityLabel={compliment}>
+          {/* every letter is its own Text, so each one can have its own color */}
           {Array.from(compliment).map((letter, position) => (
             <Text key={position} style={{ color: letterColor(position) }}>
               {letter}

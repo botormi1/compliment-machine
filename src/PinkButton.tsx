@@ -1,15 +1,20 @@
+// The pink button of the app. App.tsx uses it on both screens.
+
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { colors } from './colors';
 
 type PinkButtonProps = {
   title: string;
   onPress: () => void;
-  disabled?: boolean;
+  disabled?: boolean; // the ? means you can leave it out
 };
 
+/** A round pink button. It gets darker and a little smaller while pressed, and faded when disabled. */
 export function PinkButton({ title, onPress, disabled = false }: PinkButtonProps) {
   return (
     <Pressable
+      // Pressable tells us if a finger is on the button right now.
+      // "pressed && x" means: use x only while pressed is true.
       style={({ pressed }) => [styles.button, pressed && styles.buttonPressed, disabled && styles.buttonDisabled]}
       onPress={onPress}
       disabled={disabled}
@@ -25,7 +30,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.button,
     paddingVertical: 16,
     paddingHorizontal: 32,
-    borderRadius: 999,
+    borderRadius: 999, // more than the button needs, so the ends are always fully round
   },
   buttonPressed: {
     backgroundColor: colors.buttonPressed,
