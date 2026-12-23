@@ -7,6 +7,9 @@ import { colors } from './colors';
 // how many letters are fading in at the same time
 const FADE_LENGTH = 10;
 
+// a text with more letters than this gets smaller letters
+const LONG_TEXT = 60;
+
 type ComplimentCardProps = {
   text: string;
   isFavorite: boolean;
@@ -19,6 +22,7 @@ type ComplimentCardProps = {
  */
 export function ComplimentCard({ text, isFavorite, onHeartPress }: ComplimentCardProps) {
   const [typed, setTyped] = useState(0);
+  const isLong = text.length > LONG_TEXT;
 
   // show one more letter at a time, until all are visible
   // [typed, text] means: run this again when one of them changes.
@@ -40,14 +44,16 @@ export function ComplimentCard({ text, isFavorite, onHeartPress }: ComplimentCar
 
   return (
     <View style={styles.card}>
-      <Text style={styles.compliment} accessibilityLabel={text}>
-        {/* every letter is its own Text, so each one can have its own color */}
-        {Array.from(text).map((letter, position) => (
-          <Text key={position} style={{ color: letterColor(position) }}>
-            {letter}
-          </Text>
-        ))}
-      </Text>
+      <View style={styles.textArea}>
+        <Text style={[styles.compliment, isLong && styles.complimentSmall]} accessibilityLabel={text}>
+          {/* every letter is its own Text, so each one can have its own color */}
+          {Array.from(text).map((letter, position) => (
+            <Text key={position} style={{ color: letterColor(position) }}>
+              {letter}
+            </Text>
+          ))}
+        </Text>
+      </View>
       <Pressable
         style={styles.heartButton}
         onPress={onHeartPress}
@@ -69,13 +75,23 @@ const styles = StyleSheet.create({
     marginVertical: 32,
     width: '100%',
     maxWidth: 480,
-    minHeight: 188,
+  },
+  // Short and long compliments get the same space, so the heart and everything below stay in place.
+  // It is a minimum, not a fixed height, so the card can still grow when the phone uses larger text.
+  textArea: {
+    minHeight: 120,
     justifyContent: 'center',
   },
   compliment: {
     fontSize: 24,
+    lineHeight: 30,
     textAlign: 'center',
     color: colors.text,
+  },
+  // smaller letters, so a long compliment fits in the same space as a short one
+  complimentSmall: {
+    fontSize: 18,
+    lineHeight: 24,
   },
   heartButton: {
     alignSelf: 'center',
