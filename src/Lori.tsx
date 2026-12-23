@@ -1,45 +1,24 @@
 // Lori, the small friend who lives in the app. HomeScreen shows her above the compliment card.
 // Pat her, and she is happy for a moment and gives you a compliment.
 
-import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { colors } from './colors';
-import { HEART_TIME, LoriHeart } from './LoriHeart';
-
-// Lori stays happy after a pat for as long as her heart is there.
-// To change it, change the times in LoriHeart.tsx.
-const HAPPY_TIME = HEART_TIME;
+import { LoriHeart } from './LoriHeart';
 
 type LoriProps = {
+  isHappy: boolean;
+  pats: number; // how often she was made happy, by a pat or by the pink button
   onPat: () => void;
 };
 
 /**
  * Draws Lori. There is no picture: she is only boxes with round corners, laid on top of each other.
- * She remembers by herself whether she is happy, and tells HomeScreen when she is patted.
+ * HomeScreen tells her whether she is happy, and she tells HomeScreen when she is patted.
  */
-export function Lori({ onPat }: LoriProps) {
-  const [isHappy, setIsHappy] = useState(false);
-  const [pats, setPats] = useState(0);
-
-  // When Lori is happy, wait a moment and then make her calm again.
-  // pats is in the list so that every new pat stops the old timer and starts the time again.
-  useEffect(() => {
-    if (!isHappy) return;
-    const timer = setTimeout(() => setIsHappy(false), HAPPY_TIME);
-    return () => clearTimeout(timer);
-  }, [isHappy, pats]);
-
-  /** Makes Lori happy, counts the pat and tells HomeScreen about it. */
-  function handlePat() {
-    setIsHappy(true);
-    setPats(pats + 1);
-    onPat();
-  }
-
+export function Lori({ isHappy, pats, onPat }: LoriProps) {
   return (
     // for apps that read the screen aloud, she is one button called "Pat Lori", not many small boxes
-    <Pressable style={styles.lori} onPress={handlePat} accessibilityRole="button" accessibilityLabel="Pat Lori">
+    <Pressable style={styles.lori} onPress={onPat} accessibilityRole="button" accessibilityLabel="Pat Lori">
       {/* The order matters: each part is drawn on top of the parts before it. */}
       {/* These parts are always the same. */}
       <View style={[styles.ear, styles.leftEar]} />
@@ -56,7 +35,7 @@ export function Lori({ onPat }: LoriProps) {
         <>
           <View style={[styles.closedEye, styles.leftClosedEye]} />
           <View style={[styles.closedEye, styles.rightClosedEye]} />
-          {/* a new key makes a new heart, so every pat starts its show again */}
+          {/* a new key makes a new heart, so its show starts again each time she is made happy */}
           <LoriHeart key={pats} />
           {/* the arms come last, so she hugs the heart */}
           <View style={[styles.arm, styles.leftHuggingArm]} />

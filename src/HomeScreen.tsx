@@ -1,13 +1,18 @@
 // The first screen you see: the greeting, Lori, the compliment card and the box for your own words.
 // App.tsx shows it.
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { colors } from './colors';
 import { ComplimentCard } from './ComplimentCard';
 import { Lori } from './Lori';
+import { HEART_TIME } from './LoriHeart';
 import { PinkButton } from './PinkButton';
 import { Screen } from './Screen';
+
+// Lori stays happy for as long as her heart is there.
+// To change it, change the times in LoriHeart.tsx.
+const HAPPY_TIME = HEART_TIME;
 
 type HomeScreenProps = {
   compliment: string | null; // a text, or null when there is no compliment yet
@@ -19,7 +24,7 @@ type HomeScreenProps = {
 };
 
 /**
- * Draws the home screen. It only remembers the words you are typing in the box.
+ * Draws the home screen. It remembers the words you are typing in the box and whether Lori is happy.
  * Everything else comes from App.tsx, and it tells App.tsx when something is pressed.
  */
 export function HomeScreen({
@@ -30,9 +35,28 @@ export function HomeScreen({
   onAddCompliment,
   onOpenFavorites,
 }: HomeScreenProps) {
+  // whether Lori is happy now, and how often she was made happy, by a pat or by the pink button
+  const [isHappy, setIsHappy] = useState(false);
+  const [pats, setPats] = useState(0);
+
   // the words in the text box, before they are added
   const [draft, setDraft] = useState('');
   const canAdd = draft.trim().length > 0;
+
+  // When Lori is happy, wait a moment and then make her calm again.
+  // pats is in the list so that every pat or button press stops the old timer and starts the time again.
+  useEffect(() => {
+    if (!isHappy) return;
+    const timer = setTimeout(() => setIsHappy(false), HAPPY_TIME);
+    return () => clearTimeout(timer);
+  }, [isHappy, pats]);
+
+  /** Makes Lori happy, counts it in pats and asks for a new compliment. Patting her and the pink button both use it. */
+  function cheerLori() {
+    setIsHappy(true);
+    setPats(pats + 1);
+    onNewCompliment();
+  }
 
   /** Hands the words to App.tsx, which saves them, and empties the text box. */
   function addDraft() {
@@ -45,7 +69,7 @@ export function HomeScreen({
       <Text style={styles.hello}>Hello, M!</Text>
       <Text style={styles.niceWords}>Good to see you.</Text>
       <View style={styles.loriPlace}>
-        <Lori onPat={onNewCompliment} />
+        <Lori isHappy={isHappy} pats={pats} onPat={cheerLori} />
       </View>
       {/* a new key makes a new card, so each new compliment is typed from its first letter */}
       <ComplimentCard
@@ -54,7 +78,7 @@ export function HomeScreen({
         isFavorite={isFavorite}
         onHeartPress={onHeartPress}
       />
-      <PinkButton title="Give me a compliment" onPress={onNewCompliment} />
+      <PinkButton title="Give me a compliment" onPress={cheerLori} />
       <TextInput
         style={styles.input}
         value={draft}
