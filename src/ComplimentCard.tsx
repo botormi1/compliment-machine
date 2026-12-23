@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.card,
     borderRadius: 24,
     padding: 24,
-    marginVertical: 32,
+    marginBottom: 24,
     width: '100%',
     maxWidth: 480,
   },

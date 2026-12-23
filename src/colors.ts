@@ -8,4 +8,9 @@ export const colors = {
   button: '#F4B6C6',
   buttonPressed: '#E89DB1',
   heart: '#E0708F',
+
+  // Lori's colors
+  friendBody: '#FFF6F8',
+  friendLight: '#F7BFCD',
+  friendDark: '#EE9BB0',
 };

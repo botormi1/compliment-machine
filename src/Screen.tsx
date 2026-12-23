@@ -21,6 +21,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: colors.background,
     paddingHorizontal: 24,
-    paddingVertical: 64,
+    paddingVertical: 48,
   },
 });

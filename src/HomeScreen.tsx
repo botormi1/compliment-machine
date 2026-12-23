@@ -1,10 +1,11 @@
-// The first screen you see: the greeting, the compliment card and the box for your own words.
+// The first screen you see: the greeting, Lori, the compliment card and the box for your own words.
 // App.tsx shows it.
 
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { colors } from './colors';
 import { ComplimentCard } from './ComplimentCard';
+import { Lori } from './Lori';
 import { PinkButton } from './PinkButton';
 import { Screen } from './Screen';
 
@@ -43,6 +44,9 @@ export function HomeScreen({
     <Screen>
       <Text style={styles.hello}>Hello, M!</Text>
       <Text style={styles.niceWords}>Good to see you.</Text>
+      <View style={styles.loriPlace}>
+        <Lori />
+      </View>
       {/* a new key makes a new card, so each new compliment is typed from its first letter */}
       <ComplimentCard
         key={compliment}
@@ -79,12 +83,19 @@ const styles = StyleSheet.create({
     fontSize: 20,
     color: colors.text,
   },
+  // Lori sits on the card: marginBottom below zero pulls the card up under her feet,
+  // and zIndex puts her in front of it.
+  loriPlace: {
+    marginTop: 8,
+    marginBottom: -16,
+    zIndex: 1,
+  },
   input: {
     backgroundColor: colors.card,
     borderRadius: 24,
     paddingVertical: 16,
     paddingHorizontal: 24,
-    marginTop: 48,
+    marginTop: 24,
     marginBottom: 16,
     width: '100%',
     maxWidth: 480,
@@ -92,7 +103,7 @@ const styles = StyleSheet.create({
     color: colors.text,
   },
   linkButton: {
-    marginTop: 24,
+    marginTop: 8,
     padding: 12,
   },
   linkText: {
