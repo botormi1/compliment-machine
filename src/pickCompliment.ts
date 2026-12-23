@@ -1,7 +1,10 @@
 // Chooses which compliment comes next. App.tsx uses it when you press "Give me a compliment".
 
-/** Picks a random compliment from the list, but never the one that is showing now. */
-export function pickCompliment(compliments: string[], current: string): string {
+/**
+ * Picks a random compliment from the list, but never the one that is showing now.
+ * current is null when no compliment is showing yet.
+ */
+export function pickCompliment(compliments: string[], current: string | null): string | null {
   const otherCompliments = compliments.filter((item) => item !== current);
 
   // when only one compliment exists, keep showing it

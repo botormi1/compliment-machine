@@ -1,4 +1,5 @@
 // The white card on the home screen. It types a compliment in, letter by letter, and has the heart.
+// Before the first compliment, it shows a hint without a heart.
 
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -10,18 +11,23 @@ const FADE_LENGTH = 10;
 // a text with more letters than this gets smaller letters
 const LONG_TEXT = 60;
 
+// shown until the first compliment. It is not a compliment itself, so it can't be a favorite.
+const HINT = 'Press the button when you need a kind word.';
+
 type ComplimentCardProps = {
-  text: string;
+  compliment: string | null; // a text, or null when there is no compliment yet
   isFavorite: boolean;
-  onHeartPress: () => void;
+  onHeartPress: (compliment: string) => void;
 };
 
 /**
  * Shows one compliment. The card only remembers how far the typing is.
  * App.tsx remembers the compliment itself and whether it is a favorite.
  */
-export function ComplimentCard({ text, isFavorite, onHeartPress }: ComplimentCardProps) {
+export function ComplimentCard({ compliment, isFavorite, onHeartPress }: ComplimentCardProps) {
   const [typed, setTyped] = useState(0);
+  // ?? means: when compliment is null, use the hint instead
+  const text = compliment ?? HINT;
   const isLong = text.length > LONG_TEXT;
 
   // show one more letter at a time, until all are visible
@@ -38,8 +44,9 @@ export function ComplimentCard({ text, isFavorite, onHeartPress }: ComplimentCar
   function letterColor(position: number) {
     // 0 is invisible, 1 is fully visible. min and max keep the number between 0 and 1.
     const opacity = Math.min(Math.max((typed - position) / FADE_LENGTH, 0), 1);
-    // 90, 42, 58 is the same color as colors.text, written as red, green and blue
-    return `rgba(90, 42, 58, ${opacity})`;
+    // the same colors as colors.placeholder and colors.text, written as red, green and blue
+    const color = compliment === null ? '154, 107, 123' : '90, 42, 58';
+    return `rgba(${color}, ${opacity})`;
   }
 
   return (
@@ -54,15 +61,23 @@ export function ComplimentCard({ text, isFavorite, onHeartPress }: ComplimentCar
           ))}
         </Text>
       </View>
-      <Pressable
-        style={styles.heartButton}
-        onPress={onHeartPress}
-        accessibilityRole="button"
-        accessibilityLabel={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
-      >
-        {/* \uFE0E is an invisible sign that asks for a plain heart, not the emoji */}
-        <Text style={styles.heart}>{isFavorite ? '♥\uFE0E' : '♡'}</Text>
-      </Pressable>
+      {compliment === null ? (
+        // no compliment, nothing to love yet: an invisible heart only keeps the space,
+        // and aria-hidden hides it from apps that read the screen aloud
+        <View style={[styles.heartButton, styles.invisible]} aria-hidden>
+          <Text style={styles.heart}>♡</Text>
+        </View>
+      ) : (
+        <Pressable
+          style={styles.heartButton}
+          onPress={() => onHeartPress(compliment)}
+          accessibilityRole="button"
+          accessibilityLabel={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+        >
+          {/* \uFE0E is an invisible sign that asks for a plain heart, not the emoji */}
+          <Text style={styles.heart}>{isFavorite ? '♥\uFE0E' : '♡'}</Text>
+        </Pressable>
+      )}
     </View>
   );
 }
@@ -101,5 +116,8 @@ const styles = StyleSheet.create({
   heart: {
     fontSize: 32,
     color: colors.heart,
+  },
+  invisible: {
+    opacity: 0,
   },
 });

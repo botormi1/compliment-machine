@@ -19,13 +19,14 @@ export default function App() {
   // what the app remembers while it is open
   const [ownCompliments, setOwnCompliments] = useState<string[]>([]);
   const [favorites, setFavorites] = useState<string[]>([]);
-  const [compliment, setCompliment] = useState('Press the button when you need a kind word.');
+  // null means "no compliment yet". string | null means: either a text, or nothing.
+  const [compliment, setCompliment] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
   const [screen, setScreen] = useState('home');
 
   // worked out from the values above
   const compliments = [...starterCompliments, ...ownCompliments];
-  const isFavorite = favorites.includes(compliment);
+  const isFavorite = compliment !== null && favorites.includes(compliment);
   const canAdd = draft.trim().length > 0;
 
   // load what was saved on this device, once, when the app opens
@@ -95,9 +96,9 @@ export default function App() {
       {/* a new key makes a new card, so each new compliment is typed from its first letter */}
       <ComplimentCard
         key={compliment}
-        text={compliment}
+        compliment={compliment}
         isFavorite={isFavorite}
-        onHeartPress={() => toggleFavorite(compliment)}
+        onHeartPress={toggleFavorite}
       />
       <PinkButton title="Give me a compliment" onPress={showCompliment} />
       <TextInput
