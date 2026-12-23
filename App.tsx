@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { colors } from './src/colors';
 import { FavoritesScreen } from './src/FavoritesScreen';
+import { pickCompliment } from './src/pickCompliment';
 import { PinkButton } from './src/PinkButton';
 import { starterCompliments } from './src/starterCompliments';
 import { loadList, saveList } from './src/storage';
@@ -58,15 +59,12 @@ export default function App() {
 
   /** Shows a random compliment, but never the same one twice in a row. */
   function showCompliment() {
-    const otherCompliments = compliments.filter((item) => item !== compliment);
+    const next = pickCompliment(compliments, compliment);
 
-    // when only one compliment exists, keep showing it
-    if (otherCompliments.length === 0) return;
+    // the same one again means there is no other, so there is nothing new to type
+    if (next === compliment) return;
 
-    // Math.random() gives a number from 0 up to, but not including, 1.
-    // Times the length, rounded down, it becomes a position in the list.
-    const index = Math.floor(Math.random() * otherCompliments.length);
-    setCompliment(otherCompliments[index]);
+    setCompliment(next);
     setTyped(0); // start typing from the first letter
   }
 
