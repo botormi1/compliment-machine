@@ -1,8 +1,10 @@
-// The whole app starts here. It remembers what is happening and draws the two screens: home and favorites.
+// The whole app starts here. It remembers what is happening, draws the home screen
+// and shows the favorites screen (src/FavoritesScreen.tsx) when it is open.
 
 import { useEffect, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { colors } from './src/colors';
+import { FavoritesScreen } from './src/FavoritesScreen';
 import { PinkButton } from './src/PinkButton';
 import { starterCompliments } from './src/starterCompliments';
 import { loadList, saveList } from './src/storage';
@@ -107,29 +109,11 @@ export default function App() {
   // the favorites screen
   if (screen === 'favorites') {
     return (
-      <View style={styles.container}>
-        <Text style={styles.hello}>Favorites</Text>
-        {favorites.length === 0 && (
-          <Text style={styles.favorite}>Tap a heart to keep a compliment here.</Text>
-        )}
-        <ScrollView style={styles.favoriteList}>
-          {favorites.map((item) => (
-            <View key={item} style={styles.favoriteRow}>
-              <Text style={styles.favoriteText}>{item}</Text>
-              <Pressable
-                style={styles.removeButton}
-                onPress={() => toggleFavorite(item)}
-                accessibilityRole="button"
-                accessibilityLabel={`Remove from favorites: ${item}`}
-              >
-                {/* \uFE0E is an invisible sign that asks for a plain heart, not the emoji */}
-                <Text style={styles.heart}>{'♥\uFE0E'}</Text>
-              </Pressable>
-            </View>
-          ))}
-        </ScrollView>
-        <PinkButton title="Back" onPress={() => setScreen('home')} />
-      </View>
+      <FavoritesScreen
+        favorites={favorites}
+        onRemove={toggleFavorite}
+        onBack={() => setScreen('home')}
+      />
     );
   }
 
@@ -153,6 +137,7 @@ export default function App() {
           accessibilityRole="button"
           accessibilityLabel={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
         >
+          {/* \uFE0E is an invisible sign that asks for a plain heart, not the emoji */}
           <Text style={styles.heart}>{isFavorite ? '♥\uFE0E' : '♡'}</Text>
         </Pressable>
       </View>
@@ -229,18 +214,6 @@ const styles = StyleSheet.create({
     fontSize: 32,
     color: colors.heart,
   },
-  favorite: {
-    fontSize: 18,
-    textAlign: 'center',
-    color: colors.text,
-    marginTop: 12,
-  },
-  favoriteList: {
-    flexGrow: 0,
-    width: '100%',
-    maxWidth: 480,
-    marginVertical: 24,
-  },
   linkButton: {
     marginTop: 24,
     padding: 12,
@@ -249,26 +222,5 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: 'bold',
     color: colors.text,
-  },
-  favoriteRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: 12,
-    paddingVertical: 4,
-    paddingLeft: 16,
-    paddingRight: 8,
-    backgroundColor: colors.card,
-    borderRadius: 16,
-  },
-  favoriteText: {
-    flex: 1,
-    paddingVertical: 8,
-    fontSize: 18,
-    color: colors.text,
-  },
-  removeButton: {
-    padding: 8,
-    minWidth: 48,
-    alignItems: 'center',
   },
 });

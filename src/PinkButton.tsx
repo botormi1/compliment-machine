@@ -1,4 +1,4 @@
-// The pink button of the app. App.tsx uses it on both screens.
+// The pink button of the app. Both screens use it.
 
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { colors } from './colors';
