@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { colors } from './src/colors';
+import { PinkButton } from './src/PinkButton';
 import { starterCompliments } from './src/starterCompliments';
 import { loadList, saveList } from './src/storage';
 
@@ -106,13 +107,7 @@ export default function App() {
             </View>
           ))}
         </ScrollView>
-        <Pressable
-          style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
-          onPress={() => setScreen('home')}
-          accessibilityRole="button"
-        >
-          <Text style={styles.buttonText}>Back</Text>
-        </Pressable>
+        <PinkButton title="Back" onPress={() => setScreen('home')} />
       </View>
     );
   }
@@ -139,13 +134,7 @@ export default function App() {
           <Text style={styles.heart}>{isFavorite ? '♥\uFE0E' : '♡'}</Text>
         </Pressable>
       </View>
-      <Pressable
-        style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
-        onPress={showCompliment}
-        accessibilityRole="button"
-      >
-        <Text style={styles.buttonText}>Give me a compliment</Text>
-      </Pressable>
+      <PinkButton title="Give me a compliment" onPress={showCompliment} />
       <TextInput
         style={styles.input}
         value={draft}
@@ -156,16 +145,9 @@ export default function App() {
         placeholderTextColor={colors.placeholder}
         accessibilityLabel="Your own compliment"
       />
-      <Pressable
-        style={({ pressed }) => [styles.button, pressed && styles.buttonPressed, !canAdd && styles.buttonDisabled]}
-        onPress={addCompliment}
-        disabled={!canAdd}
-        accessibilityRole="button"
-      >
-        <Text style={styles.buttonText}>Add it</Text>
-      </Pressable>
+      <PinkButton title="Add it" onPress={addCompliment} disabled={!canAdd} />
       <Pressable style={styles.linkButton} onPress={() => setScreen('favorites')} accessibilityRole="button">
-        <Text style={styles.buttonText}>My favorites</Text>
+        <Text style={styles.linkText}>My favorites</Text>
       </Pressable>
     </View>
   );
@@ -204,24 +186,6 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     color: colors.text,
   },
-  button: {
-    backgroundColor: colors.button,
-    paddingVertical: 16,
-    paddingHorizontal: 32,
-    borderRadius: 999,
-  },
-  buttonPressed: {
-    backgroundColor: colors.buttonPressed,
-    transform: [{ scale: 0.96 }],
-  },
-  buttonDisabled: {
-    opacity: 0.4,
-  },
-  buttonText: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: colors.text,
-  },
   input: {
     backgroundColor: colors.card,
     borderRadius: 24,
@@ -258,6 +222,11 @@ const styles = StyleSheet.create({
   linkButton: {
     marginTop: 24,
     padding: 12,
+  },
+  linkText: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: colors.text,
   },
   favoriteRow: {
     flexDirection: 'row',
