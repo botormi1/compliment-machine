@@ -4,9 +4,11 @@
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { colors } from './colors';
+import { HEART_TIME, LoriHeart } from './LoriHeart';
 
-// how long Lori stays happy after a pat, in milliseconds (1500 is one and a half seconds)
-const HAPPY_TIME = 1500;
+// Lori stays happy after a pat for as long as her heart is there.
+// To change it, change the times in LoriHeart.tsx.
+const HAPPY_TIME = HEART_TIME;
 
 type LoriProps = {
   onPat: () => void;
@@ -54,10 +56,8 @@ export function Lori({ onPat }: LoriProps) {
         <>
           <View style={[styles.closedEye, styles.leftClosedEye]} />
           <View style={[styles.closedEye, styles.rightClosedEye]} />
-          <View style={styles.heart}>
-            <View style={[styles.heartBar, styles.leftHeartBar]} />
-            <View style={[styles.heartBar, styles.rightHeartBar]} />
-          </View>
+          {/* a new key makes a new heart, so every pat starts its show again */}
+          <LoriHeart key={pats} />
           {/* the arms come last, so she hugs the heart */}
           <View style={[styles.arm, styles.leftHuggingArm]} />
           <View style={[styles.arm, styles.rightHuggingArm]} />
@@ -193,25 +193,4 @@ const styles = StyleSheet.create({
     borderBottomLeftRadius: 8,
     borderBottomRightRadius: 8,
   },
-
-  // The heart is two bars with round ends, tilted against each other like a V.
-  // The round tops become the two bumps, and the one sharp corner of each bar makes the point.
-  // The bars count left and top from this box, not from Lori.
-  heart: {
-    position: 'absolute',
-    left: 57,
-    top: 85,
-    width: 26,
-    height: 30,
-  },
-  heartBar: {
-    position: 'absolute',
-    top: 0,
-    width: 18,
-    height: 30,
-    borderRadius: 9,
-    backgroundColor: colors.heart,
-  },
-  leftHeartBar: { left: 0, borderBottomLeftRadius: 0, transform: [{ rotate: '-45deg' }] },
-  rightHeartBar: { left: 8, borderBottomRightRadius: 0, transform: [{ rotate: '45deg' }] },
 });
