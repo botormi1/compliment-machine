@@ -3,6 +3,7 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { colors } from './colors';
 import { PinkButton } from './PinkButton';
+import { Screen } from './Screen';
 
 type FavoritesScreenProps = {
   favorites: string[];
@@ -16,7 +17,7 @@ type FavoritesScreenProps = {
  */
 export function FavoritesScreen({ favorites, onRemove, onBack }: FavoritesScreenProps) {
   return (
-    <View style={styles.container}>
+    <Screen>
       <Text style={styles.title}>Favorites</Text>
       {favorites.length === 0 && (
         <Text style={styles.hint}>Tap a heart to keep a compliment here.</Text>
@@ -39,19 +40,11 @@ export function FavoritesScreen({ favorites, onRemove, onBack }: FavoritesScreen
         ))}
       </ScrollView>
       <PinkButton title="Back" onPress={onBack} />
-    </View>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.background,
-    paddingHorizontal: 24,
-    paddingVertical: 64,
-  },
   title: {
     fontSize: 40,
     fontWeight: 'bold',

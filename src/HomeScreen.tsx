@@ -2,10 +2,11 @@
 // App.tsx shows it.
 
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput } from 'react-native';
 import { colors } from './colors';
 import { ComplimentCard } from './ComplimentCard';
 import { PinkButton } from './PinkButton';
+import { Screen } from './Screen';
 
 type HomeScreenProps = {
   compliment: string | null; // a text, or null when there is no compliment yet
@@ -39,7 +40,7 @@ export function HomeScreen({
   }
 
   return (
-    <View style={styles.container}>
+    <Screen>
       <Text style={styles.hello}>Hello, M!</Text>
       <Text style={styles.niceWords}>Good to see you.</Text>
       {/* a new key makes a new card, so each new compliment is typed from its first letter */}
@@ -64,19 +65,11 @@ export function HomeScreen({
       <Pressable style={styles.linkButton} onPress={onOpenFavorites} accessibilityRole="button">
         <Text style={styles.linkText}>My favorites</Text>
       </Pressable>
-    </View>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.background,
-    paddingHorizontal: 24,
-    paddingVertical: 64,
-  },
   hello: {
     fontSize: 40,
     fontWeight: 'bold',
