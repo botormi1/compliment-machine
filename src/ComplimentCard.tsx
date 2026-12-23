@@ -1,0 +1,89 @@
+// The white card on the home screen. It types a compliment in, letter by letter, and has the heart.
+
+import { useEffect, useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { colors } from './colors';
+
+// how many letters are fading in at the same time
+const FADE_LENGTH = 10;
+
+type ComplimentCardProps = {
+  text: string;
+  isFavorite: boolean;
+  onHeartPress: () => void;
+};
+
+/**
+ * Shows one compliment. The card only remembers how far the typing is.
+ * App.tsx remembers the compliment itself and whether it is a favorite.
+ */
+export function ComplimentCard({ text, isFavorite, onHeartPress }: ComplimentCardProps) {
+  const [typed, setTyped] = useState(0);
+
+  // show one more letter at a time, until all are visible
+  // [typed, text] means: run this again when one of them changes.
+  // Each run adds 1 to typed, and that starts the next run.
+  useEffect(() => {
+    if (typed >= text.length + FADE_LENGTH) return;
+    const timer = setTimeout(() => setTyped(typed + 1), 25);
+    // stop the old timer before the next run, so two timers never count at once
+    return () => clearTimeout(timer);
+  }, [typed, text]);
+
+  /** Gives one letter its color. Letters typed longer ago are easier to see, and that makes the fade. */
+  function letterColor(position: number) {
+    // 0 is invisible, 1 is fully visible. min and max keep the number between 0 and 1.
+    const opacity = Math.min(Math.max((typed - position) / FADE_LENGTH, 0), 1);
+    // 90, 42, 58 is the same color as colors.text, written as red, green and blue
+    return `rgba(90, 42, 58, ${opacity})`;
+  }
+
+  return (
+    <View style={styles.card}>
+      <Text style={styles.compliment} accessibilityLabel={text}>
+        {/* every letter is its own Text, so each one can have its own color */}
+        {Array.from(text).map((letter, position) => (
+          <Text key={position} style={{ color: letterColor(position) }}>
+            {letter}
+          </Text>
+        ))}
+      </Text>
+      <Pressable
+        style={styles.heartButton}
+        onPress={onHeartPress}
+        accessibilityRole="button"
+        accessibilityLabel={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+      >
+        {/* \uFE0E is an invisible sign that asks for a plain heart, not the emoji */}
+        <Text style={styles.heart}>{isFavorite ? '♥\uFE0E' : '♡'}</Text>
+      </Pressable>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: {
+    backgroundColor: colors.card,
+    borderRadius: 24,
+    padding: 24,
+    marginVertical: 32,
+    width: '100%',
+    maxWidth: 480,
+    minHeight: 188,
+    justifyContent: 'center',
+  },
+  compliment: {
+    fontSize: 24,
+    textAlign: 'center',
+    color: colors.text,
+  },
+  heartButton: {
+    alignSelf: 'center',
+    marginTop: 8,
+    padding: 4,
+  },
+  heart: {
+    fontSize: 32,
+    color: colors.heart,
+  },
+});
