@@ -59,21 +59,23 @@ const styles = StyleSheet.create({
   // The heart is two bars with round ends, tilted against each other like a V.
   // The round tops become the two bumps, and the one sharp corner of each bar makes the point.
   // The bars count left and top from this box, not from Lori.
+  // The box is bigger than the heart on purpose: while the heart fades, Android cuts off
+  // everything that sticks out of its box.
   heart: {
     position: 'absolute',
-    left: 57,
-    top: 85,
-    width: 26,
-    height: 30,
+    left: 47,
+    top: 77,
+    width: 46,
+    height: 46,
   },
   heartBar: {
     position: 'absolute',
-    top: 0,
+    top: 8,
     width: 18,
     height: 30,
     borderRadius: 9,
     backgroundColor: colors.heart,
   },
-  leftHeartBar: { left: 0, borderBottomLeftRadius: 0, transform: [{ rotate: '-45deg' }] },
-  rightHeartBar: { left: 8, borderBottomRightRadius: 0, transform: [{ rotate: '45deg' }] },
+  leftHeartBar: { left: 10, borderBottomLeftRadius: 0, transform: [{ rotate: '-45deg' }] },
+  rightHeartBar: { left: 18, borderBottomRightRadius: 0, transform: [{ rotate: '45deg' }] },
 });
