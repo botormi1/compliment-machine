@@ -12,7 +12,9 @@ import {
   followTurn,
   hug,
   leftEarTurn,
+  leftFootTurn,
   rightEarTurn,
+  rightFootTurn,
   rocking,
 } from './cuddle';
 import { LoriFace } from './LoriFace';
@@ -93,7 +95,7 @@ export function Lori({ size, isHappy, pats, onPat }: LoriProps) {
       {/* scale makes the whole drawing bigger or smaller */}
       <View style={[styles.lori, { transform: [{ scale }] }]}>
         {/* The order matters: each part is drawn on top of the parts before it. */}
-        {/* Her soft body moves, but her feet stay on the blanket. So the feet are not in the soft boxes. */}
+        {/* Her soft body moves, but her feet stay in their place on the blanket. So the feet are not in the soft boxes. */}
         <Animated.View style={[styles.soft, softMove]}>
           {/* the outer box gives the ear its place, the inner box flops */}
           <View style={[styles.earPlace, styles.leftEar]}>
@@ -106,8 +108,12 @@ export function Lori({ size, isHappy, pats, onPat }: LoriProps) {
           <LoriFace clock={clock} />
         </Animated.View>
 
-        <View style={[styles.foot, styles.leftFoot]} />
-        <View style={[styles.foot, styles.rightFoot]} />
+        <Animated.View
+          style={[styles.foot, styles.leftFoot, { transform: [{ rotate: followTurn(clock, leftFootTurn) }] }]}
+        />
+        <Animated.View
+          style={[styles.foot, styles.rightFoot, { transform: [{ rotate: followTurn(clock, rightFootTurn) }] }]}
+        />
 
         {/* A second soft box with the same move, because the heart and the arms are in front of her feet. */}
         <Animated.View style={[styles.soft, softMove]}>

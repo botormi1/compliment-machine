@@ -48,6 +48,10 @@ export const heartSize: Moments = {
 // 0 is here, 1 is gone
 export const heartLeaves: Moments = { 0: 0, 1950: 0, 2300: 1 };
 
+// How her feet wiggle, in degrees: first the left one, then the right one, twice each.
+export const leftFootTurn: Moments = { 0: 0, 800: 0, 960: -14, 1120: 0, 1260: -10, 1400: 0 };
+export const rightFootTurn: Moments = { 0: 0, 1300: 0, 1460: 14, 1620: 0, 1760: 10, 1900: 0 };
+
 // inOut(sin) starts slowly and ends slowly. clamp keeps the last value when a list is over.
 const SOFTLY = { easing: Easing.inOut(Easing.sin), extrapolate: 'clamp' } as const;
 
