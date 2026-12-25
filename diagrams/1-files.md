@@ -4,7 +4,7 @@ An arrow means "uses". The map comes in two small parts, so it stays easy to rea
 
 ## Part 1: App.tsx, the center
 
-`App.tsx` remembers and saves things, and chooses which of the two screens you see.
+`App.tsx` remembers and saves things, and chooses which screen you see.
 
 ```mermaid
 flowchart LR
@@ -12,23 +12,25 @@ flowchart LR
   words["<b>starterCompliments.ts</b><br/>the first kind words"]
   pick["<b>pickCompliment.ts</b><br/>chooses one"]
   storage["<b>storage.ts</b><br/>saves your lists"]
+  loading["<b>LoadingScreen.tsx</b><br/>while words load"]
   home["<b>HomeScreen.tsx</b><br/>the first screen"]
   favorites["<b>FavoritesScreen.tsx</b><br/>the favorites list"]
 
   app --> words
   app --> pick
   app --> storage
+  app --> loading
   app --> home
   app --> favorites
 
   classDef you fill:#FFFFFF,stroke:#E0708F,color:#5A2A3A
   classDef step fill:#FCE8ED,stroke:#E0708F,color:#5A2A3A
   classDef memory fill:#F4B6C6,stroke:#E0708F,stroke-width:2px,color:#5A2A3A
-  class words,pick,storage,home,favorites step
+  class words,pick,storage,loading,home,favorites step
   class app memory
 ```
 
-## Part 2: what the two screens are made of
+## Part 2: what the two main screens are made of
 
 Both screens are built from the same small pieces, and only the home screen has Lori and the white card.
 
@@ -61,7 +63,9 @@ flowchart LR
 
 - `HomeScreen.tsx` also borrows one number from `LoriHeart.tsx`: `HEART_TIME`, how long the heart is there.
 - `index.ts` only starts `App.tsx`.
-- `colors.ts` is used by every file in part 2, because they all draw something.
+- `LoadingScreen.tsx` is made of `PinkButton.tsx` and `Screen.tsx` too. You rarely see it: only while your saved words are being opened, or when that fails.
+- `removeRepeats.ts` is used by `App.tsx` to clean up words that were saved twice in the past. It is only temporary.
+- `colors.ts` is used by `LoadingScreen.tsx` and every file in part 2, because they all draw something.
 
 `index.ts` and `App.tsx` are in the main folder. All the others are in `src`.
 

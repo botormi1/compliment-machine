@@ -16,6 +16,6 @@ flowchart TD
   class home,favorites step
 ```
 
-In the code: `setScreen` and `if (screen === 'favorites')` in `App.tsx`. The taps arrive there as `onOpenFavorites` from `src/HomeScreen.tsx` and `onBack` from `src/FavoritesScreen.tsx`.
+In the code: `setScreen` and `if (screen === 'favorites')` in `App.tsx`. The taps arrive there as `onOpenFavorites` from `src/HomeScreen.tsx` and `onBack` from `src/FavoritesScreen.tsx`. While your saved words are still being opened, `App.tsx` shows `src/LoadingScreen.tsx` instead.
 
 [Back to all diagrams](README.md)
