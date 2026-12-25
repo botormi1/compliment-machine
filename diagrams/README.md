@@ -23,6 +23,11 @@ Just want a quick look? Every drawing is also a picture, in the `pictures` folde
 7. [How does Lori calm down again?](7-lori-calms-down.md)
 8. [How do the letters appear one by one?](8-letters-appear.md)
 
+**The big picture**
+
+9. [Which parts are there, and what is each one's job?](9-parts-and-jobs.md)
+10. [Where does the app run?](10-where-it-runs.md)
+
 **The colors in drawings 2 to 8**
 
 - White: where it starts, mostly something you do.
