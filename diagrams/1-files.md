@@ -1,6 +1,6 @@
 # Which file uses which?
 
-An arrow means "uses". The map comes in three small parts, so it stays easy to read.
+An arrow means "uses". The map comes in four small parts, so it stays easy to read.
 
 ## Part 1: App.tsx, the center
 
@@ -61,30 +61,52 @@ This is where Lori lives, with everything around her.
 ```mermaid
 flowchart LR
   home["<b>HomeScreen.tsx</b><br/>the first screen"]
-  sun["<b>Sun.tsx</b><br/>warm, behind Lori"]
+  sun["<b>Sun.tsx</b><br/>warm and still"]
   lori["<b>Lori.tsx</b><br/>your small friend"]
-  heart["<b>LoriHeart.tsx</b><br/>the heart she hugs"]
   blanket["<b>Blanket.tsx</b><br/>white and cozy"]
   card["<b>ComplimentCard.tsx</b><br/>the compliment"]
 
   home --> sun
   home --> lori
-  lori --> heart
   home --> blanket
   home --> card
 
   classDef you fill:#FFFFFF,stroke:#E0708F,color:#5A2A3A
   classDef step fill:#FCE8ED,stroke:#E0708F,color:#5A2A3A
   classDef memory fill:#F4B6C6,stroke:#E0708F,stroke-width:2px,color:#5A2A3A
-  class sun,lori,heart,blanket,card step
+  class sun,lori,blanket,card step
   class home memory
+```
+
+## Part 4: what Lori is made of
+
+Lori has a face and a heart in their own files, and all three look up how to move in `cuddle.ts`.
+
+```mermaid
+flowchart LR
+  lori["<b>Lori.tsx</b><br/>body, ears, arms, feet"]
+  face["<b>LoriFace.tsx</b><br/>eyes, cheeks, smile"]
+  heart["<b>LoriHeart.tsx</b><br/>the heart she hugs"]
+  cuddle["<b>cuddle.ts</b><br/>how she moves"]
+
+  lori --> face
+  lori --> heart
+  lori --> cuddle
+  face --> cuddle
+  heart --> cuddle
+
+  classDef you fill:#FFFFFF,stroke:#E0708F,color:#5A2A3A
+  classDef step fill:#FCE8ED,stroke:#E0708F,color:#5A2A3A
+  classDef memory fill:#F4B6C6,stroke:#E0708F,stroke-width:2px,color:#5A2A3A
+  class face,heart,cuddle step
+  class lori memory
 ```
 
 ## Left out, to keep the drawings calm
 
 - `index.ts` only starts `App.tsx`.
-- `colors.ts` is used by every file that draws something, so by all the files in parts 2 and 3.
-- `HomeScreen.tsx` also borrows one number from `LoriHeart.tsx`: `HEART_TIME`, how long the heart is there.
+- `colors.ts` is used by every file that draws something, so by all the files in parts 2, 3 and 4 except `cuddle.ts`.
+- `HomeScreen.tsx` also borrows one number from `cuddle.ts`: `CUDDLE_TIME`, how long the cuddle takes.
 - `removeRepeats.ts` is used by `App.tsx` to clean up words that were saved twice in the past. It is only temporary.
 
 `index.ts` and `App.tsx` are in the main folder. All the others are in `src`.

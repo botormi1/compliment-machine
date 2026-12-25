@@ -20,7 +20,7 @@ Just want a quick look? Every drawing is also a picture, in the `pictures` folde
 
 **A closer look**
 
-7. [How does Lori calm down again?](7-lori-calms-down.md)
+7. [How does Lori cuddle?](7-lori-cuddles.md)
 8. [How do the letters appear one by one?](8-letters-appear.md)
 
 **The big picture**

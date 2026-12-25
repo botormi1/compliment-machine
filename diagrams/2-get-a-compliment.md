@@ -27,7 +27,7 @@ flowchart TD
   class home,app memory
 ```
 
-Two drawings zoom in on the last row: [how Lori calms down again](7-lori-calms-down.md) and [how the letters appear](8-letters-appear.md).
+Two drawings zoom in on the last row: [how Lori cuddles](7-lori-cuddles.md) and [how the letters appear](8-letters-appear.md).
 
 In the code: `cheerLori` in `src/HomeScreen.tsx`. It asks `App.tsx` through `onNewCompliment`, and there `showCompliment` picks one with `src/pickCompliment.ts`.
 

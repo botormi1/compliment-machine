@@ -22,7 +22,7 @@ flowchart TD
 
 Follow the loop with your finger: each round makes a little more of the text visible, and it stops when every letter is there. Only the card needs this number, so the card remembers it.
 
-It works like [diagram 7](7-lori-calms-down.md): a `useEffect` waits a moment and then changes something the app remembers.
+Lori becomes calm after her [cuddle](7-lori-cuddles.md) in a similar way: there, too, a `useEffect` waits and then changes something that is remembered.
 
 In the code: `typed` and the `useEffect` in `src/ComplimentCard.tsx`.
 
