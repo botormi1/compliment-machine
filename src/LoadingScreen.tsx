@@ -1,8 +1,9 @@
-// What you see while your saved words are being opened, which is usually too short to notice.
+// What you see while your saved words and the round letters are being opened, which is usually too short to notice.
 // App.tsx shows it instead of the other screens, so nothing can be added or saved too early.
 
 import { StyleSheet, Text } from 'react-native';
 import { colors } from './colors';
+import { fonts } from './fonts';
 import { PinkButton } from './PinkButton';
 import { Screen } from './Screen';
 
@@ -27,6 +28,7 @@ export function LoadingScreen({ failed, onTryAgain }: LoadingScreenProps) {
 
 const styles = StyleSheet.create({
   message: {
+    fontFamily: fonts.soft,
     fontSize: 18,
     textAlign: 'center',
     color: colors.text,

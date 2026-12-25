@@ -7,6 +7,7 @@ import { Blanket } from './Blanket';
 import { colors } from './colors';
 import { ComplimentCard } from './ComplimentCard';
 import { CUDDLE_TIME } from './cuddle';
+import { fonts } from './fonts';
 import { Lori } from './Lori';
 import { PinkButton } from './PinkButton';
 import { Screen } from './Screen';
@@ -120,13 +121,14 @@ const styles = StyleSheet.create({
     zIndex: 1,
   },
   hello: {
+    fontFamily: fonts.extraStrong,
     fontSize: 34,
     lineHeight: 40,
-    fontWeight: 'bold',
     textAlign: 'center',
     color: colors.text,
   },
   niceWords: {
+    fontFamily: fonts.soft,
     fontSize: 20,
     lineHeight: 28,
     textAlign: 'center',
@@ -149,8 +151,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   linkText: {
+    fontFamily: fonts.extraStrong,
     fontSize: 18,
-    fontWeight: 'bold',
     textAlign: 'center',
     color: colors.text,
   },

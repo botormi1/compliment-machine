@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { KeyboardAvoidingView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { colors } from './colors';
+import { fonts } from './fonts';
 import { PinkButton } from './PinkButton';
 import { Screen } from './Screen';
 
@@ -55,8 +56,8 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background, // so the space behind the keyboard is pink too
   },
   title: {
+    fontFamily: fonts.extraStrong,
     fontSize: 40,
-    fontWeight: 'bold',
     textAlign: 'center',
     color: colors.text,
   },
@@ -69,6 +70,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     width: '100%',
     maxWidth: 480,
+    fontFamily: fonts.soft,
     fontSize: 18,
     color: colors.text,
   },

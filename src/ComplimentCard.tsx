@@ -4,6 +4,7 @@
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors } from './colors';
+import { fonts } from './fonts';
 
 // how many letters are fading in at the same time
 const FADE_LENGTH = 10;
@@ -93,6 +94,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   compliment: {
+    fontFamily: fonts.strong,
     fontSize: 24,
     lineHeight: 30,
     textAlign: 'center',

@@ -2,6 +2,7 @@
 
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { colors } from './colors';
+import { fonts } from './fonts';
 
 type PinkButtonProps = {
   title: string;
@@ -43,8 +44,8 @@ const styles = StyleSheet.create({
     opacity: 0.4,
   },
   buttonText: {
+    fontFamily: fonts.extraStrong,
     fontSize: 18,
-    fontWeight: 'bold',
     textAlign: 'center',
     color: colors.text,
   },

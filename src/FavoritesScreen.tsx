@@ -2,6 +2,7 @@
 
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { colors } from './colors';
+import { fonts } from './fonts';
 import { PinkButton } from './PinkButton';
 import { Screen } from './Screen';
 
@@ -46,11 +47,12 @@ export function FavoritesScreen({ favorites, onRemove, onBack }: FavoritesScreen
 
 const styles = StyleSheet.create({
   title: {
+    fontFamily: fonts.extraStrong,
     fontSize: 40,
-    fontWeight: 'bold',
     color: colors.text,
   },
   hint: {
+    fontFamily: fonts.soft,
     fontSize: 18,
     textAlign: 'center',
     color: colors.text,
@@ -75,6 +77,7 @@ const styles = StyleSheet.create({
   rowText: {
     flex: 1, // take all the space that the heart leaves free
     paddingVertical: 8,
+    fontFamily: fonts.soft,
     fontSize: 18,
     color: colors.text,
   },

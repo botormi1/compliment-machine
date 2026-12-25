@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from 'react';
 import { FavoritesScreen } from './src/FavoritesScreen';
+import { useRoundLetters } from './src/fonts';
 import { HomeScreen } from './src/HomeScreen';
 import { LoadingScreen } from './src/LoadingScreen';
 import { pickCompliment } from './src/pickCompliment';
@@ -24,6 +25,8 @@ export default function App() {
   const [screen, setScreen] = useState<'home' | 'favorites' | 'teach'>('home');
   // 'ready' means the saved lists are here. 'failed' means they could not be opened.
   const [loadState, setLoadState] = useState<'loading' | 'ready' | 'failed'>('loading');
+  // true when the round letters are here, so you never see the texts change their letters
+  const lettersReady = useRoundLetters();
 
   // worked out from the values above
   const compliments = [...starterCompliments, ...ownCompliments];
@@ -101,8 +104,8 @@ export default function App() {
   }
 
   // choose which screen to show
-  if (loadState !== 'ready') {
-    return <LoadingScreen failed={loadState === 'failed'} onTryAgain={loadLists} />;
+  if (!lettersReady || loadState !== 'ready') {
+    return <LoadingScreen failed={lettersReady && loadState === 'failed'} onTryAgain={loadLists} />;
   }
 
   if (screen === 'favorites') {
