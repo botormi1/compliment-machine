@@ -77,13 +77,19 @@ export function Lori({ size, isHappy, pats, onPat }: LoriProps) {
         <View style={[styles.cheek, styles.rightCheek]} />
         <View style={[styles.foot, styles.leftFoot]} />
         <View style={[styles.foot, styles.rightFoot]} />
-        <View style={styles.smile} />
+        <View style={styles.smile}>
+          <View style={styles.smileRing} />
+        </View>
 
         {/* These parts change. <> and </> only hold several parts together, they draw nothing. */}
         {isHappy ? (
           <>
-            <View style={[styles.closedEye, styles.leftClosedEye]} />
-            <View style={[styles.closedEye, styles.rightClosedEye]} />
+            <View style={[styles.closedEye, styles.leftClosedEye]}>
+              <View style={styles.closedEyeRing} />
+            </View>
+            <View style={[styles.closedEye, styles.rightClosedEye]}>
+              <View style={styles.closedEyeRing} />
+            </View>
             {/* a new key makes a new heart, so its show starts again each time she is made happy */}
             <LoriHeart key={pats} />
             {/* the arms come last, so she hugs the heart */}
@@ -175,17 +181,22 @@ const styles = StyleSheet.create({
   leftSparkle: { left: 46 },
   rightSparkle: { left: 88 },
 
-  // like the smile, but upside down: a box without its bottom border
+  // like the smile, but upside down: the upper end of a long ring
   closedEye: {
     position: 'absolute',
     top: 64,
     width: 14,
     height: 9,
+    overflow: 'hidden',
+  },
+  closedEyeRing: {
+    position: 'absolute',
+    top: 0,
+    width: 14,
+    height: 20,
     borderWidth: 3,
-    borderBottomWidth: 0,
     borderColor: colors.text,
-    borderTopLeftRadius: 7,
-    borderTopRightRadius: 7,
+    borderRadius: 7,
   },
   leftClosedEye: { left: 42 },
   rightClosedEye: { left: 84 },
@@ -213,18 +224,24 @@ const styles = StyleSheet.create({
   leftFoot: { left: 32 },
   rightFoot: { left: 74 },
 
-  // The smile is an empty box with a border, but without the top border.
-  // The round bottom corners bend the rest into a smile.
+  // The smile is the lower end of a long ring. overflow 'hidden' cuts off everything outside this box,
+  // so you only see the end. A box without a top border would be shorter to write,
+  // but many screens show a very thin line where that border is missing.
   smile: {
     position: 'absolute',
     left: 62,
     top: 74,
     width: 16,
     height: 9,
+    overflow: 'hidden',
+  },
+  smileRing: {
+    position: 'absolute',
+    bottom: 0,
+    width: 16,
+    height: 20,
     borderWidth: 3,
-    borderTopWidth: 0,
     borderColor: colors.text,
-    borderBottomLeftRadius: 8,
-    borderBottomRightRadius: 8,
+    borderRadius: 8,
   },
 });
