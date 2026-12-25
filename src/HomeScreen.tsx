@@ -1,8 +1,8 @@
-// The first screen you see: the greeting, Lori, the compliment card and the box for your own words.
+// The first screen you see: the greeting, Lori, the compliment card and the ways to the other screens.
 // App.tsx shows it.
 
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors } from './colors';
 import { ComplimentCard } from './ComplimentCard';
 import { Lori } from './Lori';
@@ -19,12 +19,12 @@ type HomeScreenProps = {
   isFavorite: boolean;
   onNewCompliment: () => void;
   onHeartPress: (compliment: string) => void;
-  onAddCompliment: (text: string) => void;
   onOpenFavorites: () => void;
+  onOpenTeach: () => void;
 };
 
 /**
- * Draws the home screen. It remembers the words you are typing in the box and whether Lori is happy.
+ * Draws the home screen. It only remembers whether Lori is happy.
  * Everything else comes from App.tsx, and it tells App.tsx when something is pressed.
  */
 export function HomeScreen({
@@ -32,16 +32,12 @@ export function HomeScreen({
   isFavorite,
   onNewCompliment,
   onHeartPress,
-  onAddCompliment,
   onOpenFavorites,
+  onOpenTeach,
 }: HomeScreenProps) {
   // whether Lori is happy now, and how often she was made happy, by a pat or by the pink button
   const [isHappy, setIsHappy] = useState(false);
   const [pats, setPats] = useState(0);
-
-  // the words in the text box, before they are added
-  const [draft, setDraft] = useState('');
-  const canAdd = draft.trim().length > 0;
 
   // When Lori is happy, wait a moment and then make her calm again.
   // pats is in the list so that every pat or button press stops the old timer and starts the time again.
@@ -56,12 +52,6 @@ export function HomeScreen({
     setIsHappy(true);
     setPats(pats + 1);
     onNewCompliment();
-  }
-
-  /** Hands the words to App.tsx, which saves them, and empties the text box. */
-  function addDraft() {
-    onAddCompliment(draft);
-    setDraft('');
   }
 
   return (
@@ -80,19 +70,11 @@ export function HomeScreen({
         onHeartPress={onHeartPress}
       />
       <PinkButton title="Give me a compliment" onPress={cheerLori} />
-      <TextInput
-        style={styles.input}
-        value={draft}
-        onChangeText={setDraft}
-        maxLength={120}
-        onSubmitEditing={addDraft}
-        placeholder="Write your own kind words"
-        placeholderTextColor={colors.placeholder}
-        accessibilityLabel="Your own compliment"
-      />
-      <PinkButton title="Add it" onPress={addDraft} disabled={!canAdd} />
       <Pressable style={styles.linkButton} onPress={onOpenFavorites} accessibilityRole="button">
         <Text style={styles.linkText}>My favorites</Text>
+      </Pressable>
+      <Pressable style={styles.linkButton} onPress={onOpenTeach} accessibilityRole="button">
+        <Text style={styles.linkText}>Teach kind words</Text>
       </Pressable>
     </Screen>
   );
@@ -114,18 +96,6 @@ const styles = StyleSheet.create({
     marginTop: 8,
     marginBottom: -16,
     zIndex: 1,
-  },
-  input: {
-    backgroundColor: colors.card,
-    borderRadius: 24,
-    paddingVertical: 16,
-    paddingHorizontal: 24,
-    marginTop: 24,
-    marginBottom: 16,
-    width: '100%',
-    maxWidth: 480,
-    fontSize: 18,
-    color: colors.text,
   },
   linkButton: {
     marginTop: 8,

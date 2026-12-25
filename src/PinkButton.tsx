@@ -1,4 +1,4 @@
-// The pink button of the app. Both screens use it.
+// The pink button of the app. Every screen uses it.
 
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { colors } from './colors';

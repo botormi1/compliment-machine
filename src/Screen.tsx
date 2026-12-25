@@ -1,5 +1,5 @@
 // The pink background and the spacing that every screen shares.
-// HomeScreen and FavoritesScreen put everything they draw inside it.
+// Every screen puts everything it draws inside it.
 
 import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';

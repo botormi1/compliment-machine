@@ -1,5 +1,5 @@
 // The whole app starts here. It remembers and saves things, and chooses which screen to show.
-// How the screens look is in src/HomeScreen.tsx and src/FavoritesScreen.tsx.
+// How the screens look is in src, in the files that end with Screen.
 
 import { useEffect, useState } from 'react';
 import { FavoritesScreen } from './src/FavoritesScreen';
@@ -9,6 +9,7 @@ import { pickCompliment } from './src/pickCompliment';
 import { removeRepeats } from './src/removeRepeats';
 import { starterCompliments } from './src/starterCompliments';
 import { loadList, saveList } from './src/storage';
+import { TeachScreen } from './src/TeachScreen';
 
 // the names our lists are saved under. With a new name, the app would not find the old list.
 const STORAGE_KEY = 'ownCompliments';
@@ -20,7 +21,7 @@ export default function App() {
   const [favorites, setFavorites] = useState<string[]>([]);
   // null means "no compliment yet". string | null means: either a text, or nothing.
   const [compliment, setCompliment] = useState<string | null>(null);
-  const [screen, setScreen] = useState('home');
+  const [screen, setScreen] = useState<'home' | 'favorites' | 'teach'>('home');
   // 'ready' means the saved lists are here. 'failed' means they could not be opened.
   const [loadState, setLoadState] = useState<'loading' | 'ready' | 'failed'>('loading');
 
@@ -114,14 +115,26 @@ export default function App() {
     );
   }
 
+  if (screen === 'teach') {
+    return (
+      <TeachScreen
+        onAdd={(text) => {
+          addCompliment(text);
+          setScreen('home'); // the card there shows the words
+        }}
+        onBack={() => setScreen('home')}
+      />
+    );
+  }
+
   return (
     <HomeScreen
       compliment={compliment}
       isFavorite={isFavorite}
       onNewCompliment={showCompliment}
       onHeartPress={toggleFavorite}
-      onAddCompliment={addCompliment}
       onOpenFavorites={() => setScreen('favorites')}
+      onOpenTeach={() => setScreen('teach')}
     />
   );
 }
