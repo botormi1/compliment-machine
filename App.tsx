@@ -6,6 +6,7 @@ import { FavoritesScreen } from './src/FavoritesScreen';
 import { HomeScreen } from './src/HomeScreen';
 import { LoadingScreen } from './src/LoadingScreen';
 import { pickCompliment } from './src/pickCompliment';
+import { removeRepeats } from './src/removeRepeats';
 import { starterCompliments } from './src/starterCompliments';
 import { loadList, saveList } from './src/storage';
 
@@ -40,8 +41,16 @@ export default function App() {
     try {
       const savedCompliments = await loadList(STORAGE_KEY);
       const savedFavorites = await loadList(FAVORITES_KEY);
-      setOwnCompliments(savedCompliments);
-      setFavorites(savedFavorites);
+
+      // remove extra copies. One of each stays: here, or in the starter compliments.
+      const cleanCompliments = removeRepeats(savedCompliments, starterCompliments);
+      const cleanFavorites = removeRepeats(savedFavorites);
+      // save a list only when something was really removed from it
+      if (cleanCompliments.length < savedCompliments.length) saveList(STORAGE_KEY, cleanCompliments);
+      if (cleanFavorites.length < savedFavorites.length) saveList(FAVORITES_KEY, cleanFavorites);
+
+      setOwnCompliments(cleanCompliments);
+      setFavorites(cleanFavorites);
       setLoadState('ready');
     } catch {
       setLoadState('failed');
