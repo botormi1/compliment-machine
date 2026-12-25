@@ -30,6 +30,8 @@ If you make her happy again before the cuddle is over, the clock starts from 0 a
 
 The home screen also remembers `isHappy`. When the cuddle is over, a `useEffect` there makes her calm again, and the heart is taken away.
 
+This is about the home screen. On the favorites screen, Lori and her sun have a clock too, but nothing there starts it, so they stay calm.
+
 In the code: `cheerLori` in `src/HomeScreen.tsx`, the clock in `src/useCuddleClock.ts`, and the lists in `src/cuddle.ts`. To change how they move, change the lists.
 
 [Back to all diagrams](README.md)
