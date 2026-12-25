@@ -12,7 +12,7 @@ flowchart LR
   words["<b>starterCompliments.ts</b><br/>the first kind words"]
   pick["<b>pickCompliment.ts</b><br/>chooses one"]
   storage["<b>storage.ts</b><br/>saves your lists"]
-  loading["<b>LoadingScreen.tsx</b><br/>while words load"]
+  loading["<b>LoadingScreen.tsx</b><br/>while things load"]
   home["<b>HomeScreen.tsx</b><br/>the first screen"]
   favorites["<b>FavoritesScreen.tsx</b><br/>the favorites list"]
   teach["<b>TeachScreen.tsx</b><br/>add your own words"]
@@ -34,25 +34,27 @@ flowchart LR
 
 ## Part 2: what every screen has
 
-Every screen is built from the same two pieces.
+Every screen is built from the same three pieces.
 
 ```mermaid
 flowchart LR
   every["<b>Every screen</b><br/>all four of them"]
   button["<b>PinkButton.tsx</b><br/>the pink button"]
   screen["<b>Screen.tsx</b><br/>pink background"]
+  letters["<b>fonts.ts</b><br/>the round letters"]
 
   every --> button
   every --> screen
+  every --> letters
 
   classDef you fill:#FFFFFF,stroke:#E0708F,color:#5A2A3A
   classDef step fill:#FCE8ED,stroke:#E0708F,color:#5A2A3A
   classDef memory fill:#F4B6C6,stroke:#E0708F,stroke-width:2px,color:#5A2A3A
-  class button,screen step
+  class button,screen,letters step
   class every memory
 ```
 
-The four screens are `HomeScreen.tsx`, `FavoritesScreen.tsx`, `TeachScreen.tsx` and `LoadingScreen.tsx`. You rarely see the last one: only while your saved words are being opened, or when that fails.
+The four screens are `HomeScreen.tsx`, `FavoritesScreen.tsx`, `TeachScreen.tsx` and `LoadingScreen.tsx`. You rarely see the last one: only while your saved words and the round letters are being opened, or when opening your words fails.
 
 ## Part 3: what only the home screen has
 
@@ -107,7 +109,8 @@ flowchart LR
 ## Left out, to keep the drawings calm
 
 - `index.ts` only starts `App.tsx`.
-- `colors.ts` is used by every file that draws something, so by all the files in parts 2, 3 and 4 except `cuddle.ts` and `useCuddleClock.ts`.
+- `colors.ts` is used by every file that draws something, so by all the files in parts 2, 3 and 4 except `fonts.ts`, `cuddle.ts` and `useCuddleClock.ts`.
+- `fonts.ts` is used in three more places: `App.tsx` waits for the letters when the app opens, and `PinkButton.tsx` and `ComplimentCard.tsx` write with them.
 - `Sun.tsx` looks up how to move in `cuddle.ts` too. `HomeScreen.tsx` and `useCuddleClock.ts` only borrow one number from it: `CUDDLE_TIME`, how long the cuddle takes.
 - `removeRepeats.ts` is used by `App.tsx` to clean up words that were saved twice in the past. It is only temporary.
 

@@ -21,6 +21,6 @@ flowchart TD
 
 The words on the arrows are what you tap. Every way leads back to the home screen.
 
-In the code: `setScreen` and the two `if (screen === ...)` in `App.tsx`. While your saved words are still being opened, `App.tsx` shows `src/LoadingScreen.tsx` instead.
+In the code: `setScreen` and the two `if (screen === ...)` in `App.tsx`. While your saved words and the round letters are still being opened, `App.tsx` shows `src/LoadingScreen.tsx` instead.
 
 [Back to all diagrams](README.md)
