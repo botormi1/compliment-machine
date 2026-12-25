@@ -65,7 +65,8 @@ export function HomeScreen({
   }
 
   return (
-    <Screen>
+    // scrolls: in a low window you can scroll to what does not fit
+    <Screen scrolls>
       <Text style={styles.hello}>Hello, M!</Text>
       <Text style={styles.niceWords}>Good to see you.</Text>
       <View style={styles.loriPlace}>
