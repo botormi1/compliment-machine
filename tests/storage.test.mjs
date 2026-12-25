@@ -32,3 +32,19 @@ test('a saved list is still there when we load it again', async () => {
   // 3. Check: we got back exactly what we saved
   assert.deepEqual(loaded, ['You are "enough".', 'Slowly still counts ♥']);
 });
+
+test('a new phone starts with an empty list', async () => {
+  // nothing was ever saved under this name, like when the app opens for the very first time
+  const loaded = await loadList('never saved');
+
+  assert.deepEqual(loaded, []);
+});
+
+test('a damaged list gives an error, not an empty list', async () => {
+  // This text was cut off in the middle, so it can't become a list again.
+  await pretendPhone.setItem('damaged', '["You are eno');
+
+  // rejects means: this has to end in an error. The error is good here: App.tsx sees it and
+  // protects your words. With an empty list, the next save would replace them.
+  await assert.rejects(loadList('damaged'));
+});
