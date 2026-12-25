@@ -1,4 +1,4 @@
-// The string at the top of the favorites screen, with a small heart for every favorite.
+// The string at the top of the favorites screen, with small hearts for your favorites, seven at most.
 
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { colors } from './colors';

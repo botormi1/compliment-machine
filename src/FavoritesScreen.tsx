@@ -142,6 +142,9 @@ const styles = StyleSheet.create({
   },
   rowText: {
     flex: 1, // take all the space that the heart leaves free
+    // In a browser, a text is never narrower than its longest word. A very long word would push the heart
+    // out of the window. minWidth 0 allows the text to be narrower, and then the word breaks.
+    minWidth: 0,
     paddingVertical: 14,
     fontFamily: fonts.soft,
     fontSize: 18,
