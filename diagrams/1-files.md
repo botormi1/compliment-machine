@@ -99,6 +99,7 @@ flowchart LR
   favorites --> string
   string --> places
   string --> shape
+  favorites --> shape
 
   classDef you fill:#FFFFFF,stroke:#E0708F,color:#5A2A3A
   classDef step fill:#FCE8ED,stroke:#E0708F,color:#5A2A3A
@@ -133,7 +134,7 @@ flowchart LR
   class lori memory
 ```
 
-`HeartShape.tsx` is the same file as in part 4. The heart Lori hugs and the hearts on the string have one shape, so you only change it in one place.
+`HeartShape.tsx` is the same file as in part 4. The heart Lori hugs, the hearts on the string and the hearts in the list have one shape, so you only change it in one place.
 
 ## Left out, to keep the drawings calm
 
