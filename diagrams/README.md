@@ -4,6 +4,8 @@ Small drawings of how the app works. Each one answers one question, and you can 
 
 To see a drawing in VS Code, open its file and press Cmd+Shift+V. The links below work there too.
 
+Just want a quick look? Every drawing is also a picture, in the `pictures` folder.
+
 **The map**
 
 1. [Which file uses which?](1-files.md)
