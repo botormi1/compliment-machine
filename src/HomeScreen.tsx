@@ -11,6 +11,7 @@ import { Lori } from './Lori';
 import { PinkButton } from './PinkButton';
 import { Screen } from './Screen';
 import { Sun } from './Sun';
+import { useCuddleClock } from './useCuddleClock';
 
 // Lori stays happy for as long as her cuddle takes. How she cuddles is in cuddle.ts.
 const HAPPY_TIME = CUDDLE_TIME;
@@ -40,6 +41,9 @@ export function HomeScreen({
   const [isHappy, setIsHappy] = useState(false);
   const [pats, setPats] = useState(0);
 
+  // Each new pat starts this clock. Lori and the sun both follow it, so they always move together.
+  const clock = useCuddleClock(pats);
+
   // When Lori is happy, wait a moment and then make her calm again.
   // pats is in the list so that every pat or button press stops the old timer and starts the time again.
   useEffect(() => {
@@ -62,14 +66,14 @@ export function HomeScreen({
       {/* so the blanket covers its lower part. zIndex in loriPlace brings Lori to the front. */}
       <View style={styles.greeting}>
         <View style={styles.sunPlace}>
-          <Sun />
+          <Sun clock={clock} />
         </View>
         <Text style={styles.hello}>Hello, M!</Text>
         <Text style={styles.niceWords}>Good to see you.</Text>
         <View style={styles.spaceAboveLori} />
       </View>
       <View style={styles.loriPlace}>
-        <Lori size={210} isHappy={isHappy} pats={pats} onPat={cheerLori} />
+        <Lori size={210} isHappy={isHappy} clock={clock} onPat={cheerLori} />
       </View>
       <Blanket>
         {/* a new key makes a new card, so each new compliment is typed from its first letter */}

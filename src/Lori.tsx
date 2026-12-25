@@ -1,13 +1,11 @@
 // Lori, the small friend who lives in the app. On the home screen, she sits on the edge of the blanket.
 // Pat her, and she cuddles a heart and gives you a compliment. How she moves is in cuddle.ts.
 
-import { useEffect, useState } from 'react';
-import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
+import { Animated, Pressable, StyleSheet, View } from 'react-native';
 import { colors } from './colors';
 import {
   bodyHeight,
   bodyWidth,
-  CUDDLE_TIME,
   feetTurn,
   follow,
   followTurn,
@@ -30,7 +28,7 @@ const DRAWING_SIZE = 140;
 type LoriProps = {
   size: number; // how wide and high she is on the screen
   isHappy: boolean; // while she is happy, her heart is there
-  pats: number; // how often she was made happy, by a pat or by the pink button
+  clock: Animated.Value; // the clock of her cuddle, from HomeScreen. All of her follows it.
   onPat: () => void;
 };
 
@@ -38,27 +36,9 @@ type LoriProps = {
  * Draws Lori. There is no picture: she is only boxes with round corners, laid on top of each other.
  * HomeScreen tells her whether she is happy, and she tells HomeScreen when she is patted.
  */
-export function Lori({ size, isHappy, pats, onPat }: LoriProps) {
+export function Lori({ size, isHappy, clock, onPat }: LoriProps) {
   // how many times bigger she is than her drawing
   const scale = size / DRAWING_SIZE;
-
-  // One clock for everything that moves. It runs from 0 to CUDDLE_TIME, and all of Lori follows it.
-  const [clock] = useState(() => new Animated.Value(0));
-
-  // Start the clock each time pats changes. When the screen opens, pats is 0 and she stays still.
-  useEffect(() => {
-    if (pats === 0) return;
-    clock.setValue(0);
-    const animation = Animated.timing(clock, {
-      toValue: CUDDLE_TIME,
-      duration: CUDDLE_TIME,
-      easing: Easing.linear, // a clock always runs at the same speed
-      useNativeDriver: false,
-    });
-    animation.start();
-    // stop the clock when you make her happy again, or when you leave the screen
-    return () => animation.stop();
-  }, [pats]);
 
   // how her soft body turns and stretches right now
   const softMove = {

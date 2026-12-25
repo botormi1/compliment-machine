@@ -1,4 +1,4 @@
-// Lori's cuddle, written as lists of moments. Lori follows them each time you make her happy.
+// Lori's cuddle, written as lists of moments. Lori and her sun follow them each time you make her happy.
 // Read a list like this: { time: value }. The time is in milliseconds,
 // counted from the pat or the button press.
 // Between two moments, the value glides softly from one to the next.
@@ -63,6 +63,10 @@ export const rightFootTurn: Moments = { 0: 0, 520: 0, 950: -9, 1400: 3, 1890: -6
 // ...and lifts off the blanket when she rolls to the other side. A minus number is up.
 export const leftFootDown: Moments = { 0: 0, 1020: 0, 1450: -5, 1880: 0 };
 export const rightFootDown: Moments = { 0: 0, 520: 0, 950: -5, 1400: 0, 1600: 0, 1890: -3, 2250: 0 };
+
+// The sun grows a little when she is happy, and its glow grows more. 1 is the normal size of the sun.
+export const sunSize: Moments = { 0: 1, 200: 1, 1050: 1.07, 1700: 1.05, 2500: 1 };
+export const glowSize: Moments = { 0: 1, 200: 1, 1150: 1.24, 1750: 1.2, 2500: 1 };
 
 // inOut(sin) starts slowly and ends slowly. clamp keeps the last value when a list is over.
 const SOFTLY = { easing: Easing.inOut(Easing.sin), extrapolate: 'clamp' } as const;
