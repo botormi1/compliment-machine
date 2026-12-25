@@ -67,7 +67,7 @@ export function HomeScreen({
       {/* so the blanket covers its lower part. zIndex in loriPlace brings Lori to the front. */}
       <View style={styles.greeting}>
         <View style={styles.sunPlace}>
-          <Sun clock={clock} />
+          <Sun size={280} clock={clock} />
         </View>
         <Text style={styles.hello}>Hello, M!</Text>
         <Text style={styles.niceWords}>Good to see you.</Text>

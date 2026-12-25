@@ -1,12 +1,18 @@
 // The screen with your favorite compliments. App.tsx shows it when you press "Our favorites".
 
 import { Fragment } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { Blanket } from './Blanket';
 import { colors } from './colors';
 import { fonts } from './fonts';
+import { Lori } from './Lori';
 import { PinkButton } from './PinkButton';
 import { Screen } from './Screen';
+import { Sun } from './Sun';
+import { useCuddleClock } from './useCuddleClock';
+
+// In a window lower than this, for example with two apps on the phone, the list needs the room more than Lori does.
+const ROOM_FOR_LORI = 600;
 
 type FavoritesScreenProps = {
   favorites: string[];
@@ -20,12 +26,28 @@ type FavoritesScreenProps = {
  */
 export function FavoritesScreen({ favorites, onRemove, onBack }: FavoritesScreenProps) {
   const isEmpty = favorites.length === 0;
+  const { height } = useWindowDimensions();
+  const hasRoom = height >= ROOM_FOR_LORI;
+
+  // Lori and the sun need a clock. With 0 pats it never starts, so here they stay calm.
+  const clock = useCuddleClock(0);
 
   return (
     <Screen hasBlanket>
-      <View style={styles.top}>
+      {/* From back to front: the sun, the blanket, Lori. It works like on the home screen. */}
+      <View style={[styles.top, hasRoom && styles.topWithLori]}>
+        {hasRoom && (
+          <View style={styles.sunPlace}>
+            <Sun size={160} clock={clock} />
+          </View>
+        )}
         <Text style={styles.title}>Our favorites</Text>
       </View>
+      {hasRoom && (
+        <View style={styles.loriPlace}>
+          <Lori size={125} isHappy={false} clock={clock} />
+        </View>
+      )}
       <Blanket fills>
         {/* Only the list scrolls. It takes the height that Back leaves free, so Back is always there. */}
         <ScrollView style={styles.list} contentContainerStyle={isEmpty && styles.inTheMiddle}>
@@ -64,6 +86,22 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingTop: 50,
     paddingBottom: 24,
+  },
+  // The height puts the blanket's edge 295 below the top of the screen: 186 + Lori's 125 - her feet's 16.
+  topWithLori: {
+    height: 186,
+  },
+  // The sun reaches 144 below this top part, so its middle is behind the middle of Lori's body.
+  sunPlace: {
+    position: 'absolute',
+    bottom: -144,
+    alignSelf: 'center',
+  },
+  // marginBottom below zero pulls the blanket up under her feet, and zIndex puts her in front of it
+  loriPlace: {
+    alignSelf: 'center',
+    marginBottom: -16,
+    zIndex: 1,
   },
   title: {
     fontFamily: fonts.extraStrong,
