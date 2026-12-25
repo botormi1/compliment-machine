@@ -15,7 +15,7 @@ Just want a quick look? Every drawing is also a picture, in the `pictures` folde
 2. [pat Lori or tap "Give me a compliment"](2-get-a-compliment.md)
 3. [add your own compliment](3-add-your-own.md)
 4. [tap the heart](4-tap-the-heart.md)
-5. [go to the favorites and back](5-switch-screens.md)
+5. [go from screen to screen](5-switch-screens.md)
 6. [remove a favorite](6-remove-a-favorite.md)
 
 **A closer look**
