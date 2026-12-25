@@ -20,6 +20,18 @@ export const bodyWidth: Moments = {
 // How far she rocks to the side, in degrees. A minus number is to the left.
 export const rocking: Moments = { 0: 0, 480: 0, 880: -7, 1380: 7, 1820: -4, 2200: 0 };
 
+// How far her ears flop, in degrees, on top of how they are always tilted.
+export const leftEarTurn: Moments = {
+  0: 0, 160: -20, 440: 6, 700: -8, 1000: 6, 1500: -13, 1940: 2, 2350: 0,
+};
+export const rightEarTurn: Moments = {
+  0: 0, 160: 20, 440: -6, 700: 8, 1000: 13, 1500: -6, 1940: 4, 2350: 0,
+};
+
+// How far her face slides over her body, so it looks as if she moves her head.
+export const faceDown: Moments = { 0: 0, 160: 6, 420: -2, 700: 2, 2100: 2, 2350: 0 };
+export const faceSideways: Moments = { 0: 0, 480: 0, 880: -3, 1380: 3, 1820: -2, 2200: 0 };
+
 // inOut(sin) starts slowly and ends slowly. clamp keeps the last value when a list is over.
 const SOFTLY = { easing: Easing.inOut(Easing.sin), extrapolate: 'clamp' } as const;
 

@@ -4,7 +4,17 @@
 import { useEffect, useState } from 'react';
 import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
 import { colors } from './colors';
-import { bodyHeight, bodyWidth, CUDDLE_TIME, follow, followTurn, rocking } from './cuddle';
+import {
+  bodyHeight,
+  bodyWidth,
+  CUDDLE_TIME,
+  follow,
+  followTurn,
+  leftEarTurn,
+  rightEarTurn,
+  rocking,
+} from './cuddle';
+import { LoriFace } from './LoriFace';
 import { LoriHeart } from './LoriHeart';
 
 // Lori is drawn on a square of 140 by 140. All the numbers in the styles below belong to that square.
@@ -65,32 +75,15 @@ export function Lori({ size, isHappy, pats, onPat }: LoriProps) {
         {/* The order matters: each part is drawn on top of the parts before it. */}
         {/* Her soft body moves, but her feet stay on the blanket. So the feet are not in the soft boxes. */}
         <Animated.View style={[styles.soft, softMove]}>
-          <View style={[styles.ear, styles.leftEar]} />
-          <View style={[styles.ear, styles.rightEar]} />
-          <View style={styles.body} />
-          <View style={[styles.cheek, styles.leftCheek]} />
-          <View style={[styles.cheek, styles.rightCheek]} />
-          <View style={styles.smile}>
-            <View style={styles.smileRing} />
+          {/* the outer box gives the ear its place, the inner box flops */}
+          <View style={[styles.earPlace, styles.leftEar]}>
+            <Animated.View style={[styles.ear, { transform: [{ rotate: followTurn(clock, leftEarTurn) }] }]} />
           </View>
-          {/* <> and </> only hold several parts together, they draw nothing. */}
-          {isHappy ? (
-            <>
-              <View style={[styles.closedEye, styles.leftClosedEye]}>
-                <View style={styles.closedEyeRing} />
-              </View>
-              <View style={[styles.closedEye, styles.rightClosedEye]}>
-                <View style={styles.closedEyeRing} />
-              </View>
-            </>
-          ) : (
-            <>
-              <View style={[styles.eye, styles.leftEye]} />
-              <View style={[styles.eye, styles.rightEye]} />
-              <View style={[styles.sparkle, styles.leftSparkle]} />
-              <View style={[styles.sparkle, styles.rightSparkle]} />
-            </>
-          )}
+          <View style={[styles.earPlace, styles.rightEar]}>
+            <Animated.View style={[styles.ear, { transform: [{ rotate: followTurn(clock, rightEarTurn) }] }]} />
+          </View>
+          <View style={styles.body} />
+          <LoriFace clock={clock} isHappy={isHappy} />
         </Animated.View>
 
         <View style={[styles.foot, styles.leftFoot]} />
@@ -140,13 +133,16 @@ const styles = StyleSheet.create({
     transformOrigin: [70, 132, 0],
   },
 
-  ear: {
+  earPlace: {
     position: 'absolute',
     top: 2,
+  },
+  ear: {
     width: 32,
     height: 40,
     borderRadius: 16,
     backgroundColor: colors.friendDark,
+    transformOrigin: ['50%', '90%', 0], // it turns around a point near its lower end, where it is attached
   },
   leftEar: { left: 24, transform: [{ rotate: '-18deg' }] }, // tilted a little to the left
   rightEar: { left: 84, transform: [{ rotate: '18deg' }] },
@@ -162,60 +158,6 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: colors.friendLight,
   },
-
-  cheek: {
-    position: 'absolute',
-    top: 78,
-    width: 20,
-    height: 12,
-    borderRadius: 6,
-    backgroundColor: colors.friendLight,
-  },
-  leftCheek: { left: 27 },
-  rightCheek: { left: 93 },
-
-  eye: {
-    position: 'absolute',
-    top: 60,
-    width: 12,
-    height: 16,
-    borderRadius: 6,
-    backgroundColor: colors.text,
-  },
-  leftEye: { left: 43 },
-  rightEye: { left: 85 },
-
-  // the small white dot that makes an eye look alive
-  sparkle: {
-    position: 'absolute',
-    top: 63,
-    width: 5,
-    height: 5,
-    borderRadius: 2.5,
-    backgroundColor: colors.card,
-  },
-  leftSparkle: { left: 46 },
-  rightSparkle: { left: 88 },
-
-  // like the smile, but upside down: the upper end of a long ring
-  closedEye: {
-    position: 'absolute',
-    top: 64,
-    width: 14,
-    height: 9,
-    overflow: 'hidden',
-  },
-  closedEyeRing: {
-    position: 'absolute',
-    top: 0,
-    width: 14,
-    height: 20,
-    borderWidth: 3,
-    borderColor: colors.text,
-    borderRadius: 7,
-  },
-  leftClosedEye: { left: 42 },
-  rightClosedEye: { left: 84 },
 
   arm: {
     position: 'absolute',
@@ -239,25 +181,4 @@ const styles = StyleSheet.create({
   },
   leftFoot: { left: 32 },
   rightFoot: { left: 74 },
-
-  // The smile is the lower end of a long ring. overflow 'hidden' cuts off everything outside this box,
-  // so you only see the end. A box without a top border would be shorter to write,
-  // but many screens show a very thin line where that border is missing.
-  smile: {
-    position: 'absolute',
-    left: 62,
-    top: 74,
-    width: 16,
-    height: 9,
-    overflow: 'hidden',
-  },
-  smileRing: {
-    position: 'absolute',
-    bottom: 0,
-    width: 16,
-    height: 20,
-    borderWidth: 3,
-    borderColor: colors.text,
-    borderRadius: 8,
-  },
 });
