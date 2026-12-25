@@ -5,13 +5,14 @@ import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } fr
 import { Blanket } from './Blanket';
 import { colors } from './colors';
 import { fonts } from './fonts';
+import { HeartString } from './HeartString';
 import { Lori } from './Lori';
 import { PinkButton } from './PinkButton';
 import { Screen } from './Screen';
 import { Sun } from './Sun';
 import { useCuddleClock } from './useCuddleClock';
 
-// In a window lower than this, for example with two apps on the phone, the list needs the room more than Lori does.
+// In a window lower than this, for example with two apps on the phone, the list needs the room more than Lori and the string do.
 const ROOM_FOR_LORI = 600;
 
 type FavoritesScreenProps = {
@@ -34,12 +35,15 @@ export function FavoritesScreen({ favorites, onRemove, onBack }: FavoritesScreen
 
   return (
     <Screen hasBlanket>
-      {/* From back to front: the sun, the blanket, Lori. It works like on the home screen. */}
+      {/* From back to front: the string, the sun, the blanket, Lori. It works like on the home screen. */}
       <View style={[styles.top, hasRoom && styles.topWithLori]}>
         {hasRoom && (
-          <View style={styles.sunPlace}>
-            <Sun size={160} clock={clock} />
-          </View>
+          <>
+            <HeartString count={favorites.length} />
+            <View style={styles.sunPlace}>
+              <Sun size={160} clock={clock} />
+            </View>
+          </>
         )}
         <Text style={styles.title}>Our favorites</Text>
       </View>

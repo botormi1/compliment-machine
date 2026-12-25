@@ -1,9 +1,10 @@
 // The heart Lori hugs when she is happy, after a pat or the pink button.
 // It pops up, beats twice, then floats up and fades away. Lori.tsx shows it while she is happy.
 
-import { Animated, StyleSheet, View } from 'react-native';
+import { Animated, StyleSheet } from 'react-native';
 import { colors } from './colors';
 import { follow, heartLeaves, heartSize } from './cuddle';
+import { HeartShape } from './HeartShape';
 
 type LoriHeartProps = {
   clock: Animated.Value; // the clock of her cuddle, from Lori.tsx
@@ -26,33 +27,16 @@ export function LoriHeart({ clock }: LoriHeartProps) {
       // on Android, fade both bars together as one heart. Otherwise the middle, where they overlap, looks darker.
       needsOffscreenAlphaCompositing
     >
-      <View style={[styles.heartBar, styles.leftHeartBar]} />
-      <View style={[styles.heartBar, styles.rightHeartBar]} />
+      <HeartShape color={colors.heart} />
     </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
-  // The heart is two bars with round ends, tilted against each other like a V.
-  // The round tops become the two bumps, and the one sharp corner of each bar makes the point.
-  // The bars count left and top from this box, not from Lori.
-  // The box is bigger than the heart on purpose: while the heart fades, Android cuts off
-  // everything that sticks out of its box.
+  // where the heart is, counted from the top left corner of Lori's drawing
   heart: {
     position: 'absolute',
     left: 47,
     top: 77,
-    width: 46,
-    height: 46,
   },
-  heartBar: {
-    position: 'absolute',
-    top: 8,
-    width: 18,
-    height: 30,
-    borderRadius: 9,
-    backgroundColor: colors.heart,
-  },
-  leftHeartBar: { left: 10, borderBottomLeftRadius: 0, transform: [{ rotate: '-45deg' }] },
-  rightHeartBar: { left: 18, borderBottomRightRadius: 0, transform: [{ rotate: '45deg' }] },
 });
