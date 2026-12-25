@@ -65,8 +65,8 @@ export const leftFootDown: Moments = { 0: 0, 1020: 0, 1450: -5, 1880: 0 };
 export const rightFootDown: Moments = { 0: 0, 520: 0, 950: -5, 1400: 0, 1600: 0, 1890: -3, 2250: 0 };
 
 // The sun grows a little when she is happy, and its glow grows more. 1 is the normal size of the sun.
-export const sunSize: Moments = { 0: 1, 200: 1, 1050: 1.07, 1700: 1.05, 2500: 1 };
-export const glowSize: Moments = { 0: 1, 200: 1, 1150: 1.24, 1750: 1.2, 2500: 1 };
+export const sunSize: Moments = { 0: 1, 200: 1, 450: 1.05, 1050: 1.07, 2500: 1 };
+export const glowSize: Moments = { 0: 1, 200: 1, 450: 1.16, 1150: 1.24, 2500: 1 };
 
 // inOut(sin) starts slowly and ends slowly. clamp keeps the last value when a list is over.
 const SOFTLY = { easing: Easing.inOut(Easing.sin), extrapolate: 'clamp' } as const;
