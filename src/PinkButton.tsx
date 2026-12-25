@@ -9,7 +9,10 @@ type PinkButtonProps = {
   disabled?: boolean; // the ? means you can leave it out
 };
 
-/** A round pink button. It gets darker and a little smaller while pressed, and faded when disabled. */
+/**
+ * A round pink button. On the blanket it is as wide as the blanket's content, elsewhere as wide as its text.
+ * It gets darker and a little smaller while pressed, and faded when disabled.
+ */
 export function PinkButton({ title, onPress, disabled = false }: PinkButtonProps) {
   return (
     <Pressable
@@ -42,6 +45,7 @@ const styles = StyleSheet.create({
   buttonText: {
     fontSize: 18,
     fontWeight: 'bold',
+    textAlign: 'center',
     color: colors.text,
   },
 });

@@ -1,4 +1,4 @@
-// The screen with your favorite compliments. App.tsx shows it when you press "My favorites".
+// The screen with your favorite compliments. App.tsx shows it when you press "Our favorites".
 
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { colors } from './colors';
@@ -18,7 +18,7 @@ type FavoritesScreenProps = {
 export function FavoritesScreen({ favorites, onRemove, onBack }: FavoritesScreenProps) {
   return (
     <Screen>
-      <Text style={styles.title}>Favorites</Text>
+      <Text style={styles.title}>Our favorites</Text>
       {favorites.length === 0 && (
         <Text style={styles.hint}>Tap a heart to keep a compliment here.</Text>
       )}

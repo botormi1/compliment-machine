@@ -1,8 +1,9 @@
-// The first screen you see: the greeting, Lori, the compliment card and the ways to the other screens.
+// The first screen you see: the greeting, Lori, and a white blanket with the compliment and the buttons.
 // App.tsx shows it.
 
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Blanket } from './Blanket';
 import { colors } from './colors';
 import { ComplimentCard } from './ComplimentCard';
 import { Lori } from './Lori';
@@ -56,54 +57,81 @@ export function HomeScreen({
 
   return (
     // scrolls: in a low window you can scroll to what does not fit
-    <Screen scrolls>
-      <Text style={styles.hello}>Hello, M!</Text>
-      <Text style={styles.niceWords}>Good to see you.</Text>
-      <View style={styles.loriPlace}>
+    <Screen scrolls hasBlanket>
+      <View style={styles.aboveBlanket}>
+        <Text style={styles.hello}>Hello, M!</Text>
+        <Text style={styles.niceWords}>Good to see you.</Text>
+        <View style={styles.spaceAboveLori} />
         <Lori isHappy={isHappy} pats={pats} onPat={cheerLori} />
       </View>
-      {/* a new key makes a new card, so each new compliment is typed from its first letter */}
-      <ComplimentCard
-        key={compliment}
-        compliment={compliment}
-        isFavorite={isFavorite}
-        onHeartPress={onHeartPress}
-      />
-      <PinkButton title="Give me a compliment" onPress={cheerLori} />
-      <Pressable style={styles.linkButton} onPress={onOpenFavorites} accessibilityRole="button">
-        <Text style={styles.linkText}>My favorites</Text>
-      </Pressable>
-      <Pressable style={styles.linkButton} onPress={onOpenTeach} accessibilityRole="button">
-        <Text style={styles.linkText}>Teach kind words</Text>
-      </Pressable>
+      <Blanket>
+        {/* a new key makes a new card, so each new compliment is typed from its first letter */}
+        <ComplimentCard
+          key={compliment}
+          compliment={compliment}
+          isFavorite={isFavorite}
+          onHeartPress={onHeartPress}
+        />
+        <PinkButton title="Give me a compliment" onPress={cheerLori} />
+        <View style={styles.links}>
+          <Pressable style={styles.linkButton} onPress={onOpenFavorites} accessibilityRole="button">
+            <Text style={styles.linkText}>Our favorites</Text>
+          </Pressable>
+          <Pressable style={styles.linkButton} onPress={onOpenTeach} accessibilityRole="button">
+            <Text style={styles.linkText}>Teach kind words</Text>
+          </Pressable>
+        </View>
+      </Blanket>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
+  // Takes all the height that the blanket leaves free, and keeps everything at the bottom of it.
+  // Lori sits on the blanket: marginBottom below zero pulls the blanket up under her feet,
+  // and zIndex puts her in front of it.
+  aboveBlanket: {
+    flexGrow: 1,
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    paddingTop: 48,
+    paddingHorizontal: 24,
+    marginBottom: -16,
+    zIndex: 1,
+  },
   hello: {
-    fontSize: 40,
+    fontSize: 34,
+    lineHeight: 40,
     fontWeight: 'bold',
+    textAlign: 'center',
     color: colors.text,
   },
   niceWords: {
     fontSize: 20,
+    lineHeight: 28,
+    textAlign: 'center',
     color: colors.text,
   },
-  // Lori sits on the card: marginBottom below zero pulls the card up under her feet,
-  // and zIndex puts her in front of it.
-  loriPlace: {
-    marginTop: 8,
-    marginBottom: -16,
-    zIndex: 1,
+  // an empty space that grows when there is room, but only up to 72
+  spaceAboveLori: {
+    flexGrow: 1,
+    minHeight: 16,
+    maxHeight: 72,
+  },
+  links: {
+    flexDirection: 'row', // side by side
+    marginTop: 20,
   },
   linkButton: {
-    marginTop: 8,
-    padding: 12,
+    flex: 1, // both links get the same width: half of the row
+    minHeight: 48,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   linkText: {
     fontSize: 18,
     fontWeight: 'bold',
+    textAlign: 'center',
     color: colors.text,
   },
 });

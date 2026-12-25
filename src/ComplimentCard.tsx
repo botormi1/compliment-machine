@@ -1,4 +1,4 @@
-// The white card on the home screen. It types a compliment in, letter by letter, and has the heart.
+// The compliment on the white blanket of the home screen. It types it in, letter by letter, and has the heart.
 // Before the first compliment, it shows a hint without a heart.
 
 import { useEffect, useState } from 'react';
@@ -78,17 +78,12 @@ export function ComplimentCard({ compliment, isFavorite, onHeartPress }: Complim
 }
 
 const styles = StyleSheet.create({
-  // 222 is the height with a heart: padding 48, text area 120, heart 54 (margin 8, padding 8, line 38).
+  // 174 is the height with a heart: text area 120, heart 54 (margin 8, padding 8, line 38).
   // So the card is just as high for the hint, which has no heart and sits in the middle.
   card: {
-    minHeight: 222,
+    minHeight: 174,
     justifyContent: 'center',
-    backgroundColor: colors.card,
-    borderRadius: 24,
-    padding: 24,
     marginBottom: 24,
-    width: '100%',
-    maxWidth: 480,
   },
   // Short and long compliments get the same space, so the heart and everything below stay in place.
   // It is a minimum, not a fixed height, so the card can still grow when the phone uses larger text.

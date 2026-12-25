@@ -1,4 +1,4 @@
-// Lori, the small friend who lives in the app. HomeScreen shows her above the compliment card.
+// Lori, the small friend who lives in the app. On the home screen, she sits on the edge of the blanket.
 // Pat her, and she is happy for a moment and gives you a compliment.
 
 import { useEffect, useState } from 'react';
@@ -7,7 +7,7 @@ import { colors } from './colors';
 import { LoriHeart } from './LoriHeart';
 
 // Lori's little hop: how high she goes, and how long the way up and the landing take, in milliseconds.
-// Much higher than 10, and her ears bump into the words above her.
+// Much higher than 10, and in a low window her ears bump into the words above her.
 const HOP_HEIGHT = 10;
 const HOP_UP_TIME = 150;
 const HOP_DOWN_TIME = 400;

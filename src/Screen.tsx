@@ -8,16 +8,20 @@ import { colors } from './colors';
 type ScreenProps = {
   children: ReactNode; // ReactNode means: anything React can draw, like texts, buttons or cards
   scrolls?: boolean; // the ? means: you can leave it out, and then the screen does not scroll
+  hasBlanket?: boolean; // for a screen with a <Blanket>, which has to reach the edges
 };
 
 /** An empty screen to fill. children is whatever you write between <Screen> and </Screen>. */
-export function Screen({ children, scrolls }: ScreenProps) {
+export function Screen({ children, scrolls, hasBlanket }: ScreenProps) {
+  // without a blanket, everything sits in the middle, with some space around it
+  const contentStyle = [styles.content, !hasBlanket && styles.inTheMiddle];
+
   if (scrolls) {
     return (
       // "handled" lets a button work on the first tap, also while the phone's keyboard is open
       <ScrollView
         style={styles.background}
-        contentContainerStyle={styles.content}
+        contentContainerStyle={contentStyle}
         keyboardShouldPersistTaps="handled"
       >
         {children}
@@ -25,7 +29,7 @@ export function Screen({ children, scrolls }: ScreenProps) {
     );
   }
 
-  return <View style={[styles.background, styles.content]}>{children}</View>;
+  return <View style={[styles.background, contentStyle]}>{children}</View>;
 }
 
 const styles = StyleSheet.create({
@@ -34,7 +38,9 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   content: {
-    flexGrow: 1, // at least as tall as the window, so it can be centered, but taller when it needs to be
+    flexGrow: 1, // at least as tall as the window, but taller when it needs to be
+  },
+  inTheMiddle: {
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 24,
