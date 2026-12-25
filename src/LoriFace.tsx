@@ -3,51 +3,53 @@
 
 import { Animated, StyleSheet, View } from 'react-native';
 import { colors } from './colors';
-import { faceDown, faceSideways, follow } from './cuddle';
+import { cheekSize, eyesClosed, faceDown, faceSideways, follow } from './cuddle';
 
 type LoriFaceProps = {
   clock: Animated.Value; // the clock of her cuddle, from Lori.tsx
-  isHappy: boolean;
 };
 
 /** Draws the face. All of it slides together while she cuddles. */
-export function LoriFace({ clock, isHappy }: LoriFaceProps) {
+export function LoriFace({ clock }: LoriFaceProps) {
   const slide = {
     transform: [{ translateX: follow(clock, faceSideways) }, { translateY: follow(clock, faceDown) }],
   };
+  const cheekGrow = { transform: [{ scale: follow(clock, cheekSize) }] };
+
+  // opacity 1 can be seen, 0 is invisible. The open eyes are always the opposite of the closed ones.
+  const closed = follow(clock, eyesClosed);
+  const open = closed.interpolate({ inputRange: [0, 1], outputRange: [1, 0] });
 
   return (
-    <Animated.View style={[styles.face, slide]}>
-      <View style={[styles.cheek, styles.leftCheek]} />
-      <View style={[styles.cheek, styles.rightCheek]} />
+    <Animated.View style={[styles.wholeDrawing, slide]}>
+      <Animated.View style={[styles.cheek, styles.leftCheek, cheekGrow]} />
+      <Animated.View style={[styles.cheek, styles.rightCheek, cheekGrow]} />
       <View style={styles.smile}>
         <View style={styles.smileRing} />
       </View>
-      {/* <> and </> only hold several parts together, they draw nothing. */}
-      {isHappy ? (
-        <>
-          <View style={[styles.closedEye, styles.leftClosedEye]}>
-            <View style={styles.closedEyeRing} />
-          </View>
-          <View style={[styles.closedEye, styles.rightClosedEye]}>
-            <View style={styles.closedEyeRing} />
-          </View>
-        </>
-      ) : (
-        <>
-          <View style={[styles.eye, styles.leftEye]} />
-          <View style={[styles.eye, styles.rightEye]} />
-          <View style={[styles.sparkle, styles.leftSparkle]} />
-          <View style={[styles.sparkle, styles.rightSparkle]} />
-        </>
-      )}
+
+      {/* Both pairs of eyes are always here, but only one pair can be seen. */}
+      <Animated.View style={[styles.wholeDrawing, { opacity: open }]}>
+        <View style={[styles.eye, styles.leftEye]} />
+        <View style={[styles.eye, styles.rightEye]} />
+        <View style={[styles.sparkle, styles.leftSparkle]} />
+        <View style={[styles.sparkle, styles.rightSparkle]} />
+      </Animated.View>
+      <Animated.View style={[styles.wholeDrawing, { opacity: closed }]}>
+        <View style={[styles.closedEye, styles.leftClosedEye]}>
+          <View style={styles.closedEyeRing} />
+        </View>
+        <View style={[styles.closedEye, styles.rightClosedEye]}>
+          <View style={styles.closedEyeRing} />
+        </View>
+      </Animated.View>
     </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
   // as big as Lori's whole drawing
-  face: {
+  wholeDrawing: {
     position: 'absolute',
     left: 0,
     top: 0,

@@ -6,15 +6,14 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Blanket } from './Blanket';
 import { colors } from './colors';
 import { ComplimentCard } from './ComplimentCard';
+import { CUDDLE_TIME } from './cuddle';
 import { Lori } from './Lori';
-import { HEART_TIME } from './LoriHeart';
 import { PinkButton } from './PinkButton';
 import { Screen } from './Screen';
 import { Sun } from './Sun';
 
-// Lori stays happy for as long as her heart is there.
-// To change it, change the times in LoriHeart.tsx.
-const HAPPY_TIME = HEART_TIME;
+// Lori stays happy for as long as her cuddle takes. How she cuddles is in cuddle.ts.
+const HAPPY_TIME = CUDDLE_TIME;
 
 type HomeScreenProps = {
   compliment: string | null; // a text, or null when there is no compliment yet

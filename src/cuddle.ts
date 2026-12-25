@@ -32,6 +32,22 @@ export const rightEarTurn: Moments = {
 export const faceDown: Moments = { 0: 0, 160: 6, 420: -2, 700: 2, 2100: 2, 2350: 0 };
 export const faceSideways: Moments = { 0: 0, 480: 0, 880: -3, 1380: 3, 1820: -2, 2200: 0 };
 
+// Her eyes: 1 is closed, 0 is open. The change is so quick that you see no in-between.
+export const eyesClosed: Moments = { 0: 0, 85: 0, 95: 1, 2195: 1, 2205: 0 };
+
+// How big her cheeks are. 1 is their normal size.
+export const cheekSize: Moments = { 0: 1, 500: 1.3, 2000: 1.3, 2400: 1 };
+
+// Her arms: 0 is hanging down, 1 is hugging the heart.
+export const hug: Moments = { 0: 0, 180: 0, 520: 1, 2050: 1, 2400: 0 };
+
+// The heart: it pops up, and then it beats twice.
+export const heartSize: Moments = {
+  0: 0, 260: 0, 540: 1.15, 700: 1, 1000: 1, 1130: 1.12, 1280: 1, 1500: 1, 1630: 1.12, 1780: 1,
+};
+// 0 is here, 1 is gone
+export const heartLeaves: Moments = { 0: 0, 1950: 0, 2300: 1 };
+
 // inOut(sin) starts slowly and ends slowly. clamp keeps the last value when a list is over.
 const SOFTLY = { easing: Easing.inOut(Easing.sin), extrapolate: 'clamp' } as const;
 

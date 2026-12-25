@@ -10,6 +10,7 @@ import {
   CUDDLE_TIME,
   follow,
   followTurn,
+  hug,
   leftEarTurn,
   rightEarTurn,
   rocking,
@@ -22,7 +23,7 @@ const DRAWING_SIZE = 140;
 
 type LoriProps = {
   size: number; // how wide and high she is on the screen
-  isHappy: boolean;
+  isHappy: boolean; // while she is happy, her heart is there
   pats: number; // how often she was made happy, by a pat or by the pink button
   onPat: () => void;
 };
@@ -62,6 +63,25 @@ export function Lori({ size, isHappy, pats, onPat }: LoriProps) {
     ],
   };
 
+  // Her arms glide from hanging down (0) to hugging (1): towards the middle, a little down, and turning.
+  const hugging = follow(clock, hug);
+  const armDown = hugging.interpolate({ inputRange: [0, 1], outputRange: [0, 4] });
+  const leftArmMove = {
+    transform: [
+      { translateX: hugging.interpolate({ inputRange: [0, 1], outputRange: [0, 23] }) },
+      { translateY: armDown },
+      { rotate: hugging.interpolate({ inputRange: [0, 1], outputRange: ['18deg', '-60deg'] }) },
+    ],
+  };
+  // the right arm does the same, like in a mirror
+  const rightArmMove = {
+    transform: [
+      { translateX: hugging.interpolate({ inputRange: [0, 1], outputRange: [0, -23] }) },
+      { translateY: armDown },
+      { rotate: hugging.interpolate({ inputRange: [0, 1], outputRange: ['-18deg', '60deg'] }) },
+    ],
+  };
+
   return (
     // for apps that read the screen aloud, she is one button called "Pat Lori", not many small boxes
     <Pressable
@@ -83,7 +103,7 @@ export function Lori({ size, isHappy, pats, onPat }: LoriProps) {
             <Animated.View style={[styles.ear, { transform: [{ rotate: followTurn(clock, rightEarTurn) }] }]} />
           </View>
           <View style={styles.body} />
-          <LoriFace clock={clock} isHappy={isHappy} />
+          <LoriFace clock={clock} />
         </Animated.View>
 
         <View style={[styles.foot, styles.leftFoot]} />
@@ -91,20 +111,10 @@ export function Lori({ size, isHappy, pats, onPat }: LoriProps) {
 
         {/* A second soft box with the same move, because the heart and the arms are in front of her feet. */}
         <Animated.View style={[styles.soft, softMove]}>
-          {isHappy ? (
-            <>
-              {/* a new key makes a new heart, so its show starts again each time she is made happy */}
-              <LoriHeart key={pats} />
-              {/* the arms come last, so she hugs the heart */}
-              <View style={[styles.arm, styles.leftHuggingArm]} />
-              <View style={[styles.arm, styles.rightHuggingArm]} />
-            </>
-          ) : (
-            <>
-              <View style={[styles.arm, styles.leftArm]} />
-              <View style={[styles.arm, styles.rightArm]} />
-            </>
-          )}
+          {isHappy && <LoriHeart clock={clock} />}
+          {/* the arms come last, so she hugs the heart */}
+          <Animated.View style={[styles.arm, styles.leftArm, leftArmMove]} />
+          <Animated.View style={[styles.arm, styles.rightArm, rightArmMove]} />
         </Animated.View>
       </View>
     </Pressable>
@@ -161,15 +171,14 @@ const styles = StyleSheet.create({
 
   arm: {
     position: 'absolute',
+    top: 90,
     width: 18,
     height: 28,
     borderRadius: 9,
     backgroundColor: colors.friendLight,
   },
-  leftArm: { left: 12, top: 90, transform: [{ rotate: '18deg' }] },
-  rightArm: { left: 110, top: 90, transform: [{ rotate: '-18deg' }] },
-  leftHuggingArm: { left: 35, top: 94, transform: [{ rotate: '-60deg' }] },
-  rightHuggingArm: { left: 87, top: 94, transform: [{ rotate: '60deg' }] },
+  leftArm: { left: 12 },
+  rightArm: { left: 110 },
 
   foot: {
     position: 'absolute',
