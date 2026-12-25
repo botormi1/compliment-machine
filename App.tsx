@@ -4,6 +4,7 @@
 import { useEffect, useState } from 'react';
 import { FavoritesScreen } from './src/FavoritesScreen';
 import { HomeScreen } from './src/HomeScreen';
+import { LoadingScreen } from './src/LoadingScreen';
 import { pickCompliment } from './src/pickCompliment';
 import { starterCompliments } from './src/starterCompliments';
 import { loadList, saveList } from './src/storage';
@@ -19,6 +20,8 @@ export default function App() {
   // null means "no compliment yet". string | null means: either a text, or nothing.
   const [compliment, setCompliment] = useState<string | null>(null);
   const [screen, setScreen] = useState('home');
+  // 'ready' means the saved lists are here. 'failed' means they could not be opened.
+  const [loadState, setLoadState] = useState<'loading' | 'ready' | 'failed'>('loading');
 
   // worked out from the values above
   const compliments = [...starterCompliments, ...ownCompliments];
@@ -27,18 +30,23 @@ export default function App() {
   // load what was saved on this device, once, when the app opens
   // the empty list [] at the end is what means "only once"
   useEffect(() => {
-    async function loadCompliments() {
-      setOwnCompliments(await loadList(STORAGE_KEY));
-    }
-    loadCompliments();
+    loadLists();
   }, []);
 
-  useEffect(() => {
-    async function loadFavorites() {
-      setFavorites(await loadList(FAVORITES_KEY));
+  /** Opens both saved lists. Until that has worked, nothing can be added, so nothing is saved over them. */
+  async function loadLists() {
+    setLoadState('loading');
+    // when something inside try goes wrong, the app jumps to catch instead of stopping
+    try {
+      const savedCompliments = await loadList(STORAGE_KEY);
+      const savedFavorites = await loadList(FAVORITES_KEY);
+      setOwnCompliments(savedCompliments);
+      setFavorites(savedFavorites);
+      setLoadState('ready');
+    } catch {
+      setLoadState('failed');
     }
-    loadFavorites();
-  }, []);
+  }
 
   /** Shows a random compliment, but never the same one twice in a row. */
   function showCompliment() {
@@ -83,6 +91,10 @@ export default function App() {
   }
 
   // choose which screen to show
+  if (loadState !== 'ready') {
+    return <LoadingScreen failed={loadState === 'failed'} onTryAgain={loadLists} />;
+  }
+
   if (screen === 'favorites') {
     return (
       <FavoritesScreen
