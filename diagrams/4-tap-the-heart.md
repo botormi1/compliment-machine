@@ -23,7 +23,7 @@ flowchart TD
   class memory memory
 ```
 
-It ends the same way as [diagram 3](3-add-your-own.md): change what the app remembers, save it, draw again.
+It works like adding new words in [diagram 3](3-add-your-own.md): change what the app remembers, save it, draw again.
 
 In the code: `onHeartPress` in `src/ComplimentCard.tsx` tells `App.tsx` about the tap (it passes through `src/HomeScreen.tsx`), and `toggleFavorite` in `App.tsx` does the work.
 
