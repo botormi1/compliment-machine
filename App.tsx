@@ -45,13 +45,23 @@ export default function App() {
     setCompliment(pickCompliment(compliments, compliment));
   }
 
-  /** Adds a text to your own compliments, saves it and shows it. */
+  /** Adds a text to your own compliments, saves it and shows it. Words the app already has are only shown. */
   function addCompliment(draft: string) {
     // trim cuts off empty spaces at the start and the end
     const text = draft.trim();
 
     // when text is empty, do not add it as compliment
     if (text.length === 0) return;
+
+    // find gives back the first compliment that fits, or undefined when there is none.
+    // toLowerCase makes all letters small, so "You are kind" and "you are kind" count as the same.
+    const known = compliments.find((item) => item.toLowerCase() === text.toLowerCase());
+
+    // already there: do not save it again. Show the saved spelling, so the heart knows it too.
+    if (known !== undefined) {
+      setCompliment(known);
+      return;
+    }
 
     // make a new list instead of changing the old one:
     // React only notices a change when it gets a new list
