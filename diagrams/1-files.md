@@ -61,11 +61,13 @@ This is where Lori lives, with everything around her.
 ```mermaid
 flowchart LR
   home["<b>HomeScreen.tsx</b><br/>the first screen"]
-  sun["<b>Sun.tsx</b><br/>warm and still"]
+  sun["<b>Sun.tsx</b><br/>glows with Lori"]
   lori["<b>Lori.tsx</b><br/>your small friend"]
   blanket["<b>Blanket.tsx</b><br/>white and cozy"]
   card["<b>ComplimentCard.tsx</b><br/>the compliment"]
+  clock["<b>useCuddleClock.ts</b><br/>the cuddle clock"]
 
+  home --> clock
   home --> sun
   home --> lori
   home --> blanket
@@ -74,7 +76,7 @@ flowchart LR
   classDef you fill:#FFFFFF,stroke:#E0708F,color:#5A2A3A
   classDef step fill:#FCE8ED,stroke:#E0708F,color:#5A2A3A
   classDef memory fill:#F4B6C6,stroke:#E0708F,stroke-width:2px,color:#5A2A3A
-  class sun,lori,blanket,card step
+  class clock,sun,lori,blanket,card step
   class home memory
 ```
 
@@ -105,8 +107,8 @@ flowchart LR
 ## Left out, to keep the drawings calm
 
 - `index.ts` only starts `App.tsx`.
-- `colors.ts` is used by every file that draws something, so by all the files in parts 2, 3 and 4 except `cuddle.ts`.
-- `HomeScreen.tsx` also borrows one number from `cuddle.ts`: `CUDDLE_TIME`, how long the cuddle takes.
+- `colors.ts` is used by every file that draws something, so by all the files in parts 2, 3 and 4 except `cuddle.ts` and `useCuddleClock.ts`.
+- `Sun.tsx` looks up how to move in `cuddle.ts` too. `HomeScreen.tsx` and `useCuddleClock.ts` only borrow one number from it: `CUDDLE_TIME`, how long the cuddle takes.
 - `removeRepeats.ts` is used by `App.tsx` to clean up words that were saved twice in the past. It is only temporary.
 
 `index.ts` and `App.tsx` are in the main folder. All the others are in `src`.
