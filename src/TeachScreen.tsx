@@ -1,7 +1,7 @@
 // The screen where you write your own kind words. App.tsx shows it when you press "Teach kind words".
 
 import { useState } from 'react';
-import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { colors } from './colors';
 import { PinkButton } from './PinkButton';
 import { Screen } from './Screen';
@@ -26,27 +26,34 @@ export function TeachScreen({ onAdd, onBack }: TeachScreenProps) {
   }
 
   return (
-    <Screen scrolls>
-      <Text style={styles.title}>Teach kind words</Text>
-      <TextInput
-        style={styles.input}
-        value={draft}
-        onChangeText={setDraft}
-        maxLength={120}
-        onSubmitEditing={addDraft}
-        placeholder="Write your own kind words"
-        placeholderTextColor={colors.placeholder}
-        accessibilityLabel="Your own compliment"
-      />
-      <PinkButton title="Add it" onPress={addDraft} disabled={!canAdd} />
-      <View style={styles.backPlace}>
-        <PinkButton title="Back" onPress={onBack} />
-      </View>
-    </Screen>
+    // on a phone, this keeps the space under the keyboard empty, so the screen only uses the room above it
+    <KeyboardAvoidingView style={styles.aboveKeyboard} behavior="padding">
+      <Screen scrolls>
+        <Text style={styles.title}>Teach kind words</Text>
+        <TextInput
+          style={styles.input}
+          value={draft}
+          onChangeText={setDraft}
+          maxLength={120}
+          onSubmitEditing={addDraft}
+          placeholder="Write your own kind words"
+          placeholderTextColor={colors.placeholder}
+          accessibilityLabel="Your own compliment"
+        />
+        <PinkButton title="Add it" onPress={addDraft} disabled={!canAdd} />
+        <View style={styles.backPlace}>
+          <PinkButton title="Back" onPress={onBack} />
+        </View>
+      </Screen>
+    </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create({
+  aboveKeyboard: {
+    flex: 1, // fill the whole window
+    backgroundColor: colors.background, // so the space behind the keyboard is pink too
+  },
   title: {
     fontSize: 40,
     fontWeight: 'bold',
