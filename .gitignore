@@ -39,3 +39,6 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# pictures and trials that can be made again, not part of the app
+sketches/
