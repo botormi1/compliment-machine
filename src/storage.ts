@@ -5,6 +5,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 /** Reads a saved list from this device. Gives back an empty list when nothing is saved yet. */
 export async function loadList(key: string): Promise<string[]> {
+  // await means: wait here until the device has answered. A function that uses it is marked async.
   const saved = await AsyncStorage.getItem(key);
   if (saved === null) return [];
   // the device gave us text, so turn it back into a list

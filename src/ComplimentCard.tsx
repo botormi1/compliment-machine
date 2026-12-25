@@ -44,7 +44,8 @@ export function ComplimentCard({ compliment, isFavorite, onHeartPress }: Complim
   function letterColor(position: number) {
     // 0 is invisible, 1 is fully visible. min and max keep the number between 0 and 1.
     const opacity = Math.min(Math.max((typed - position) / FADE_LENGTH, 0), 1);
-    // the same colors as colors.placeholder and colors.text, written as red, green and blue
+    // the same colors as colors.placeholder and colors.text, written as red, green and blue.
+    // When you change one of them in colors.ts, change it here too.
     const color = compliment === null ? '154, 107, 123' : '90, 42, 58';
     return `rgba(${color}, ${opacity})`;
   }

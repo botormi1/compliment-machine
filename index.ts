@@ -1,3 +1,5 @@
+// Starts the app: it hands App.tsx to Expo. You rarely need to change this file.
+
 import { registerRootComponent } from 'expo';
 
 import App from './App';

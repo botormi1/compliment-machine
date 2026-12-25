@@ -1,4 +1,4 @@
-// The pink background and the spacing that every screen shares.
+// The pink background that every screen shares, and the spacing for screens without a blanket.
 // Every screen puts everything it draws inside it.
 
 import type { ReactNode } from 'react';

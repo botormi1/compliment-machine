@@ -1,4 +1,4 @@
-// The heart Lori hugs when you pat her. It pops up, stays a moment, then floats up and fades away.
+// The heart Lori hugs when she is happy, after a pat or the pink button. It pops up, stays a moment, then floats up and fades away.
 // Lori.tsx shows it while she is happy.
 
 import { useEffect, useState } from 'react';

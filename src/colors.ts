@@ -1,4 +1,5 @@
 // All the colors of the app, each with a name. Change one here and it changes everywhere it is used.
+// Only text and placeholder need one more change: letterColor in ComplimentCard.tsx has its own copy of them.
 
 export const colors = {
   background: '#FCE8ED',
