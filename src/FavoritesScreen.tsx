@@ -5,6 +5,7 @@ import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } fr
 import { Blanket } from './Blanket';
 import { colors } from './colors';
 import { fonts } from './fonts';
+import { HeartShape } from './HeartShape';
 import { HeartString } from './HeartString';
 import { Lori } from './Lori';
 import { PinkButton } from './PinkButton';
@@ -72,8 +73,10 @@ export function FavoritesScreen({ favorites, onRemove, onBack }: FavoritesScreen
                   accessibilityRole="button"
                   accessibilityLabel={`Remove from favorites: ${item}`}
                 >
-                  {/* \uFE0E is an invisible sign that asks for a plain heart, not the emoji */}
-                  <Text style={styles.heart}>{'♥\uFE0E'}</Text>
+                  {/* the same heart as on the string */}
+                  <View style={styles.heart}>
+                    <HeartShape color={colors.heart} />
+                  </View>
                 </Pressable>
               </View>
             </Fragment>
@@ -152,9 +155,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  // a little smaller than Lori's heart
   heart: {
-    fontSize: 32,
-    lineHeight: 38, // set by us, because phones draw this heart in different heights
-    color: colors.heart,
+    transform: [{ scale: 0.8 }],
   },
 });

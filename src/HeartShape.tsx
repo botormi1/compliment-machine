@@ -1,4 +1,4 @@
-// The shape of a heart. Lori hugs one, and the favorites hang on their string as small ones.
+// The shape of a heart. Lori hugs one, and the favorites screen has small ones on the string and in the list.
 
 import { StyleSheet, View } from 'react-native';
 
