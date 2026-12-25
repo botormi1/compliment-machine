@@ -1,6 +1,8 @@
 // Lori's cuddle, written as lists of moments. Lori follows them each time you make her happy.
-// Read a list like this: { time: value }. The time is in milliseconds, counted from the pat.
+// Read a list like this: { time: value }. The time is in milliseconds,
+// counted from the pat or the button press.
 // Between two moments, the value glides softly from one to the next.
+// When you change a list, let it end at its resting value. Otherwise she stays that way until the next pat.
 
 import { Animated, Easing } from 'react-native';
 
@@ -48,9 +50,19 @@ export const heartSize: Moments = {
 // 0 is here, 1 is gone
 export const heartLeaves: Moments = { 0: 0, 1950: 0, 2300: 1 };
 
-// How her feet wiggle, in degrees: first the left one, then the right one, twice each.
-export const leftFootTurn: Moments = { 0: 0, 800: 0, 960: -14, 1120: 0, 1260: -10, 1400: 0 };
-export const rightFootTurn: Moments = { 0: 0, 1300: 0, 1460: 14, 1620: 0, 1760: 10, 1900: 0 };
+// How far all of Lori moves to the side while she rocks, so it looks as if she rolls.
+export const rolling: Moments = { 0: 0, 480: 0, 880: -5, 1380: 5, 1820: -3, 2200: 0 };
+
+// Both feet turn together with her body, in degrees, a tiny moment later than the body.
+export const feetTurn: Moments = { 0: 0, 540: 0, 950: -8, 1450: 8, 1890: -4.5, 2300: 0 };
+
+// And each foot turns a little more by itself, in degrees...
+export const leftFootTurn: Moments = { 0: 0, 1020: 0, 1450: 9, 1900: -3, 2150: 4, 2350: 0 };
+export const rightFootTurn: Moments = { 0: 0, 520: 0, 950: -9, 1400: 3, 1890: -6, 2150: -4, 2350: 0 };
+
+// ...and lifts off the blanket when she rolls to the other side. A minus number is up.
+export const leftFootDown: Moments = { 0: 0, 1020: 0, 1450: -5, 1880: 0 };
+export const rightFootDown: Moments = { 0: 0, 520: 0, 950: -5, 1400: 0, 1600: 0, 1890: -3, 2250: 0 };
 
 // inOut(sin) starts slowly and ends slowly. clamp keeps the last value when a list is over.
 const SOFTLY = { easing: Easing.inOut(Easing.sin), extrapolate: 'clamp' } as const;

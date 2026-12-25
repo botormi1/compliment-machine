@@ -8,14 +8,18 @@ import {
   bodyHeight,
   bodyWidth,
   CUDDLE_TIME,
+  feetTurn,
   follow,
   followTurn,
   hug,
   leftEarTurn,
+  leftFootDown,
   leftFootTurn,
   rightEarTurn,
+  rightFootDown,
   rightFootTurn,
   rocking,
+  rolling,
 } from './cuddle';
 import { LoriFace } from './LoriFace';
 import { LoriHeart } from './LoriHeart';
@@ -84,6 +88,14 @@ export function Lori({ size, isHappy, pats, onPat }: LoriProps) {
     ],
   };
 
+  // each foot lifts and turns by itself, on top of how both feet turn together
+  const leftFootMove = {
+    transform: [{ translateY: follow(clock, leftFootDown) }, { rotate: followTurn(clock, leftFootTurn) }],
+  };
+  const rightFootMove = {
+    transform: [{ translateY: follow(clock, rightFootDown) }, { rotate: followTurn(clock, rightFootTurn) }],
+  };
+
   return (
     // for apps that read the screen aloud, she is one button called "Pat Lori", not many small boxes
     <Pressable
@@ -92,11 +104,12 @@ export function Lori({ size, isHappy, pats, onPat }: LoriProps) {
       accessibilityRole="button"
       accessibilityLabel="Pat Lori"
     >
-      {/* scale makes the whole drawing bigger or smaller */}
-      <View style={[styles.lori, { transform: [{ scale }] }]}>
+      {/* scale makes the whole drawing bigger or smaller, and rolling moves all of her to the side. */}
+      {/* The button around it stays still. */}
+      <Animated.View style={[styles.lori, { transform: [{ scale }, { translateX: follow(clock, rolling) }] }]}>
         {/* The order matters: each part is drawn on top of the parts before it. */}
-        {/* Her soft body moves, but her feet stay in their place on the blanket. So the feet are not in the soft boxes. */}
-        <Animated.View style={[styles.soft, softMove]}>
+        {/* Three boxes, each as big as all of Lori: her soft body, her feet, and what is in front of her feet. */}
+        <Animated.View style={[styles.wholeLori, softMove]}>
           {/* the outer box gives the ear its place, the inner box flops */}
           <View style={[styles.earPlace, styles.leftEar]}>
             <Animated.View style={[styles.ear, { transform: [{ rotate: followTurn(clock, leftEarTurn) }] }]} />
@@ -108,21 +121,20 @@ export function Lori({ size, isHappy, pats, onPat }: LoriProps) {
           <LoriFace clock={clock} />
         </Animated.View>
 
-        <Animated.View
-          style={[styles.foot, styles.leftFoot, { transform: [{ rotate: followTurn(clock, leftFootTurn) }] }]}
-        />
-        <Animated.View
-          style={[styles.foot, styles.rightFoot, { transform: [{ rotate: followTurn(clock, rightFootTurn) }] }]}
-        />
+        {/* Her feet turn with her body, but they are not soft: they never stretch. */}
+        <Animated.View style={[styles.wholeLori, { transform: [{ rotate: followTurn(clock, feetTurn) }] }]}>
+          <Animated.View style={[styles.foot, styles.leftFoot, leftFootMove]} />
+          <Animated.View style={[styles.foot, styles.rightFoot, rightFootMove]} />
+        </Animated.View>
 
-        {/* A second soft box with the same move, because the heart and the arms are in front of her feet. */}
-        <Animated.View style={[styles.soft, softMove]}>
+        {/* The heart and the arms move exactly like her soft body, so they get the same softMove. */}
+        <Animated.View style={[styles.wholeLori, softMove]}>
           {isHappy && <LoriHeart clock={clock} />}
           {/* the arms come last, so she hugs the heart */}
           <Animated.View style={[styles.arm, styles.leftArm, leftArmMove]} />
           <Animated.View style={[styles.arm, styles.rightArm, rightArmMove]} />
         </Animated.View>
-      </View>
+      </Animated.View>
     </Pressable>
   );
 }
@@ -139,8 +151,8 @@ const styles = StyleSheet.create({
     width: DRAWING_SIZE,
     height: DRAWING_SIZE,
   },
-  // as big as the whole drawing. It turns and stretches around a point at the bottom, between her feet.
-  soft: {
+  // as big as the whole drawing. Everything in it turns and stretches around a point at the bottom, between her feet.
+  wholeLori: {
     position: 'absolute',
     left: 0,
     top: 0,
