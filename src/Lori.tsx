@@ -6,6 +6,9 @@ import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
 import { colors } from './colors';
 import { LoriHeart } from './LoriHeart';
 
+// Lori is drawn on a square of 140 by 140. All the numbers in the styles below belong to that square.
+const DRAWING_SIZE = 140;
+
 // Lori's little hop: how high she goes, and how long the way up and the landing take, in milliseconds.
 // Much higher than 10, and in a low window her ears bump into the words above her.
 const HOP_HEIGHT = 10;
@@ -13,6 +16,7 @@ const HOP_UP_TIME = 150;
 const HOP_DOWN_TIME = 400;
 
 type LoriProps = {
+  size: number; // how wide and high she is on the screen
   isHappy: boolean;
   pats: number; // how often she was made happy, by a pat or by the pink button
   onPat: () => void;
@@ -22,7 +26,10 @@ type LoriProps = {
  * Draws Lori. There is no picture: she is only boxes with round corners, laid on top of each other.
  * HomeScreen tells her whether she is happy, and she tells HomeScreen when she is patted.
  */
-export function Lori({ isHappy, pats, onPat }: LoriProps) {
+export function Lori({ size, isHappy, pats, onPat }: LoriProps) {
+  // how many times bigger she is than her drawing
+  const scale = size / DRAWING_SIZE;
+
   // how far she is from her place: 0 is at rest, and a minus number is higher up
   const [hop] = useState(() => new Animated.Value(0));
 
@@ -52,9 +59,15 @@ export function Lori({ isHappy, pats, onPat }: LoriProps) {
 
   return (
     // for apps that read the screen aloud, she is one button called "Pat Lori", not many small boxes
-    <Pressable style={styles.lori} onPress={onPat} accessibilityRole="button" accessibilityLabel="Pat Lori">
+    <Pressable
+      style={[styles.place, { width: size, height: size }]}
+      onPress={onPat}
+      accessibilityRole="button"
+      accessibilityLabel="Pat Lori"
+    >
       {/* Only this inner box hops, with all of Lori in it. The button around it stays still. */}
-      <Animated.View style={[styles.lori, { transform: [{ translateY: hop }] }]}>
+      {/* scale makes the whole drawing bigger or smaller. It comes first, so her hop grows with her. */}
+      <Animated.View style={[styles.lori, { transform: [{ scale }, { translateY: hop }] }]}>
         {/* The order matters: each part is drawn on top of the parts before it. */}
         {/* These parts are always the same. */}
         <View style={[styles.ear, styles.leftEar]} />
@@ -95,9 +108,14 @@ export function Lori({ isHappy, pats, onPat }: LoriProps) {
 // position 'absolute' means: do not line up below the part before, but go exactly where
 // left and top say. They are counted from Lori's own top left corner.
 const styles = StyleSheet.create({
+  // scale grows from the middle, so the drawing has to be in the middle of its place
+  place: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   lori: {
-    width: 140,
-    height: 140,
+    width: DRAWING_SIZE,
+    height: DRAWING_SIZE,
   },
 
   ear: {

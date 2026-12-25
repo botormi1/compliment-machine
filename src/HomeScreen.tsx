@@ -1,4 +1,4 @@
-// The first screen you see: the greeting, Lori, and a white blanket with the compliment and the buttons.
+// The first screen you see: the greeting, Lori with her sun, and a white blanket with the compliment and the buttons.
 // App.tsx shows it.
 
 import { useEffect, useState } from 'react';
@@ -10,6 +10,7 @@ import { Lori } from './Lori';
 import { HEART_TIME } from './LoriHeart';
 import { PinkButton } from './PinkButton';
 import { Screen } from './Screen';
+import { Sun } from './Sun';
 
 // Lori stays happy for as long as her heart is there.
 // To change it, change the times in LoriHeart.tsx.
@@ -58,11 +59,18 @@ export function HomeScreen({
   return (
     // scrolls: in a low window you can scroll to what does not fit
     <Screen scrolls hasBlanket>
-      <View style={styles.aboveBlanket}>
+      {/* From back to front: the sun, the blanket, Lori. The sun comes before the blanket, */}
+      {/* so the blanket covers its lower part. zIndex in loriPlace brings Lori to the front. */}
+      <View style={styles.greeting}>
+        <View style={styles.sunPlace}>
+          <Sun />
+        </View>
         <Text style={styles.hello}>Hello, M!</Text>
         <Text style={styles.niceWords}>Good to see you.</Text>
         <View style={styles.spaceAboveLori} />
-        <Lori isHappy={isHappy} pats={pats} onPat={cheerLori} />
+      </View>
+      <View style={styles.loriPlace}>
+        <Lori size={210} isHappy={isHappy} pats={pats} onPat={cheerLori} />
       </View>
       <Blanket>
         {/* a new key makes a new card, so each new compliment is typed from its first letter */}
@@ -87,16 +95,25 @@ export function HomeScreen({
 }
 
 const styles = StyleSheet.create({
-  // Takes all the height that the blanket leaves free, and keeps everything at the bottom of it.
-  // Lori sits on the blanket: marginBottom below zero pulls the blanket up under her feet,
-  // and zIndex puts her in front of it.
-  aboveBlanket: {
+  // Takes all the height that Lori and the blanket leave free, and keeps the words at the bottom of it.
+  greeting: {
     flexGrow: 1,
     alignItems: 'center',
     justifyContent: 'flex-end',
     paddingTop: 48,
     paddingHorizontal: 24,
-    marginBottom: -16,
+  },
+  // The sun reaches 248 below the greeting, so its middle is behind the middle of Lori's body.
+  sunPlace: {
+    position: 'absolute',
+    bottom: -248,
+    alignSelf: 'center',
+  },
+  // Lori sits on the blanket: marginBottom below zero pulls the blanket up under her feet,
+  // and zIndex puts her in front of it.
+  loriPlace: {
+    alignSelf: 'center',
+    marginBottom: -24,
     zIndex: 1,
   },
   hello: {

@@ -9,6 +9,7 @@ export const colors = {
   button: '#F4B6C6',
   buttonPressed: '#E89DB1',
   heart: '#E0708F',
+  sun: '#FFF0DC',
 
   // Lori's colors
   friendBody: '#FFF6F8',
