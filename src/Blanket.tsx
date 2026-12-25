@@ -11,13 +11,14 @@ const PHONE_BAR = Platform.OS === 'web' ? 0 : 48;
 
 type BlanketProps = {
   children: ReactNode;
+  fills?: boolean; // for a list that scrolls inside: the blanket takes exactly the height that is left
 };
 
 /** A white area with round top corners. What you put inside stays in the middle, and never gets very wide. */
-export function Blanket({ children }: BlanketProps) {
+export function Blanket({ children, fills }: BlanketProps) {
   return (
-    <View style={styles.blanket}>
-      <View style={styles.content}>{children}</View>
+    <View style={[styles.blanket, fills && styles.fills]}>
+      <View style={[styles.content, fills && styles.fills]}>{children}</View>
     </View>
   );
 }
@@ -35,5 +36,8 @@ const styles = StyleSheet.create({
   content: {
     width: '100%',
     maxWidth: 480,
+  },
+  fills: {
+    flex: 1,
   },
 });
