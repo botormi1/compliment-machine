@@ -8,7 +8,7 @@ flowchart TD
   favorites["<b>Favorites screen</b><br/>screen = favorites"]
   teach["<b>Teach screen</b><br/>screen = teach"]
 
-  home -- "My favorites" --> favorites
+  home -- "Our favorites" --> favorites
   favorites -- "Back" --> home
   home -- "Teach kind words" --> teach
   teach -- "Back or Add it" --> home

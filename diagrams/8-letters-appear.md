@@ -1,6 +1,6 @@
 # How do the letters appear one by one?
 
-The white card counts how far the typing is, and draws itself again each time the number grows.
+The compliment card counts how far the typing is, and draws itself again each time the number grows.
 
 ```mermaid
 flowchart TD

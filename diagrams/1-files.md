@@ -34,7 +34,7 @@ flowchart LR
 
 ## Part 2: what the screens are made of
 
-Every screen is built from the same two pieces, and only the home screen has Lori and the white card.
+Every screen is built from the same two pieces, and only the home screen has Lori, her blanket and the compliment.
 
 ```mermaid
 flowchart LR
@@ -42,12 +42,14 @@ flowchart LR
   home["<b>HomeScreen.tsx</b><br/>has more"]
   button["<b>PinkButton.tsx</b><br/>the pink button"]
   screen["<b>Screen.tsx</b><br/>pink background"]
-  card["<b>ComplimentCard.tsx</b><br/>the white card"]
+  card["<b>ComplimentCard.tsx</b><br/>the compliment"]
+  blanket["<b>Blanket.tsx</b><br/>white and cozy"]
   lori["<b>Lori.tsx</b><br/>your small friend"]
   heart["<b>LoriHeart.tsx</b><br/>the heart she hugs"]
 
   every --> button
   every --> screen
+  home --> blanket
   home --> card
   home --> lori
   lori --> heart
@@ -55,7 +57,7 @@ flowchart LR
   classDef you fill:#FFFFFF,stroke:#E0708F,color:#5A2A3A
   classDef step fill:#FCE8ED,stroke:#E0708F,color:#5A2A3A
   classDef memory fill:#F4B6C6,stroke:#E0708F,stroke-width:2px,color:#5A2A3A
-  class button,screen,card,lori,heart step
+  class button,screen,blanket,card,lori,heart step
   class every,home memory
 ```
 
