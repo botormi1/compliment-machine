@@ -3,7 +3,7 @@
 import { StyleSheet, View } from 'react-native';
 import { colors } from './colors';
 
-/** Draws the sun: one big, soft circle. It never moves, also when Lori hops. */
+/** Draws the sun: one big, soft circle. It never moves, also when Lori cuddles. */
 export function Sun() {
   return <View style={styles.sun} />;
 }

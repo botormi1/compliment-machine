@@ -1,0 +1,42 @@
+// Lori's cuddle, written as lists of moments. Lori follows them each time you make her happy.
+// Read a list like this: { time: value }. The time is in milliseconds, counted from the pat.
+// Between two moments, the value glides softly from one to the next.
+
+import { Animated, Easing } from 'react-native';
+
+/** How long the whole cuddle takes. No list may go on longer than this. */
+export const CUDDLE_TIME = 2500;
+
+type Moments = { [time: number]: number };
+
+// Her soft body: 1 is her normal height and width. First she is squeezed flat and wide, then she stretches.
+export const bodyHeight: Moments = {
+  0: 1, 160: 0.88, 420: 1.05, 660: 0.96, 920: 1.01, 1350: 0.985, 1750: 1.01, 2150: 0.99, 2500: 1,
+};
+export const bodyWidth: Moments = {
+  0: 1, 160: 1.09, 420: 0.97, 660: 1.03, 920: 1, 1350: 1.012, 1750: 0.995, 2150: 1.005, 2500: 1,
+};
+
+// How far she rocks to the side, in degrees. A minus number is to the left.
+export const rocking: Moments = { 0: 0, 480: 0, 880: -7, 1380: 7, 1820: -4, 2200: 0 };
+
+// inOut(sin) starts slowly and ends slowly. clamp keeps the last value when a list is over.
+const SOFTLY = { easing: Easing.inOut(Easing.sin), extrapolate: 'clamp' } as const;
+
+/** Gives a number that follows a list while the clock runs from 0 to CUDDLE_TIME. */
+export function follow(clock: Animated.Value, moments: Moments) {
+  return clock.interpolate({
+    inputRange: Object.keys(moments).map(Number), // the times
+    outputRange: Object.values(moments),
+    ...SOFTLY,
+  });
+}
+
+/** The same as follow, for a list of degrees. React Native wants to read them as '7deg'. */
+export function followTurn(clock: Animated.Value, moments: Moments) {
+  return clock.interpolate({
+    inputRange: Object.keys(moments).map(Number),
+    outputRange: Object.values(moments).map((degrees) => `${degrees}deg`),
+    ...SOFTLY,
+  });
+}

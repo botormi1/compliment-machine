@@ -1,19 +1,14 @@
 // Lori, the small friend who lives in the app. On the home screen, she sits on the edge of the blanket.
-// Pat her, and she is happy for a moment and gives you a compliment.
+// Pat her, and she cuddles a heart and gives you a compliment. How she moves is in cuddle.ts.
 
 import { useEffect, useState } from 'react';
 import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
 import { colors } from './colors';
+import { bodyHeight, bodyWidth, CUDDLE_TIME, follow, followTurn, rocking } from './cuddle';
 import { LoriHeart } from './LoriHeart';
 
 // Lori is drawn on a square of 140 by 140. All the numbers in the styles below belong to that square.
 const DRAWING_SIZE = 140;
-
-// Lori's little hop: how high she goes, and how long the way up and the landing take, in milliseconds.
-// Much higher than 10, and in a low window her ears bump into the words above her.
-const HOP_HEIGHT = 10;
-const HOP_UP_TIME = 150;
-const HOP_DOWN_TIME = 400;
 
 type LoriProps = {
   size: number; // how wide and high she is on the screen
@@ -30,32 +25,32 @@ export function Lori({ size, isHappy, pats, onPat }: LoriProps) {
   // how many times bigger she is than her drawing
   const scale = size / DRAWING_SIZE;
 
-  // how far she is from her place: 0 is at rest, and a minus number is higher up
-  const [hop] = useState(() => new Animated.Value(0));
+  // One clock for everything that moves. It runs from 0 to CUDDLE_TIME, and all of Lori follows it.
+  const [clock] = useState(() => new Animated.Value(0));
 
-  // Hop each time pats changes. When the screen opens, pats is 0 and she stays still.
+  // Start the clock each time pats changes. When the screen opens, pats is 0 and she stays still.
   useEffect(() => {
     if (pats === 0) return;
-    const animation = Animated.sequence([
-      // Easing.out makes her slow down on the way up, like a real jump
-      Animated.timing(hop, {
-        toValue: -HOP_HEIGHT,
-        duration: HOP_UP_TIME,
-        easing: Easing.out(Easing.quad),
-        useNativeDriver: false,
-      }),
-      // Easing.bounce makes her land with a few tiny bounces
-      Animated.timing(hop, {
-        toValue: 0,
-        duration: HOP_DOWN_TIME,
-        easing: Easing.bounce,
-        useNativeDriver: false,
-      }),
-    ]);
+    clock.setValue(0);
+    const animation = Animated.timing(clock, {
+      toValue: CUDDLE_TIME,
+      duration: CUDDLE_TIME,
+      easing: Easing.linear, // a clock always runs at the same speed
+      useNativeDriver: false,
+    });
     animation.start();
-    // stop leaves her where she is, so a quick new hop starts from there and she never jumps back first
+    // stop the clock when you make her happy again, or when you leave the screen
     return () => animation.stop();
   }, [pats]);
+
+  // how her soft body turns and stretches right now
+  const softMove = {
+    transform: [
+      { rotate: followTurn(clock, rocking) },
+      { scaleX: follow(clock, bodyWidth) },
+      { scaleY: follow(clock, bodyHeight) },
+    ],
+  };
 
   return (
     // for apps that read the screen aloud, she is one button called "Pat Lori", not many small boxes
@@ -65,48 +60,60 @@ export function Lori({ size, isHappy, pats, onPat }: LoriProps) {
       accessibilityRole="button"
       accessibilityLabel="Pat Lori"
     >
-      {/* Only this inner box hops, with all of Lori in it. The button around it stays still. */}
-      {/* scale makes the whole drawing bigger or smaller. It comes first, so her hop grows with her. */}
-      <Animated.View style={[styles.lori, { transform: [{ scale }, { translateY: hop }] }]}>
+      {/* scale makes the whole drawing bigger or smaller */}
+      <View style={[styles.lori, { transform: [{ scale }] }]}>
         {/* The order matters: each part is drawn on top of the parts before it. */}
-        {/* These parts are always the same. */}
-        <View style={[styles.ear, styles.leftEar]} />
-        <View style={[styles.ear, styles.rightEar]} />
-        <View style={styles.body} />
-        <View style={[styles.cheek, styles.leftCheek]} />
-        <View style={[styles.cheek, styles.rightCheek]} />
+        {/* Her soft body moves, but her feet stay on the blanket. So the feet are not in the soft boxes. */}
+        <Animated.View style={[styles.soft, softMove]}>
+          <View style={[styles.ear, styles.leftEar]} />
+          <View style={[styles.ear, styles.rightEar]} />
+          <View style={styles.body} />
+          <View style={[styles.cheek, styles.leftCheek]} />
+          <View style={[styles.cheek, styles.rightCheek]} />
+          <View style={styles.smile}>
+            <View style={styles.smileRing} />
+          </View>
+          {/* <> and </> only hold several parts together, they draw nothing. */}
+          {isHappy ? (
+            <>
+              <View style={[styles.closedEye, styles.leftClosedEye]}>
+                <View style={styles.closedEyeRing} />
+              </View>
+              <View style={[styles.closedEye, styles.rightClosedEye]}>
+                <View style={styles.closedEyeRing} />
+              </View>
+            </>
+          ) : (
+            <>
+              <View style={[styles.eye, styles.leftEye]} />
+              <View style={[styles.eye, styles.rightEye]} />
+              <View style={[styles.sparkle, styles.leftSparkle]} />
+              <View style={[styles.sparkle, styles.rightSparkle]} />
+            </>
+          )}
+        </Animated.View>
+
         <View style={[styles.foot, styles.leftFoot]} />
         <View style={[styles.foot, styles.rightFoot]} />
-        <View style={styles.smile}>
-          <View style={styles.smileRing} />
-        </View>
 
-        {/* These parts change. <> and </> only hold several parts together, they draw nothing. */}
-        {isHappy ? (
-          <>
-            <View style={[styles.closedEye, styles.leftClosedEye]}>
-              <View style={styles.closedEyeRing} />
-            </View>
-            <View style={[styles.closedEye, styles.rightClosedEye]}>
-              <View style={styles.closedEyeRing} />
-            </View>
-            {/* a new key makes a new heart, so its show starts again each time she is made happy */}
-            <LoriHeart key={pats} />
-            {/* the arms come last, so she hugs the heart */}
-            <View style={[styles.arm, styles.leftHuggingArm]} />
-            <View style={[styles.arm, styles.rightHuggingArm]} />
-          </>
-        ) : (
-          <>
-            <View style={[styles.eye, styles.leftEye]} />
-            <View style={[styles.eye, styles.rightEye]} />
-            <View style={[styles.sparkle, styles.leftSparkle]} />
-            <View style={[styles.sparkle, styles.rightSparkle]} />
-            <View style={[styles.arm, styles.leftArm]} />
-            <View style={[styles.arm, styles.rightArm]} />
-          </>
-        )}
-      </Animated.View>
+        {/* A second soft box with the same move, because the heart and the arms are in front of her feet. */}
+        <Animated.View style={[styles.soft, softMove]}>
+          {isHappy ? (
+            <>
+              {/* a new key makes a new heart, so its show starts again each time she is made happy */}
+              <LoriHeart key={pats} />
+              {/* the arms come last, so she hugs the heart */}
+              <View style={[styles.arm, styles.leftHuggingArm]} />
+              <View style={[styles.arm, styles.rightHuggingArm]} />
+            </>
+          ) : (
+            <>
+              <View style={[styles.arm, styles.leftArm]} />
+              <View style={[styles.arm, styles.rightArm]} />
+            </>
+          )}
+        </Animated.View>
+      </View>
     </Pressable>
   );
 }
@@ -122,6 +129,15 @@ const styles = StyleSheet.create({
   lori: {
     width: DRAWING_SIZE,
     height: DRAWING_SIZE,
+  },
+  // as big as the whole drawing. It turns and stretches around a point at the bottom, between her feet.
+  soft: {
+    position: 'absolute',
+    left: 0,
+    top: 0,
+    width: DRAWING_SIZE,
+    height: DRAWING_SIZE,
+    transformOrigin: [70, 132, 0],
   },
 
   ear: {
