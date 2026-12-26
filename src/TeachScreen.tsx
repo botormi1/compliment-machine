@@ -129,7 +129,9 @@ const styles = StyleSheet.create({
     marginVertical: 4,
     padding: 0, // Android adds some by itself
     textAlignVertical: 'top', // Android would start in the middle
-    outlineWidth: 0, // no blue frame in a browser. The blinking line shows where you write.
+    // No blue frame in a browser: the blinking line shows where you write. Chrome only listens to the 0 with 'solid'.
+    outlineStyle: 'solid',
+    outlineWidth: 0,
     fontFamily: fonts.soft,
     fontSize: 20,
     lineHeight: 26,
