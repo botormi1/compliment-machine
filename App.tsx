@@ -127,6 +127,7 @@ export default function App() {
   if (screen === 'teach') {
     return (
       <TeachScreen
+        flowerCount={ownCompliments.length}
         onAdd={addCompliment}
         onBack={() => setScreen('home')}
       />

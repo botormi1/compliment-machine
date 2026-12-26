@@ -13,6 +13,7 @@ export const colors = {
   string: '#D79AAA',
   sun: '#FFF0DC',
   hill: '#F9CBD6',
+  stem: '#A9C4A0',
 
   // Lori's colors
   friendBody: '#FFF6F8',

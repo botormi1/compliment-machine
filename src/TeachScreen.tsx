@@ -23,6 +23,7 @@ const LORI_SAYS = {
 export type Answer = keyof typeof LORI_SAYS;
 
 type TeachScreenProps = {
+  flowerCount: number; // one flower for each of your own compliments
   // A Promise is an answer that comes a little later, when the words are saved. null means: nothing to answer.
   onAdd: (text: string) => Promise<Answer | null>;
   onBack: () => void;
@@ -33,7 +34,7 @@ type TeachScreenProps = {
  * App.tsx saves the words.
  * Everything for writing is in the top half, because the phone's keyboard covers the rest.
  */
-export function TeachScreen({ onAdd, onBack }: TeachScreenProps) {
+export function TeachScreen({ flowerCount, onAdd, onBack }: TeachScreenProps) {
   // the words in the text box, before they are planted
   const [draft, setDraft] = useState('');
   // what Lori says now, or null when she is quiet, and how often she has answered
@@ -65,7 +66,7 @@ export function TeachScreen({ onAdd, onBack }: TeachScreenProps) {
     // scrolls: in a low window you can scroll to what does not fit
     <Screen scrolls hasBlanket>
       {/* first, so it is behind everything else */}
-      <Garden loriSays={answer && LORI_SAYS[answer]} answers={answers} />
+      <Garden flowerCount={flowerCount} loriSays={answer && LORI_SAYS[answer]} answers={answers} />
       <View style={styles.content}>
         <Text style={styles.title}>Teach kind words</Text>
         <View style={styles.box}>
