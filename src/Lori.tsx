@@ -1,5 +1,5 @@
 // Lori, the small friend who lives in the app. She sits on the edge of the blanket.
-// Pat her on the home screen, and she cuddles a heart and gives you a compliment. How she moves is in cuddle.ts.
+// Pat her on the home screen, and she cuddles a heart and gives you a compliment. How she moves then is in cuddle.ts.
 
 import { Animated, Pressable, StyleSheet, View } from 'react-native';
 import { colors } from './colors';
@@ -21,6 +21,7 @@ import {
 } from './cuddle';
 import { LoriFace } from './LoriFace';
 import { LoriHeart } from './LoriHeart';
+import { useBreathing } from './useBreathing';
 
 // Lori is drawn on a square of 140 by 140. All the numbers in the styles below belong to that square.
 const DRAWING_SIZE = 140;
@@ -37,6 +38,9 @@ type LoriProps = {
  * The screen tells her whether she is happy, and she tells the screen when she is patted.
  */
 export function Lori({ size, isHappy, clock, onPat }: LoriProps) {
+  // Her soft body breathes, and her feet don't.
+  const breathing = useBreathing();
+
   // how many times bigger she is than her drawing
   const scale = size / DRAWING_SIZE;
 
@@ -91,16 +95,19 @@ export function Lori({ size, isHappy, clock, onPat }: LoriProps) {
       <Animated.View style={[styles.lori, { transform: [{ scale }, { translateX: follow(clock, rolling) }] }]}>
         {/* The order matters: each part is drawn on top of the parts before it. */}
         {/* Three boxes, each as big as all of Lori: her soft body, her feet, and what is in front of her feet. */}
+        {/* Inside the soft ones is one more box, for her breathing. */}
         <Animated.View style={[styles.wholeLori, softMove]}>
-          {/* the outer box gives the ear its place, the inner box flops */}
-          <View style={[styles.earPlace, styles.leftEar]}>
-            <Animated.View style={[styles.ear, { transform: [{ rotate: followTurn(clock, leftEarTurn) }] }]} />
-          </View>
-          <View style={[styles.earPlace, styles.rightEar]}>
-            <Animated.View style={[styles.ear, { transform: [{ rotate: followTurn(clock, rightEarTurn) }] }]} />
-          </View>
-          <View style={styles.body} />
-          <LoriFace clock={clock} />
+          <Animated.View style={[styles.wholeLori, breathing]}>
+            {/* the outer box gives the ear its place, the inner box flops */}
+            <View style={[styles.earPlace, styles.leftEar]}>
+              <Animated.View style={[styles.ear, { transform: [{ rotate: followTurn(clock, leftEarTurn) }] }]} />
+            </View>
+            <View style={[styles.earPlace, styles.rightEar]}>
+              <Animated.View style={[styles.ear, { transform: [{ rotate: followTurn(clock, rightEarTurn) }] }]} />
+            </View>
+            <View style={styles.body} />
+            <LoriFace clock={clock} />
+          </Animated.View>
         </Animated.View>
 
         {/* Her feet turn with her body, but they are not soft: they never stretch. */}
@@ -109,12 +116,14 @@ export function Lori({ size, isHappy, clock, onPat }: LoriProps) {
           <Animated.View style={[styles.foot, styles.rightFoot, rightFootMove]} />
         </Animated.View>
 
-        {/* The heart and the arms move exactly like her soft body, so they get the same softMove. */}
+        {/* The heart and the arms move exactly like her soft body, so they get the same softMove and breathing. */}
         <Animated.View style={[styles.wholeLori, softMove]}>
-          {isHappy && <LoriHeart clock={clock} />}
-          {/* the arms come last, so she hugs the heart */}
-          <Animated.View style={[styles.arm, styles.leftArm, leftArmMove]} />
-          <Animated.View style={[styles.arm, styles.rightArm, rightArmMove]} />
+          <Animated.View style={[styles.wholeLori, breathing]}>
+            {isHappy && <LoriHeart clock={clock} />}
+            {/* the arms come last, so she hugs the heart */}
+            <Animated.View style={[styles.arm, styles.leftArm, leftArmMove]} />
+            <Animated.View style={[styles.arm, styles.rightArm, rightArmMove]} />
+          </Animated.View>
         </Animated.View>
       </Animated.View>
     </Pressable>
