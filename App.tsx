@@ -2,6 +2,7 @@
 // How the screens look is in src, in the files that end with Screen.
 
 import { useEffect, useState } from 'react';
+import { checkWords } from './src/checkWords';
 import { FavoritesScreen } from './src/FavoritesScreen';
 import { useRoundLetters } from './src/fonts';
 import { HomeScreen } from './src/HomeScreen';
@@ -68,28 +69,17 @@ export default function App() {
 
   /** Adds a text to your own compliments, saves it and shows it. Words the app already has are only shown. */
   function addCompliment(draft: string) {
-    // trim cuts off empty spaces at the start and the end
-    const text = draft.trim();
+    const words = checkWords(draft, compliments);
+    if (words === null) return;
 
-    // when text is empty, do not add it as compliment
-    if (text.length === 0) return;
-
-    // find gives back the first compliment that fits, or undefined when there is none.
-    // toLowerCase makes all letters small, so "You are kind" and "you are kind" count as the same.
-    const known = compliments.find((item) => item.toLowerCase() === text.toLowerCase());
-
-    // already there: do not save it again. Show the saved spelling, so the heart knows it too.
-    if (known !== undefined) {
-      setCompliment(known);
-      return;
+    if (!words.isKnown) {
+      // make a new list instead of changing the old one:
+      // React only notices a change when it gets a new list
+      const newList = [...ownCompliments, words.text];
+      setOwnCompliments(newList);
+      saveList(STORAGE_KEY, newList);
     }
-
-    // make a new list instead of changing the old one:
-    // React only notices a change when it gets a new list
-    const newList = [...ownCompliments, text];
-    setOwnCompliments(newList);
-    saveList(STORAGE_KEY, newList);
-    setCompliment(text);
+    setCompliment(words.text);
   }
 
   /** Adds a compliment to the favorites, or removes it when it is already there. */
