@@ -1,7 +1,7 @@
 // The screen where you teach the app your own kind words. App.tsx shows it when you press "Teach kind words".
 
-import { useState } from 'react';
-import { Keyboard, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useRef, useState } from 'react';
+import { Keyboard, Platform, Pressable, StyleSheet, Text, TextInput, type TextInputInstance, View } from 'react-native';
 import { PHONE_BAR } from './Blanket';
 import { colors } from './colors';
 import { fonts } from './fonts';
@@ -11,6 +11,9 @@ import { Screen } from './Screen';
 
 // the most letters your words can have
 const MOST_LETTERS = 120;
+
+// the question in the box. Apps that read the screen aloud use it as the name of the text box.
+const QUESTION = 'What should I tell you on a hard day?';
 
 // what Lori says after you press "Plant it"
 const LORI_SAYS = {
@@ -40,7 +43,17 @@ export function TeachScreen({ flowerCount, onAdd, onBack }: TeachScreenProps) {
   // what Lori says now, or null when she is quiet, and how often she has answered
   const [answer, setAnswer] = useState<Answer | null>(null);
   const [answers, setAnswers] = useState(0);
+  // A ref can also point at something on the screen. With this one we can tell the text box: start writing.
+  const input = useRef<TextInputInstance>(null);
   const canPlant = draft.trim().length > 0;
+
+  /** Puts the cursor in the text box and opens the keyboard. A tap anywhere in the white box comes here. */
+  function startWriting() {
+    // Android's back gesture closes the keyboard, but the text box still counts as being used,
+    // and then focus does nothing. So stop using it first.
+    if (Platform.OS === 'android' && !Keyboard.isVisible()) input.current?.blur();
+    input.current?.focus();
+  }
 
   /** Runs with every letter you type. */
   function write(text: string) {
@@ -69,9 +82,14 @@ export function TeachScreen({ flowerCount, onAdd, onBack }: TeachScreenProps) {
       <Garden flowerCount={flowerCount} loriSays={answer && LORI_SAYS[answer]} answers={answers} />
       <View style={styles.content}>
         <Text style={styles.title}>Teach kind words</Text>
-        <View style={styles.box}>
-          <Text style={styles.question}>What should I tell you on a hard day?</Text>
+        {/* The whole white box can be tapped. It is only a help for fingers and the mouse: with accessible and tabIndex, */}
+        {/* apps that read the screen aloud and the Tab key skip it, and go to the text box itself. */}
+        <Pressable style={styles.box} onPress={startWriting} accessible={false} tabIndex={-1}>
+          <Text style={styles.question} aria-hidden>
+            {QUESTION}
+          </Text>
           <TextInput
+            ref={input}
             style={styles.input}
             value={draft}
             onChangeText={write}
@@ -79,12 +97,12 @@ export function TeachScreen({ flowerCount, onAdd, onBack }: TeachScreenProps) {
             multiline // more than one line
             blurOnSubmit // Enter plants the words. Without this, it would start a new line.
             onSubmitEditing={plant}
-            accessibilityLabel="Your own compliment"
+            accessibilityLabel={QUESTION}
           />
           <Text style={styles.count}>
             {draft.length} of {MOST_LETTERS}
           </Text>
-        </View>
+        </Pressable>
         <PinkButton title="Plant it" onPress={plant} disabled={!canPlant} />
         <View style={styles.roomForGarden} />
         <PinkButton title="Back" onPress={onBack} isWhite />
@@ -117,6 +135,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     borderRadius: 32,
     backgroundColor: colors.card,
+    // In a browser, the mouse shows that you can write here. 'text' works, but TypeScript's list only has 'auto'
+    // and 'pointer', so "as" tells it not to worry.
+    cursor: 'text' as 'auto',
   },
   question: {
     fontFamily: fonts.soft,
