@@ -14,6 +14,7 @@ import { Screen } from './Screen';
 import { Sun } from './Sun';
 import { useCuddleClock } from './useCuddleClock';
 import { useLessMotion } from './useLessMotion';
+import { useShake } from './useShake';
 
 // Lori stays happy for as long as her cuddle takes. How she cuddles is in cuddle.ts.
 const HAPPY_TIME = CUDDLE_TIME;
@@ -39,7 +40,7 @@ export function HomeScreen({
   onOpenFavorites,
   onOpenTeach,
 }: HomeScreenProps) {
-  // whether Lori is happy now, and how often she was made happy, by a pat or by the pink button
+  // whether Lori is happy now, and how often she was made happy, by a pat, the pink button or a shake
   const [isHappy, setIsHappy] = useState(false);
   const [pats, setPats] = useState(0);
 
@@ -55,12 +56,14 @@ export function HomeScreen({
     return () => clearTimeout(timer);
   }, [isHappy, pats]);
 
-  /** Makes Lori happy, counts it in pats and asks for a new compliment. Patting her and the pink button both use it. */
+  /** Makes Lori happy, counts it in pats and asks for a new compliment. Patting her, the pink button and shaking use it. */
   function cheerLori() {
     setIsHappy(true);
     setPats(pats + 1);
     onNewCompliment();
   }
+
+  useShake(cheerLori);
 
   return (
     // scrolls: in a low window you can scroll to what does not fit
