@@ -1,4 +1,4 @@
-// The pink background that every screen shares, and the spacing for screens without a blanket.
+// The pink background that every screen shares, and the spacing for screens without a blanket or a garden.
 // Every screen puts everything it draws inside it.
 
 import type { ReactNode } from 'react';
@@ -8,12 +8,12 @@ import { colors } from './colors';
 type ScreenProps = {
   children: ReactNode; // ReactNode means: anything React can draw, like texts, buttons or cards
   scrolls?: boolean; // the ? means: you can leave it out, and then the screen does not scroll
-  hasBlanket?: boolean; // for a screen with a <Blanket>, which has to reach the edges
+  hasBlanket?: boolean; // for a screen with a <Blanket> or a <Garden>, which has to reach the edges
 };
 
 /** An empty screen to fill. children is whatever you write between <Screen> and </Screen>. */
 export function Screen({ children, scrolls, hasBlanket }: ScreenProps) {
-  // without a blanket, everything sits in the middle, with some space around it
+  // without a blanket or a garden, everything sits in the middle, with some space around it
   const contentStyle = [styles.content, !hasBlanket && styles.inTheMiddle];
 
   if (scrolls) {

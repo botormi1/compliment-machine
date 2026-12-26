@@ -8,18 +8,25 @@ type PinkButtonProps = {
   title: string;
   onPress: () => void;
   disabled?: boolean; // the ? means you can leave it out
+  isWhite?: boolean; // for a quieter button, like "Back" on the pink hill
 };
 
 /**
- * A round pink button. On the blanket it is as wide as the blanket's content, elsewhere as wide as its text.
+ * A round pink button, or a white one. Usually it is as wide as what it is in.
+ * On a screen where everything sits in the middle, it is only as wide as its text.
  * It gets darker and a little smaller while pressed, and faded when disabled.
  */
-export function PinkButton({ title, onPress, disabled = false }: PinkButtonProps) {
+export function PinkButton({ title, onPress, disabled = false, isWhite = false }: PinkButtonProps) {
   return (
     <Pressable
       // Pressable tells us if a finger is on the button right now.
       // "pressed && x" means: use x only while pressed is true.
-      style={({ pressed }) => [styles.button, pressed && styles.buttonPressed, disabled && styles.buttonDisabled]}
+      style={({ pressed }) => [
+        styles.button,
+        isWhite && styles.buttonWhite,
+        pressed && styles.buttonPressed,
+        disabled && styles.buttonDisabled,
+      ]}
       onPress={onPress}
       disabled={disabled}
       accessibilityRole="button"
@@ -35,6 +42,9 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     paddingHorizontal: 32,
     borderRadius: 999, // more than the button needs, so the ends are always fully round
+  },
+  buttonWhite: {
+    backgroundColor: colors.card,
   },
   buttonPressed: {
     backgroundColor: colors.buttonPressed,

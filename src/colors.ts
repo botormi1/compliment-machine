@@ -12,6 +12,7 @@ export const colors = {
   heartLight: '#F0A5B8',
   string: '#D79AAA',
   sun: '#FFF0DC',
+  hill: '#F9CBD6',
 
   // Lori's colors
   friendBody: '#FFF6F8',

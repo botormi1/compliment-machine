@@ -7,7 +7,7 @@ import { colors } from './colors';
 
 // On a phone, the bar with the back and home buttons lies over the bottom of the app.
 // 48 is the height of the tallest one. A browser has no such bar.
-const PHONE_BAR = Platform.OS === 'web' ? 0 : 48;
+export const PHONE_BAR = Platform.OS === 'web' ? 0 : 48;
 
 type BlanketProps = {
   children: ReactNode;

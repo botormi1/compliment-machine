@@ -67,7 +67,7 @@ export default function App() {
     setCompliment(pickCompliment(compliments, compliment));
   }
 
-  /** Adds a text to your own compliments, saves it and shows it. Words the app already has are only shown. */
+  /** Adds a text to your own compliments, and saves it. The card on the home screen shows it, also when the app already had it. */
   function addCompliment(draft: string) {
     const words = checkWords(draft, compliments);
     if (words === null) return;
@@ -111,10 +111,7 @@ export default function App() {
   if (screen === 'teach') {
     return (
       <TeachScreen
-        onAdd={(text) => {
-          addCompliment(text);
-          setScreen('home'); // the card there shows the words
-        }}
+        onAdd={addCompliment}
         onBack={() => setScreen('home')}
       />
     );
