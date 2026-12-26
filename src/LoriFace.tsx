@@ -4,6 +4,7 @@
 import { Animated, StyleSheet, View } from 'react-native';
 import { colors } from './colors';
 import { cheekSize, eyesClosed, faceDown, faceSideways, follow } from './cuddle';
+import { useBlinking } from './useBlinking';
 
 type LoriFaceProps = {
   clock: Animated.Value; // the clock of her cuddle, from Lori.tsx
@@ -11,6 +12,8 @@ type LoriFaceProps = {
 
 /** Draws the face. All of it slides together while she cuddles. */
 export function LoriFace({ clock }: LoriFaceProps) {
+  const blinking = useBlinking();
+
   const slide = {
     transform: [{ translateX: follow(clock, faceSideways) }, { translateY: follow(clock, faceDown) }],
   };
@@ -30,10 +33,12 @@ export function LoriFace({ clock }: LoriFaceProps) {
 
       {/* Both pairs of eyes are always here, but only one pair can be seen. */}
       <Animated.View style={[styles.wholeDrawing, { opacity: open }]}>
-        <View style={[styles.eye, styles.leftEye]} />
-        <View style={[styles.eye, styles.rightEye]} />
-        <View style={[styles.sparkle, styles.leftSparkle]} />
-        <View style={[styles.sparkle, styles.rightSparkle]} />
+        <Animated.View style={[styles.wholeDrawing, styles.blinkingEyes, blinking]}>
+          <View style={[styles.eye, styles.leftEye]} />
+          <View style={[styles.eye, styles.rightEye]} />
+          <View style={[styles.sparkle, styles.leftSparkle]} />
+          <View style={[styles.sparkle, styles.rightSparkle]} />
+        </Animated.View>
       </Animated.View>
       <Animated.View style={[styles.wholeDrawing, { opacity: closed }]}>
         <View style={[styles.closedEye, styles.leftClosedEye]}>
@@ -55,6 +60,11 @@ const styles = StyleSheet.create({
     top: 0,
     width: 140,
     height: 140,
+  },
+
+  // the open eyes get flat around their own middle, which is 68 from the top
+  blinkingEyes: {
+    transformOrigin: [70, 68, 0],
   },
 
   cheek: {
