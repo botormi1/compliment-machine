@@ -56,8 +56,8 @@ export function TeachScreen({ flowerCount, onAdd, onBack }: TeachScreenProps) {
 
     const newAnswer = await onAdd(draft);
     if (newAnswer === null) return;
-    // only new words leave the box. The others stay, so you can change them or try again.
-    if (newAnswer === 'new') setDraft('');
+    // Empty the box. Only when saving failed do the words stay, so they are not lost and you can try again.
+    if (newAnswer !== 'failed') setDraft('');
     setAnswer(newAnswer);
     setAnswers(answers + 1);
   }
