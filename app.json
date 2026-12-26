@@ -17,10 +17,18 @@
       },
       "predictiveBackGestureEnabled": false,
       "package": "com.complimentmachine.app",
-      "blockedPermissions": ["android.permission.ACTIVITY_RECOGNITION"]
+      "blockedPermissions": [
+        "android.permission.ACTIVITY_RECOGNITION"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "67c65a59-e832-4e3a-98f2-1d765e6d39c3"
+      }
+    },
+    "owner": "botormi1"
   }
 }
