@@ -1,38 +1,43 @@
-# What happens when you add your own compliment?
+# What happens when you teach the app your own words?
 
-The app always shows your words on the card, but it only saves them when they are new.
+The app checks your words, saves them if they are new, and then Lori tells you how it went.
 
 ```mermaid
 flowchart TD
-  tap(["You tap Add it"])
+  tap(["You tap Plant it"])
   teach["<b>TeachScreen</b><br/>remembers draft"]
-  add["<b>addCompliment</b><br/>are they new?"]
-  shown["<b>App remembers</b><br/>compliment, screen"]
-  own["<b>App remembers</b><br/>ownCompliments"]
+  add["<b>addCompliment</b><br/>does the work"]
+  check["<b>checkWords</b><br/>are they new?"]
   device[("<b>Your device</b><br/>keeps the list")]
-  card["<b>ComplimentCard</b><br/>types your words"]
+  own["<b>App remembers</b><br/>ownCompliments"]
+  garden["<b>Garden</b><br/>Lori answers"]
 
   tap --> teach
   teach -- "onAdd" --> add
-  add -- "always" --> shown
-  add -- "only if new" --> own
+  add -- "answer" --> teach
+  teach -- "loriSays" --> garden
+  add --> check
   add -- "only if new" --> device
-  shown --> card
+  device -- "when saved" --> own
 
   classDef you fill:#FFFFFF,stroke:#E0708F,color:#5A2A3A
   classDef step fill:#FCE8ED,stroke:#E0708F,color:#5A2A3A
   classDef memory fill:#F4B6C6,stroke:#E0708F,stroke-width:2px,color:#5A2A3A
   class tap you
-  class add,card,device step
-  class teach,shown,own memory
+  class add,check,device,garden step
+  class teach,own memory
 ```
 
-`draft` is the text in the box while you are still typing. Only the teach screen needs it, so the teach screen remembers it.
+There are three answers, and Lori has a sentence for each:
 
-The app knows the first kind words and all of your own. Big and small letters count as the same, so "you are kind" is not new when "You are kind" is already there. Then the card shows the saved one.
+- `new`: your words are saved, and a new flower grows while the garden has room.
+- `known`: the app has them already. Big and small letters count as the same, so "you are kind" is not new when "You are kind" is there.
+- `failed`: the device could not save them. They stay in the text box, so you can try again.
 
-`screen` changes back to the home screen, because the card is there. Your words appear letter by letter, with the loop in [diagram 8](8-letters-appear.md). When the text box is empty, the button is faded and nothing happens.
+The app first waits until your device has saved the words, and only then remembers them. So Lori never says thank you for words that are lost.
 
-In the code: `addDraft` in `src/TeachScreen.tsx`, `addCompliment` in `App.tsx`, and `saveList` in `src/storage.ts`.
+`draft` is the text in the box while you are still typing. Only the teach screen needs it, so the teach screen remembers it. You stay on this screen until you tap Back. On the home screen, the card then shows the words you taught last.
+
+In the code: `plant` in `src/TeachScreen.tsx`, `addCompliment` in `App.tsx`, `src/checkWords.ts`, and `saveList` in `src/storage.ts`.
 
 [Back to all diagrams](README.md)

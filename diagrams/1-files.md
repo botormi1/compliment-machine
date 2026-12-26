@@ -1,101 +1,104 @@
 # Which file uses which?
 
-An arrow means "uses". The map comes in five small parts, so it stays easy to read.
+An arrow means "uses". The map comes in six small parts, so it stays easy to read.
 
-## Part 1: App.tsx, the center
+## Part 1: App.tsx and its screens
 
-`App.tsx` remembers and saves things, and chooses which screen you see.
+`App.tsx` is the center: it chooses which screen you see. Every screen is built from the same three pieces.
+
+```mermaid
+flowchart LR
+  app["<b>App.tsx</b><br/>the center"]
+  subgraph four["The four screens"]
+    home["<b>HomeScreen.tsx</b><br/>the first screen"]
+    favorites["<b>FavoritesScreen.tsx</b><br/>the favorites list"]
+    teach["<b>TeachScreen.tsx</b><br/>your own words"]
+    loading["<b>LoadingScreen.tsx</b><br/>while things load"]
+  end
+  button["<b>PinkButton.tsx</b><br/>the pink button"]
+  screen["<b>Screen.tsx</b><br/>pink background"]
+  letters["<b>fonts.ts</b><br/>the round letters"]
+
+  app --> four
+  four --> button
+  four --> screen
+  four --> letters
+
+  classDef you fill:#FFFFFF,stroke:#E0708F,color:#5A2A3A
+  classDef step fill:#FCE8ED,stroke:#E0708F,color:#5A2A3A
+  classDef memory fill:#F4B6C6,stroke:#E0708F,stroke-width:2px,color:#5A2A3A
+  class home,favorites,teach,loading,button,screen,letters step
+  class app memory
+  style four fill:#FFFFFF,stroke:#E0708F,color:#5A2A3A
+```
+
+You rarely see the loading screen: only while your saved words and the round letters are being opened, or when opening your words fails.
+
+## Part 2: App.tsx and its helpers
+
+`App.tsx` also remembers and saves things. These files help it, and you never see them on the screen.
 
 ```mermaid
 flowchart LR
   app["<b>App.tsx</b><br/>the center"]
   words["<b>starterCompliments.ts</b><br/>the first kind words"]
   pick["<b>pickCompliment.ts</b><br/>chooses one"]
+  check["<b>checkWords.ts</b><br/>are words new?"]
   storage["<b>storage.ts</b><br/>saves your lists"]
-  loading["<b>LoadingScreen.tsx</b><br/>while things load"]
-  home["<b>HomeScreen.tsx</b><br/>the first screen"]
-  favorites["<b>FavoritesScreen.tsx</b><br/>the favorites list"]
-  teach["<b>TeachScreen.tsx</b><br/>add your own words"]
 
   app --> words
   app --> pick
+  app --> check
   app --> storage
-  app --> loading
-  app --> home
-  app --> favorites
-  app --> teach
 
   classDef you fill:#FFFFFF,stroke:#E0708F,color:#5A2A3A
   classDef step fill:#FCE8ED,stroke:#E0708F,color:#5A2A3A
   classDef memory fill:#F4B6C6,stroke:#E0708F,stroke-width:2px,color:#5A2A3A
-  class words,pick,storage,loading,home,favorites,teach step
+  class words,pick,check,storage step
   class app memory
 ```
 
-## Part 2: what every screen has
-
-Every screen is built from the same three pieces.
-
-```mermaid
-flowchart LR
-  every["<b>Every screen</b><br/>all four of them"]
-  button["<b>PinkButton.tsx</b><br/>the pink button"]
-  screen["<b>Screen.tsx</b><br/>pink background"]
-  letters["<b>fonts.ts</b><br/>the round letters"]
-
-  every --> button
-  every --> screen
-  every --> letters
-
-  classDef you fill:#FFFFFF,stroke:#E0708F,color:#5A2A3A
-  classDef step fill:#FCE8ED,stroke:#E0708F,color:#5A2A3A
-  classDef memory fill:#F4B6C6,stroke:#E0708F,stroke-width:2px,color:#5A2A3A
-  class button,screen,letters step
-  class every memory
-```
-
-The four screens are `HomeScreen.tsx`, `FavoritesScreen.tsx`, `TeachScreen.tsx` and `LoadingScreen.tsx`. You rarely see the last one: only while your saved words and the round letters are being opened, or when opening your words fails.
-
 ## Part 3: where Lori sits
 
-Lori sits on the home screen and on the favorites screen, with the same things around her.
+Lori sits in three places, and she always brings her sun and her clock.
 
 ```mermaid
 flowchart LR
-  both["<b>Home and favorites</b><br/>the screens with Lori"]
+  three["<b>Lori's places</b><br/>three files"]
   clock["<b>useCuddleClock.ts</b><br/>the cuddle clock"]
   sun["<b>Sun.tsx</b><br/>glows with Lori"]
   lori["<b>Lori.tsx</b><br/>your small friend"]
-  blanket["<b>Blanket.tsx</b><br/>white and cozy"]
 
-  both --> clock
-  both --> sun
-  both --> lori
-  both --> blanket
+  three --> clock
+  three --> sun
+  three --> lori
 
   classDef you fill:#FFFFFF,stroke:#E0708F,color:#5A2A3A
   classDef step fill:#FCE8ED,stroke:#E0708F,color:#5A2A3A
   classDef memory fill:#F4B6C6,stroke:#E0708F,stroke-width:2px,color:#5A2A3A
-  class clock,sun,lori,blanket step
-  class both memory
+  class clock,sun,lori step
+  class three memory
 ```
 
-The two screens are `HomeScreen.tsx` and `FavoritesScreen.tsx`. You can pat Lori only on the home screen. On the favorites screen she just sits and watches.
+The three files are `HomeScreen.tsx`, `FavoritesScreen.tsx` and `Garden.tsx`, which is the lower half of the teach screen. You can pat Lori only on the home screen. In the garden she cuddles when she answers you, and with your favorites she just sits and watches.
 
-## Part 4: what only one screen has
+## Part 4: home and favorites
 
-The home screen shows a compliment, and the favorites screen has the string with hearts.
+Both screens have the white blanket. The rest belongs to only one of them.
 
 ```mermaid
 flowchart LR
   home["<b>HomeScreen.tsx</b><br/>the first screen"]
-  card["<b>ComplimentCard.tsx</b><br/>the compliment"]
   favorites["<b>FavoritesScreen.tsx</b><br/>the favorites list"]
-  string["<b>HeartString.tsx</b><br/>string with hearts"]
-  places["<b>heartPlaces.ts</b><br/>where hearts hang"]
+  card["<b>ComplimentCard.tsx</b><br/>the compliment"]
+  blanket["<b>Blanket.tsx</b><br/>white and cozy"]
+  string["<b>HeartString.tsx</b><br/>hangs the hearts"]
+  places["<b>heartPlaces.ts</b><br/>works out places"]
   shape["<b>HeartShape.tsx</b><br/>draws one heart"]
 
   home --> card
+  home --> blanket
+  favorites --> blanket
   favorites --> string
   string --> places
   string --> shape
@@ -104,11 +107,37 @@ flowchart LR
   classDef you fill:#FFFFFF,stroke:#E0708F,color:#5A2A3A
   classDef step fill:#FCE8ED,stroke:#E0708F,color:#5A2A3A
   classDef memory fill:#F4B6C6,stroke:#E0708F,stroke-width:2px,color:#5A2A3A
-  class card,string,places,shape step
+  class card,blanket,string,places,shape step
   class home,favorites memory
 ```
 
-## Part 5: what Lori is made of
+## Part 5: the little garden
+
+The teach screen has a garden, with one flower for each of your own compliments. It has room for six.
+
+```mermaid
+flowchart LR
+  teach["<b>TeachScreen.tsx</b><br/>your own words"]
+  garden["<b>Garden.tsx</b><br/>hill, flowers, Lori"]
+  bubble["<b>SpeechBubble.tsx</b><br/>what Lori says"]
+  flower["<b>Flower.tsx</b><br/>grows when new"]
+  places["<b>heartPlaces.ts</b><br/>works out places"]
+  shape["<b>HeartShape.tsx</b><br/>draws one heart"]
+
+  teach --> garden
+  garden --> bubble
+  garden --> flower
+  garden --> places
+  flower --> shape
+
+  classDef you fill:#FFFFFF,stroke:#E0708F,color:#5A2A3A
+  classDef step fill:#FCE8ED,stroke:#E0708F,color:#5A2A3A
+  classDef memory fill:#F4B6C6,stroke:#E0708F,stroke-width:2px,color:#5A2A3A
+  class garden,bubble,flower,places,shape step
+  class teach memory
+```
+
+## Part 6: what Lori is made of
 
 Lori has a face and a heart in their own files, and all three look up how to move in `cuddle.ts`.
 
@@ -134,13 +163,14 @@ flowchart LR
   class lori memory
 ```
 
-`HeartShape.tsx` is the same file as in part 4. The heart Lori hugs, the hearts on the string and the hearts in the list have one shape, so you only change it in one place.
+`HeartShape.tsx` is the same file as in parts 4 and 5. The heart Lori hugs, the hearts with your favorites and the flowers all have one shape, so you only change it in one place.
 
 ## Left out, to keep the drawings calm
 
 - `index.ts` only starts `App.tsx`.
-- `colors.ts` is used by every file that draws something, so by all the files in parts 2 to 5 except `fonts.ts`, `cuddle.ts`, `useCuddleClock.ts`, `heartPlaces.ts` and `HeartShape.tsx`. `HeartShape.tsx` is told its color by the file that uses it.
-- `fonts.ts` is used in three more places: `App.tsx` waits for the letters when the app opens, and `PinkButton.tsx` and `ComplimentCard.tsx` write with them.
+- `colors.ts` is used by every file that draws something. Only `HeartShape.tsx` doesn't need it, because it is told its color by the file that uses it.
+- `fonts.ts` is used in a few more places: `App.tsx` waits for the letters when the app opens, and `PinkButton.tsx`, `ComplimentCard.tsx` and `SpeechBubble.tsx` write with them.
+- Some files only borrow one number from another: `TeachScreen.tsx` from `Blanket.tsx`, and `Garden.tsx` from `HeartShape.tsx`.
 - `Sun.tsx` looks up how to move in `cuddle.ts` too. `HomeScreen.tsx` and `useCuddleClock.ts` only borrow one number from it: `CUDDLE_TIME`, how long the cuddle takes.
 - `removeRepeats.ts` is used by `App.tsx` to clean up words that were saved twice in the past. It is only temporary.
 

@@ -7,7 +7,7 @@ flowchart TD
   app["<b>App</b><br/>remembers, decides"]
   screens["<b>Screens</b><br/>show, report taps"]
   parts["<b>Lori, card, button</b><br/>draw one thing each"]
-  pick["<b>pickCompliment</b><br/>chooses one"]
+  pick["<b>Small rules</b><br/>pick, check words"]
   storage["<b>storage</b><br/>saves and loads"]
   device[("<b>Your device</b>")]
 
@@ -28,5 +28,7 @@ flowchart TD
 Engineers call this a **component diagram**. It is for people who change the code.
 
 The rule it shows: only `App.tsx` changes the saved lists, and only `storage.ts` touches the device. So if something is saved wrongly, those are the two files to look in first.
+
+The small rules are `pickCompliment.ts`, which chooses a compliment, and `checkWords.ts`, which finds out if words are new.
 
 [Back to all diagrams](README.md)

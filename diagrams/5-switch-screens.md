@@ -11,7 +11,7 @@ flowchart TD
   home -- "Our favorites" --> favorites
   favorites -- "Back" --> home
   home -- "Teach kind words" --> teach
-  teach -- "Back or Add it" --> home
+  teach -- "Back" --> home
 
   classDef you fill:#FFFFFF,stroke:#E0708F,color:#5A2A3A
   classDef step fill:#FCE8ED,stroke:#E0708F,color:#5A2A3A

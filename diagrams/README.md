@@ -13,7 +13,7 @@ Just want a quick look? Every drawing is also a picture, in the `pictures` folde
 **What happens when you...**
 
 2. [pat Lori or tap "Give me a compliment"](2-get-a-compliment.md)
-3. [add your own compliment](3-add-your-own.md)
+3. [teach the app your own words](3-add-your-own.md)
 4. [tap the heart](4-tap-the-heart.md)
 5. [go from screen to screen](5-switch-screens.md)
 6. [remove a favorite](6-remove-a-favorite.md)
