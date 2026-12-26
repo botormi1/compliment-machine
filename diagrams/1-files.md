@@ -45,22 +45,24 @@ flowchart LR
   pick["<b>pickCompliment.ts</b><br/>chooses one"]
   check["<b>checkWords.ts</b><br/>are words new?"]
   storage["<b>storage.ts</b><br/>saves your lists"]
+  back["<b>usePhoneBack.ts</b><br/>swipe to go back"]
 
   app --> words
   app --> pick
   app --> check
   app --> storage
+  app --> back
 
   classDef you fill:#FFFFFF,stroke:#E0708F,color:#5A2A3A
   classDef step fill:#FCE8ED,stroke:#E0708F,color:#5A2A3A
   classDef memory fill:#F4B6C6,stroke:#E0708F,stroke-width:2px,color:#5A2A3A
-  class words,pick,check,storage step
+  class words,pick,check,storage,back step
   class app memory
 ```
 
 ## Part 3: where Lori sits
 
-Lori sits in three places, and she always brings her sun and her clock.
+Lori sits in three places, and the same four files come along each time.
 
 ```mermaid
 flowchart LR
@@ -68,19 +70,23 @@ flowchart LR
   clock["<b>useCuddleClock.ts</b><br/>the cuddle clock"]
   sun["<b>Sun.tsx</b><br/>glows with Lori"]
   lori["<b>Lori.tsx</b><br/>your small friend"]
+  less["<b>useLessMotion.ts</b><br/>may things move?"]
 
   three --> clock
   three --> sun
   three --> lori
+  three --> less
 
   classDef you fill:#FFFFFF,stroke:#E0708F,color:#5A2A3A
   classDef step fill:#FCE8ED,stroke:#E0708F,color:#5A2A3A
   classDef memory fill:#F4B6C6,stroke:#E0708F,stroke-width:2px,color:#5A2A3A
-  class clock,sun,lori step
+  class clock,sun,lori,less step
   class three memory
 ```
 
 The three files are `HomeScreen.tsx`, `FavoritesScreen.tsx` and `Garden.tsx`, which is the lower half of the teach screen. You can pat Lori only on the home screen. In the garden she cuddles when she answers you, and with your favorites she just sits and watches.
+
+Some people get dizzy from things that move, and phones have a setting for that. `useLessMotion.ts` asks for it, and then Lori and her sun keep still.
 
 ## Part 4: home and favorites
 
@@ -95,7 +101,9 @@ flowchart LR
   string["<b>HeartString.tsx</b><br/>hangs the hearts"]
   places["<b>heartPlaces.ts</b><br/>works out places"]
   shape["<b>HeartShape.tsx</b><br/>draws one heart"]
+  shake["<b>useShake.ts</b><br/>feels a shake"]
 
+  home --> shake
   home --> card
   home --> blanket
   favorites --> blanket
@@ -107,7 +115,7 @@ flowchart LR
   classDef you fill:#FFFFFF,stroke:#E0708F,color:#5A2A3A
   classDef step fill:#FCE8ED,stroke:#E0708F,color:#5A2A3A
   classDef memory fill:#F4B6C6,stroke:#E0708F,stroke-width:2px,color:#5A2A3A
-  class card,blanket,string,places,shape step
+  class shake,card,blanket,string,places,shape step
   class home,favorites memory
 ```
 
@@ -139,17 +147,21 @@ flowchart LR
 
 ## Part 6: what Lori is made of
 
-Lori has a face and a heart in their own files, and all three look up how to move in `cuddle.ts`.
+Lori has a face and a heart in their own files, and all three look up how to cuddle in `cuddle.ts`.
 
 ```mermaid
 flowchart LR
   lori["<b>Lori.tsx</b><br/>body, ears, arms, feet"]
   face["<b>LoriFace.tsx</b><br/>eyes, cheeks, smile"]
   heart["<b>LoriHeart.tsx</b><br/>the heart she hugs"]
-  cuddle["<b>cuddle.ts</b><br/>how she moves"]
+  cuddle["<b>cuddle.ts</b><br/>how she cuddles"]
+  breathing["<b>useBreathing.ts</b><br/>she breathes"]
+  blinking["<b>useBlinking.ts</b><br/>she blinks"]
   shape["<b>HeartShape.tsx</b><br/>draws one heart"]
 
+  lori --> breathing
   lori --> face
+  face --> blinking
   lori --> heart
   lori --> cuddle
   face --> cuddle
@@ -159,7 +171,7 @@ flowchart LR
   classDef you fill:#FFFFFF,stroke:#E0708F,color:#5A2A3A
   classDef step fill:#FCE8ED,stroke:#E0708F,color:#5A2A3A
   classDef memory fill:#F4B6C6,stroke:#E0708F,stroke-width:2px,color:#5A2A3A
-  class face,heart,cuddle,shape step
+  class face,heart,cuddle,shape,breathing,blinking step
   class lori memory
 ```
 
@@ -172,6 +184,7 @@ flowchart LR
 - `fonts.ts` is used in a few more places: `App.tsx` waits for the letters when the app opens, and `PinkButton.tsx`, `ComplimentCard.tsx` and `SpeechBubble.tsx` write with them.
 - Some files only borrow one number from another: `TeachScreen.tsx` from `Blanket.tsx`, and `Garden.tsx` from `HeartShape.tsx`.
 - `Sun.tsx` looks up how to move in `cuddle.ts` too. `HomeScreen.tsx` and `useCuddleClock.ts` only borrow one number from it: `CUDDLE_TIME`, how long the cuddle takes.
+- `phoneAnimates.ts` is used by `useBreathing.ts` and `useBlinking.ts`. It lets the phone do these small movements by itself, so they stay smooth.
 - `removeRepeats.ts` is used by `App.tsx` to clean up words that were saved twice in the past. It is only temporary.
 
 `index.ts` and `App.tsx` are in the main folder. All the others are in `src`.

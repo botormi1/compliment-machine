@@ -21,6 +21,8 @@ flowchart TD
 
 The words on the arrows are what you tap. Every way leads back to the home screen.
 
+On the Galaxy, swiping back does the same as tapping Back. On the home screen it closes the app, as in other apps. That is the job of `src/usePhoneBack.ts`.
+
 In the code: `setScreen` and the two `if (screen === ...)` in `App.tsx`. While your saved words and the round letters are still being opened, `App.tsx` shows `src/LoadingScreen.tsx` instead.
 
 [Back to all diagrams](README.md)

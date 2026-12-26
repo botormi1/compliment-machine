@@ -32,6 +32,8 @@ The home screen also remembers `isHappy`. When the cuddle is over, a `useEffect`
 
 This is about the home screen. In the garden, the same kind of clock starts each time Lori answers you. On the favorites screen nothing starts it, so she and her sun stay calm.
 
+Lori also breathes and blinks, wherever she sits, unless the phone asks for less motion. These two are not part of the cuddle: they have their own small clocks, in `src/useBreathing.ts` and `src/useBlinking.ts`.
+
 In the code: `cheerLori` in `src/HomeScreen.tsx`, the clock in `src/useCuddleClock.ts`, and the lists in `src/cuddle.ts`. To change how they move, change the lists.
 
 [Back to all diagrams](README.md)

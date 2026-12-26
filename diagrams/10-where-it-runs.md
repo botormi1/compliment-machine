@@ -1,33 +1,34 @@
 # Where does the app run?
 
-The code lives on your Mac, and Expo sends it to the browser and to your Galaxy.
+The installed app runs on your Galaxy all by itself. While we build new things, we try them out through the Mac.
 
 ```mermaid
 flowchart TD
   code["<b>Your code</b><br/>on the Mac"]
-  expo["<b>npx expo start</b><br/>on the Mac"]
-  browser["<b>Browser</b><br/>on the Mac"]
-  phone["<b>Expo Go</b><br/>on the Galaxy"]
-  mem1[("<b>Browser storage</b>")]
-  mem2[("<b>Galaxy storage</b>")]
+  start["<b>npx expo start</b><br/>on the Mac"]
+  builder["<b>Expo's builder</b><br/>on the internet"]
+  browser["<b>Browser</b><br/>needs the Mac"]
+  go["<b>Expo Go</b><br/>needs the Mac"]
+  app["<b>Installed app</b><br/>needs no Mac"]
 
-  code --> expo
-  expo -- "web app" --> browser
-  expo -- "over Wi-Fi" --> phone
-  browser --> mem1
-  phone --> mem2
+  code -- "to try it" --> start
+  code -- "to install it" --> builder
+  start --> browser
+  start -- "over Wi-Fi" --> go
+  builder -- "one file" --> app
 
   classDef you fill:#FFFFFF,stroke:#E0708F,color:#5A2A3A
   classDef step fill:#FCE8ED,stroke:#E0708F,color:#5A2A3A
   classDef main fill:#F4B6C6,stroke:#E0708F,stroke-width:2px,color:#5A2A3A
-  class code,browser,phone,mem1,mem2 step
-  class expo main
+  class code,start,builder,browser,go step
+  class app main
 ```
 
 Engineers call this a **deployment diagram**. It is for whoever starts, tests or installs the app.
 
-It explains two things you may have noticed. The app in Expo Go needs your Mac to be on. And words you add in the browser don't show up on the Galaxy, because each one has its own storage.
+It explains two things you may notice:
 
-When the app is installed on the Galaxy, this drawing changes: it won't need the Mac any more.
+- **New code doesn't reach the installed app by itself.** Your app on the Galaxy stays as it was on the day it was built. To get something new into it, the builder has to make a new file, and you install that one over the old one.
+- **Your words don't travel.** The browser, Expo Go and the installed app each keep their own words and favorites, so what you teach one of them doesn't show up in the others.
 
 [Back to all diagrams](README.md)
