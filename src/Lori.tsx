@@ -18,6 +18,7 @@ import {
   rightFootTurn,
   rocking,
   rolling,
+  STILL_CLOCK,
 } from './cuddle';
 import { LoriFace } from './LoriFace';
 import { LoriHeart } from './LoriHeart';
@@ -30,6 +31,7 @@ type LoriProps = {
   size: number; // how wide and high she is on the screen
   isHappy: boolean; // while she is happy, her heart is there
   clock: Animated.Value; // the clock of her cuddle, from the screen she is on. All of her follows it.
+  lessMotion: boolean; // true: she only closes her eyes and hugs her heart. From useLessMotion.
   onPat?: () => void; // leave it out where she only sits and watches
 };
 
@@ -37,9 +39,12 @@ type LoriProps = {
  * Draws Lori. There is no picture: she is only boxes with round corners, laid on top of each other.
  * The screen tells her whether she is happy, and she tells the screen when she is patted.
  */
-export function Lori({ size, isHappy, clock, onPat }: LoriProps) {
+export function Lori({ size, isHappy, clock, lessMotion, onPat }: LoriProps) {
   // Her soft body breathes, and her feet don't.
-  const breathing = useBreathing();
+  const breathing = useBreathing(lessMotion);
+
+  // everything that rocks, turns or stretches follows this clock, and her hug follows the real one
+  const moveClock = lessMotion ? STILL_CLOCK : clock;
 
   // how many times bigger she is than her drawing
   const scale = size / DRAWING_SIZE;
@@ -47,9 +52,9 @@ export function Lori({ size, isHappy, clock, onPat }: LoriProps) {
   // how her soft body turns and stretches right now
   const softMove = {
     transform: [
-      { rotate: followTurn(clock, rocking) },
-      { scaleX: follow(clock, bodyWidth) },
-      { scaleY: follow(clock, bodyHeight) },
+      { rotate: followTurn(moveClock, rocking) },
+      { scaleX: follow(moveClock, bodyWidth) },
+      { scaleY: follow(moveClock, bodyHeight) },
     ],
   };
 
@@ -74,10 +79,10 @@ export function Lori({ size, isHappy, clock, onPat }: LoriProps) {
 
   // each foot lifts and turns by itself, on top of how both feet turn together
   const leftFootMove = {
-    transform: [{ translateY: follow(clock, leftFootDown) }, { rotate: followTurn(clock, leftFootTurn) }],
+    transform: [{ translateY: follow(moveClock, leftFootDown) }, { rotate: followTurn(moveClock, leftFootTurn) }],
   };
   const rightFootMove = {
-    transform: [{ translateY: follow(clock, rightFootDown) }, { rotate: followTurn(clock, rightFootTurn) }],
+    transform: [{ translateY: follow(moveClock, rightFootDown) }, { rotate: followTurn(moveClock, rightFootTurn) }],
   };
 
   return (
@@ -92,7 +97,7 @@ export function Lori({ size, isHappy, clock, onPat }: LoriProps) {
     >
       {/* scale makes the whole drawing bigger or smaller, and rolling moves all of her to the side. */}
       {/* The button around it stays still. */}
-      <Animated.View style={[styles.lori, { transform: [{ scale }, { translateX: follow(clock, rolling) }] }]}>
+      <Animated.View style={[styles.lori, { transform: [{ scale }, { translateX: follow(moveClock, rolling) }] }]}>
         {/* The order matters: each part is drawn on top of the parts before it. */}
         {/* Three boxes, each as big as all of Lori: her soft body, her feet, and what is in front of her feet. */}
         {/* Inside the soft ones is one more box, for her breathing. */}
@@ -100,18 +105,18 @@ export function Lori({ size, isHappy, clock, onPat }: LoriProps) {
           <Animated.View style={[styles.wholeLori, breathing]}>
             {/* the outer box gives the ear its place, the inner box flops */}
             <View style={[styles.earPlace, styles.leftEar]}>
-              <Animated.View style={[styles.ear, { transform: [{ rotate: followTurn(clock, leftEarTurn) }] }]} />
+              <Animated.View style={[styles.ear, { transform: [{ rotate: followTurn(moveClock, leftEarTurn) }] }]} />
             </View>
             <View style={[styles.earPlace, styles.rightEar]}>
-              <Animated.View style={[styles.ear, { transform: [{ rotate: followTurn(clock, rightEarTurn) }] }]} />
+              <Animated.View style={[styles.ear, { transform: [{ rotate: followTurn(moveClock, rightEarTurn) }] }]} />
             </View>
             <View style={styles.body} />
-            <LoriFace clock={clock} />
+            <LoriFace clock={clock} lessMotion={lessMotion} />
           </Animated.View>
         </Animated.View>
 
         {/* Her feet turn with her body, but they are not soft: they never stretch. */}
-        <Animated.View style={[styles.wholeLori, { transform: [{ rotate: followTurn(clock, feetTurn) }] }]}>
+        <Animated.View style={[styles.wholeLori, { transform: [{ rotate: followTurn(moveClock, feetTurn) }] }]}>
           <Animated.View style={[styles.foot, styles.leftFoot, leftFootMove]} />
           <Animated.View style={[styles.foot, styles.rightFoot, rightFootMove]} />
         </Animated.View>
@@ -119,7 +124,7 @@ export function Lori({ size, isHappy, clock, onPat }: LoriProps) {
         {/* The heart and the arms move exactly like her soft body, so they get the same softMove and breathing. */}
         <Animated.View style={[styles.wholeLori, softMove]}>
           <Animated.View style={[styles.wholeLori, breathing]}>
-            {isHappy && <LoriHeart clock={clock} />}
+            {isHappy && <LoriHeart clock={clock} lessMotion={lessMotion} />}
             {/* the arms come last, so she hugs the heart */}
             <Animated.View style={[styles.arm, styles.leftArm, leftArmMove]} />
             <Animated.View style={[styles.arm, styles.rightArm, rightArmMove]} />

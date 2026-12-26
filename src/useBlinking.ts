@@ -12,8 +12,11 @@ const EYE_HEIGHT = [1, 0.1, 1];
 // how long after the screen opens she blinks for the first time
 const FIRST_BLINK = 2000;
 
-/** Gives a style for an Animated.View. What is inside gets flat for a moment, again and again. */
-export function useBlinking() {
+/**
+ * Gives a style for an Animated.View. What is inside gets flat for a moment, again and again.
+ * With less motion it never does.
+ */
+export function useBlinking(lessMotion: boolean) {
   const [clock] = useState(() => new Animated.Value(0));
   // made only once, so the phone can keep using the same one
   const [style] = useState(() => ({
@@ -21,6 +24,7 @@ export function useBlinking() {
   }));
 
   useEffect(() => {
+    if (lessMotion) return;
     let timer = setTimeout(blink, FIRST_BLINK);
 
     /** Blinks once, and sets the timer for the next blink. */
@@ -36,12 +40,12 @@ export function useBlinking() {
       timer = setTimeout(blink, 3000 + Math.random() * 3000);
     }
 
-    // when you leave the screen
+    // when you leave the screen, or when the phone starts to ask for less motion
     return () => {
       clearTimeout(timer);
-      clock.stopAnimation();
+      clock.setValue(0); // this also stops a blink, with open eyes
     };
-  }, []);
+  }, [lessMotion]);
 
   return style;
 }

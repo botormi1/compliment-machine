@@ -10,6 +10,7 @@ import { Lori } from './Lori';
 import { SpeechBubble } from './SpeechBubble';
 import { Sun } from './Sun';
 import { useCuddleClock } from './useCuddleClock';
+import { useLessMotion } from './useLessMotion';
 
 // how far the top of the hill is from the top of the screen
 const HILL_TOP = 588;
@@ -44,6 +45,7 @@ type GardenProps = {
 export function Garden({ flowerCount, loriSays, answers }: GardenProps) {
   // Lori and the sun both follow this clock. An answer starts it, like a pat does on the home screen.
   const clock = useCuddleClock(answers);
+  const lessMotion = useLessMotion();
 
   // How many flowers there were when the screen opened. useState keeps this first number, so later flowers are new.
   const [countAtStart] = useState(flowerCount);
@@ -52,7 +54,7 @@ export function Garden({ flowerCount, loriSays, answers }: GardenProps) {
     <View style={styles.garden}>
       {/* From back to front: the sun, the flowers, the hill, Lori, her bubble. */}
       <View style={styles.sunPlace}>
-        <Sun size={SUN_SIZE} clock={clock} />
+        <Sun size={SUN_SIZE} clock={clock} lessMotion={lessMotion} />
       </View>
       {FLOWERS.slice(0, flowerCount).map(({ sideways, height }, position) => (
         <View
@@ -68,14 +70,14 @@ export function Garden({ flowerCount, loriSays, answers }: GardenProps) {
             height={height + IN_THE_GROUND}
             // % 2 is what is left after sharing by two: 0, 1, 0, 1... So the two pinks take turns.
             color={position % 2 === 0 ? colors.heart : colors.heartLight}
-            grows={position >= countAtStart}
+            grows={position >= countAtStart && !lessMotion}
           />
         </View>
       ))}
       <View style={styles.hill} />
       <View style={styles.loriPlace}>
         {/* Before the first answer she has no heart. After a cuddle it has faded away by itself. */}
-        <Lori size={LORI_SIZE} isHappy={answers > 0} clock={clock} />
+        <Lori size={LORI_SIZE} isHappy={answers > 0} clock={clock} lessMotion={lessMotion} />
       </View>
       {loriSays !== null && (
         <View style={styles.bubblePlace}>

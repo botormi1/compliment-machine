@@ -9,6 +9,12 @@ import { Animated, Easing } from 'react-native';
 /** How long the whole cuddle takes. No list may go on longer than this. */
 export const CUDDLE_TIME = 2500;
 
+/**
+ * A clock that never runs. When the phone asks for less motion, everything that rocks, stretches or grows follows
+ * this one, and stays at the first value of its list.
+ */
+export const STILL_CLOCK = new Animated.Value(0);
+
 type Moments = { [time: number]: number };
 
 // Her soft body: 1 is her normal height and width. First she is squeezed flat and wide, then she stretches.
@@ -47,6 +53,8 @@ export const hug: Moments = { 0: 0, 180: 0, 520: 1, 2050: 1, 2400: 0 };
 export const heartSize: Moments = {
   0: 0, 260: 0, 540: 1.15, 700: 1, 1000: 1, 1130: 1.12, 1280: 1, 1500: 1, 1630: 1.12, 1780: 1,
 };
+// with less motion, it only appears
+export const calmHeartSize: Moments = { 0: 0, 260: 0, 540: 1 };
 // 0 is here, 1 is gone
 export const heartLeaves: Moments = { 0: 0, 1950: 0, 2300: 1 };
 

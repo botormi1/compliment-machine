@@ -3,21 +3,23 @@
 
 import { Animated, StyleSheet, View } from 'react-native';
 import { colors } from './colors';
-import { cheekSize, eyesClosed, faceDown, faceSideways, follow } from './cuddle';
+import { cheekSize, eyesClosed, faceDown, faceSideways, follow, STILL_CLOCK } from './cuddle';
 import { useBlinking } from './useBlinking';
 
 type LoriFaceProps = {
   clock: Animated.Value; // the clock of her cuddle, from Lori.tsx
+  lessMotion: boolean; // true: only her eyes close when she is happy
 };
 
 /** Draws the face. All of it slides together while she cuddles. */
-export function LoriFace({ clock }: LoriFaceProps) {
-  const blinking = useBlinking();
+export function LoriFace({ clock, lessMotion }: LoriFaceProps) {
+  const blinking = useBlinking(lessMotion);
+  const moveClock = lessMotion ? STILL_CLOCK : clock;
 
   const slide = {
-    transform: [{ translateX: follow(clock, faceSideways) }, { translateY: follow(clock, faceDown) }],
+    transform: [{ translateX: follow(moveClock, faceSideways) }, { translateY: follow(moveClock, faceDown) }],
   };
-  const cheekGrow = { transform: [{ scale: follow(clock, cheekSize) }] };
+  const cheekGrow = { transform: [{ scale: follow(moveClock, cheekSize) }] };
 
   // opacity 1 can be seen, 0 is invisible. The open eyes are always the opposite of the closed ones.
   const closed = follow(clock, eyesClosed);

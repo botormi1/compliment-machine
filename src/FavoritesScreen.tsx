@@ -12,6 +12,7 @@ import { PinkButton } from './PinkButton';
 import { Screen } from './Screen';
 import { Sun } from './Sun';
 import { useCuddleClock } from './useCuddleClock';
+import { useLessMotion } from './useLessMotion';
 
 // In a window lower than this, for example with two apps on the phone, the list needs the room more than Lori and the string do.
 const ROOM_FOR_LORI = 600;
@@ -33,6 +34,7 @@ export function FavoritesScreen({ favorites, onRemove, onBack }: FavoritesScreen
 
   // Lori and the sun need a clock. With 0 pats it never starts, so here they stay calm.
   const clock = useCuddleClock(0);
+  const lessMotion = useLessMotion();
 
   return (
     <Screen hasBlanket>
@@ -42,7 +44,7 @@ export function FavoritesScreen({ favorites, onRemove, onBack }: FavoritesScreen
           <>
             <HeartString count={favorites.length} />
             <View style={styles.sunPlace}>
-              <Sun size={160} clock={clock} />
+              <Sun size={160} clock={clock} lessMotion={lessMotion} />
             </View>
           </>
         )}
@@ -50,7 +52,7 @@ export function FavoritesScreen({ favorites, onRemove, onBack }: FavoritesScreen
       </View>
       {hasRoom && (
         <View style={styles.loriPlace}>
-          <Lori size={125} isHappy={false} clock={clock} />
+          <Lori size={125} isHappy={false} clock={clock} lessMotion={lessMotion} />
         </View>
       )}
       <Blanket fills>

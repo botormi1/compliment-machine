@@ -3,22 +3,23 @@
 
 import { Animated, StyleSheet } from 'react-native';
 import { colors } from './colors';
-import { follow, heartLeaves, heartSize } from './cuddle';
+import { calmHeartSize, follow, heartLeaves, heartSize } from './cuddle';
 import { HeartShape } from './HeartShape';
 
 type LoriHeartProps = {
   clock: Animated.Value; // the clock of her cuddle, from Lori.tsx
+  lessMotion: boolean; // true: it only appears and fades away
 };
 
 /** Draws the heart. The clock decides how big it is and when it leaves. */
-export function LoriHeart({ clock }: LoriHeartProps) {
-  const size = follow(clock, heartSize);
+export function LoriHeart({ clock, lessMotion }: LoriHeartProps) {
+  const size = follow(clock, lessMotion ? calmHeartSize : heartSize);
   const leaving = follow(clock, heartLeaves);
 
   // interpolate translates one number into another: while leaving goes from 0 to 1,
   // opacity goes from 1 to 0 (it fades) and up goes from 0 to -20 (it floats up).
   const opacity = leaving.interpolate({ inputRange: [0, 1], outputRange: [1, 0] });
-  const up = leaving.interpolate({ inputRange: [0, 1], outputRange: [0, -20] });
+  const up = lessMotion ? 0 : leaving.interpolate({ inputRange: [0, 1], outputRange: [0, -20] });
 
   return (
     // Animated.View is a View that can follow the gliding numbers
