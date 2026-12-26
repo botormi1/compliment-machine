@@ -12,6 +12,7 @@ import { removeRepeats } from './src/removeRepeats';
 import { starterCompliments } from './src/starterCompliments';
 import { loadList, saveList } from './src/storage';
 import { type Answer, TeachScreen } from './src/TeachScreen';
+import { usePhoneBack } from './src/usePhoneBack';
 
 // the names our lists are saved under. With a new name, the app would not find the old list.
 const STORAGE_KEY = 'ownCompliments';
@@ -30,6 +31,8 @@ export default function App() {
   const isSaving = useRef(false);
   // true when the round letters are here, so you never see the texts change their letters
   const lettersReady = useRoundLetters();
+  // swiping back on the phone does the same as the button "Back"
+  usePhoneBack(screen === 'home', () => setScreen('home'));
 
   // worked out from the values above
   const compliments = [...starterCompliments, ...ownCompliments];
