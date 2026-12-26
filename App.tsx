@@ -1,7 +1,7 @@
 // The whole app starts here. It remembers and saves things, and chooses which screen to show.
 // How the screens look is in src, in the files that end with Screen.
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { checkWords } from './src/checkWords';
 import { FavoritesScreen } from './src/FavoritesScreen';
 import { useRoundLetters } from './src/fonts';
@@ -11,7 +11,7 @@ import { pickCompliment } from './src/pickCompliment';
 import { removeRepeats } from './src/removeRepeats';
 import { starterCompliments } from './src/starterCompliments';
 import { loadList, saveList } from './src/storage';
-import { TeachScreen } from './src/TeachScreen';
+import { type Answer, TeachScreen } from './src/TeachScreen';
 
 // the names our lists are saved under. With a new name, the app would not find the old list.
 const STORAGE_KEY = 'ownCompliments';
@@ -26,6 +26,8 @@ export default function App() {
   const [screen, setScreen] = useState<'home' | 'favorites' | 'teach'>('home');
   // 'ready' means the saved lists are here. 'failed' means they could not be opened.
   const [loadState, setLoadState] = useState<'loading' | 'ready' | 'failed'>('loading');
+  // true while new words are being saved. A ref remembers something too, but it changes at once and draws nothing new.
+  const isSaving = useRef(false);
   // true when the round letters are here, so you never see the texts change their letters
   const lettersReady = useRoundLetters();
 
@@ -67,19 +69,33 @@ export default function App() {
     setCompliment(pickCompliment(compliments, compliment));
   }
 
-  /** Adds a text to your own compliments, and saves it. The card on the home screen shows it, also when the app already had it. */
-  function addCompliment(draft: string) {
+  /**
+   * Saves a text as your own compliment, and tells TeachScreen what happened to it.
+   * The card on the home screen shows it, also when the app already had it.
+   */
+  async function addCompliment(draft: string): Promise<Answer | null> {
     const words = checkWords(draft, compliments);
-    if (words === null) return;
+    // no words, or a second press while the first one is still saving: do nothing
+    if (words === null || isSaving.current) return null;
 
     if (!words.isKnown) {
       // make a new list instead of changing the old one:
       // React only notices a change when it gets a new list
       const newList = [...ownCompliments, words.text];
+
+      isSaving.current = true;
+      try {
+        await saveList(STORAGE_KEY, newList);
+      } catch {
+        return 'failed'; // the list stays as it was
+      } finally {
+        isSaving.current = false; // finally runs in both cases, saved or failed
+      }
       setOwnCompliments(newList);
-      saveList(STORAGE_KEY, newList);
     }
+
     setCompliment(words.text);
+    return words.isKnown ? 'known' : 'new';
   }
 
   /** Adds a compliment to the favorites, or removes it when it is already there. */

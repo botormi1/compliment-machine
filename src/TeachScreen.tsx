@@ -12,39 +12,60 @@ import { Screen } from './Screen';
 // the most letters your words can have
 const MOST_LETTERS = 120;
 
+// what Lori says after you press "Plant it"
+const LORI_SAYS = {
+  new: "Thank you! I'll remember that.",
+  known: 'I already know that one!',
+  failed: "I couldn't save that. Please try again.",
+};
+
+/** What happened to your words. keyof means: one of the names in the list above, so 'new', 'known' or 'failed'. */
+export type Answer = keyof typeof LORI_SAYS;
+
 type TeachScreenProps = {
-  onAdd: (text: string) => void;
+  // A Promise is an answer that comes a little later, when the words are saved. null means: nothing to answer.
+  onAdd: (text: string) => Promise<Answer | null>;
   onBack: () => void;
 };
 
 /**
- * Draws the text box and the garden. It only remembers what you are typing, and App.tsx saves the words.
+ * Draws the text box and the garden. It remembers what you are typing and what Lori answered.
+ * App.tsx saves the words.
  * Everything for writing is in the top half, because the phone's keyboard covers the rest.
  */
 export function TeachScreen({ onAdd, onBack }: TeachScreenProps) {
   // the words in the text box, before they are planted
   const [draft, setDraft] = useState('');
+  // what Lori says now, or null when she is quiet, and how often she has answered
+  const [answer, setAnswer] = useState<Answer | null>(null);
+  const [answers, setAnswers] = useState(0);
   const canPlant = draft.trim().length > 0;
 
   /** Runs with every letter you type. */
   function write(text: string) {
     // pasted words can have line breaks (\n). Make them spaces, so a compliment is always one piece of text.
     setDraft(text.replaceAll('\n', ' '));
+    setAnswer(null); // her bubble goes away
   }
 
-  /** Hands the words to App.tsx. The keyboard's Enter key comes here too, so check that there are words. */
-  function plant() {
+  /** Hands the words to App.tsx, waits until they are saved, and lets Lori answer. The keyboard's Enter key comes here too, so check that there are words. */
+  async function plant() {
     if (!canPlant) return;
     Keyboard.dismiss(); // close the keyboard, so you can see the garden
-    onAdd(draft);
-    setDraft('');
+
+    const newAnswer = await onAdd(draft);
+    if (newAnswer === null) return;
+    // only new words leave the box. The others stay, so you can change them or try again.
+    if (newAnswer === 'new') setDraft('');
+    setAnswer(newAnswer);
+    setAnswers(answers + 1);
   }
 
   return (
     // scrolls: in a low window you can scroll to what does not fit
     <Screen scrolls hasBlanket>
       {/* first, so it is behind everything else */}
-      <Garden />
+      <Garden loriSays={answer && LORI_SAYS[answer]} answers={answers} />
       <View style={styles.content}>
         <Text style={styles.title}>Teach kind words</Text>
         <View style={styles.box}>

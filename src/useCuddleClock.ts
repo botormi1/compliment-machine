@@ -1,4 +1,4 @@
-// The clock of Lori's cuddle. HomeScreen starts it and hands it to Lori and to the sun, so they move together.
+// The clock of Lori's cuddle. A screen starts it and hands it to Lori and to the sun, so they move together.
 
 import { useEffect, useState } from 'react';
 import { Animated, Easing } from 'react-native';
