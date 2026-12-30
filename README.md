@@ -4,6 +4,10 @@ A small, warm app for your phone and your browser. Lori is a little soft friend 
 
 You can keep your favorites and teach her your own kind words. Everything you save stays on your device.
 
+<p align="center">
+  <img src="docs/showcase.gif" width="280" alt="Lori blinks, hugs a heart, learns a new kind word and keeps it with the favorites">
+</p>
+
 ![Three screens of the app side by side: the home screen with Lori and a compliment, the favorites hanging as hearts on a string, and the garden where Lori learns new kind words](docs/screens.png)
 
 ## Start it
